@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff8df">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#fff8df"
+  >
 
   <title>Jumara Sandoval | Portfolio Journal</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
 
   <link
     href="https://fonts.googleapis.com/css2?family=Italianno&display=swap"
@@ -442,8 +455,6 @@
       -webkit-user-drag: none;
     }
 
-    /* PAPERCLIP */
-
     .star-paperclip {
       z-index: 20;
       top: 16px;
@@ -451,8 +462,6 @@
       width: 82px;
       transform: rotate(4deg);
     }
-
-    /* GREEN CHARACTER */
 
     .green-teacher {
       z-index: 18;
@@ -462,8 +471,6 @@
       transform: rotate(-2deg);
     }
 
-    /* AZTEC STAMP */
-
     .aztec-stamp {
       z-index: 18;
       top: 300px;
@@ -472,11 +479,12 @@
       transform: rotate(3deg);
     }
 
-    /* SILVER STARS */
+    /* MOVING SILVER STARS */
 
     .silver-star {
       --star-rotation: 0deg;
       z-index: 19;
+      pointer-events: auto;
       animation:
         starFloat 4.5s ease-in-out infinite,
         starTwinkle 3.2s ease-in-out infinite;
@@ -571,7 +579,7 @@
       }
     }
 
-    /* PINNED NOTE */
+    /* EXTRA DECORATIONS */
 
     .pin-note {
       position: absolute;
@@ -898,7 +906,7 @@
       transform: rotate(6deg);
     }
 
-    /* CONTACT */
+    /* CONTACT PAGE */
 
     .contact-page.active {
       display: grid;
@@ -959,11 +967,11 @@
     .contact-card {
       position: absolute;
       z-index: 4;
-      top: 25px;
+      top: 20px;
       left: 50%;
-      width: min(500px, 80%);
-      min-height: 350px;
-      padding: 50px 45px;
+      width: min(520px, 82%);
+      min-height: 400px;
+      padding: 42px 45px;
       color: var(--cream);
       background: var(--wine);
       border: 2px solid var(--dark-wine);
@@ -973,21 +981,36 @@
     }
 
     .contact-card h1 {
-      margin: 0 0 25px;
+      margin: 0 0 28px;
       font-size: 45px;
       font-weight: normal;
     }
 
-    .contact-card a {
-      display: block;
-      margin: 13px 0;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
+    .contact-links {
+      display: grid;
+      gap: 13px;
     }
 
-    .contact-card p {
-      margin-top: 30px;
-      line-height: 1.6;
+    .contact-link {
+      display: block;
+      padding: 12px 15px;
+      color: var(--wine);
+      background: var(--cream);
+      border: 1px solid var(--dark-wine);
+      box-shadow: 2px 3px 0 rgba(255, 248, 223, 0.2);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--wine);
+      background: var(--powder-blue);
+      transform: translateY(-2px);
     }
 
     .large-signature {
@@ -1201,7 +1224,7 @@
       }
 
       .contact-scene {
-        min-height: 620px;
+        min-height: 660px;
       }
 
       .envelope::before {
@@ -1210,12 +1233,19 @@
 
       .contact-card {
         width: 88%;
+        padding: 35px 22px;
+      }
+
+      .contact-link {
+        font-size: 12px;
       }
 
       .large-signature {
         font-size: 60px;
       }
     }
+
+    /* REDUCED MOTION */
 
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -1489,8 +1519,8 @@
 
           <a
             class="resume-button"
-            href="#"
-            aria-label="Resume will be added later"
+            href="Jumara-Sandoval-Resume.pdf"
+            download
           >
             Download<br>
             my resume
@@ -1516,7 +1546,10 @@
             <li>HTML and CSS</li>
           </ul>
 
-          <h2 class="paper-title" style="margin-top: 35px;">
+          <h2
+            class="paper-title"
+            style="margin-top: 35px;"
+          >
             Personal interests
           </h2>
 
@@ -1723,22 +1756,40 @@
         <article class="contact-card">
           <h1>Let’s connect</h1>
 
-          <a href="mailto:YOUR-EMAIL@example.com">
-            YOUR-EMAIL@example.com
-          </a>
+          <div class="contact-links">
+            <a
+              class="contact-link"
+              href="mailto:Jumara.sandoval3@gmail.com"
+            >
+              Jumara.sandoval3@gmail.com
+            </a>
 
-          <a href="#" aria-label="LinkedIn link will be added later">
-            LinkedIn
-          </a>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/jumara-sandoval-27a835249"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
 
-          <a href="#" aria-label="GitHub link will be added later">
-            GitHub
-          </a>
+            <a
+              class="contact-link"
+              href="https://github.com/jsandoval36"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
 
-          <p>
-            My email is open to internship opportunities, entry-level
-            positions, collaborations and conversations about technology.
-          </p>
+            <a
+              class="contact-link"
+              href="Jumara-Sandoval-Resume.pdf"
+              download
+            >
+              Download Resume
+            </a>
+          </div>
         </article>
 
         <div class="large-signature">
