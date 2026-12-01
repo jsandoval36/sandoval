@@ -2,21 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>Jumara Sandoval | Portfolio Journal</title>
 
+  <!-- Calligraphy font used only for the name at the top -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Italianno&display=swap"
+    rel="stylesheet"
+  >
+
   <style>
     :root {
-      --cream: #f3edda;
-      --paper: #fffdf6;
-      --pink: #bd7281;
-      --dark-pink: #864454;
-      --blue: #a8bed0;
-      --green: #7d8a65;
-      --burgundy: #722d40;
-      --ink: #211d1b;
-      --shadow: rgba(60, 43, 34, 0.22);
+      --cream: #fff8df;
+      --paper: #fffdf4;
+      --powder-blue: #b8d7ea;
+      --light-blue: #d9eaf3;
+      --wine: #791923;
+      --dark-wine: #541019;
+      --soft-wine: #963b48;
+      --ink: #301b1e;
+      --shadow: rgba(62, 28, 31, 0.23);
     }
 
     * {
@@ -31,15 +49,21 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
+
+      /*
+        Main blue and cream striped background
+      */
+
       background:
         repeating-linear-gradient(
-          0deg,
-          rgba(90, 70, 40, 0.025) 0,
-          rgba(90, 70, 40, 0.025) 1px,
-          transparent 1px,
-          transparent 5px
-        ),
-        var(--cream);
+          90deg,
+          var(--powder-blue) 0,
+          var(--powder-blue) 72px,
+          var(--cream) 72px,
+          var(--cream) 144px
+        );
+
+      background-attachment: fixed;
       font-family: Georgia, "Times New Roman", serif;
     }
 
@@ -53,7 +77,7 @@
       cursor: pointer;
     }
 
-    /* Navigation */
+    /* NAVIGATION */
 
     .navigation {
       position: sticky;
@@ -63,10 +87,13 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 30px;
-      min-height: 85px;
-      padding: 16px 5%;
-      background: rgba(243, 237, 218, 0.94);
-      border-bottom: 1px solid rgba(60, 43, 34, 0.12);
+      min-height: 135px;
+      padding: 18px 5%;
+      color: var(--wine);
+      background: rgba(255, 248, 223, 0.96);
+      border-top: 5px solid var(--wine);
+      border-bottom: 2px solid var(--wine);
+      box-shadow: 0 4px 12px rgba(71, 24, 29, 0.13);
       backdrop-filter: blur(8px);
     }
 
@@ -81,33 +108,44 @@
     }
 
     .nav-link {
-      padding: 4px 0;
-      border: 0;
-      border-bottom: 1px solid transparent;
+      padding: 5px 0;
+      color: var(--wine);
       background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
       font-family: Arial, sans-serif;
       font-size: 12px;
       font-weight: bold;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
     .nav-link:hover,
     .nav-link.active {
-      border-bottom-color: var(--ink);
+      border-bottom-color: var(--wine);
     }
 
+    /*
+      The elegant font is only used for
+      Jumara Sandoval at the top.
+    */
+
     .site-name {
-      font-size: clamp(25px, 3vw, 41px);
-      font-weight: normal;
+      color: var(--wine);
+      font-family: "Italianno", cursive;
+      font-size: clamp(72px, 8vw, 125px);
+      font-weight: 400;
+      line-height: 0.7;
+      letter-spacing: 1px;
+      text-align: center;
       white-space: nowrap;
     }
 
-    /* General pages */
+    /* GENERAL PAGES */
 
     .page {
       display: none;
-      min-height: calc(100vh - 85px);
+      min-height: calc(100vh - 135px);
       padding: 40px 5% 80px;
       animation: appear 0.45s ease;
     }
@@ -129,7 +167,13 @@
     }
 
     .page-heading {
+      display: inline-block;
       margin: 25px 0 35px;
+      padding: 12px 25px;
+      color: var(--cream);
+      background: var(--wine);
+      border: 2px solid var(--dark-wine);
+      box-shadow: 5px 6px 0 rgba(84, 16, 25, 0.17);
       font-size: clamp(37px, 5vw, 70px);
       font-weight: normal;
     }
@@ -139,24 +183,26 @@
       align-items: center;
       justify-content: center;
       min-height: 180px;
-      color: #625951;
+      padding: 15px;
+      color: var(--dark-wine);
       background:
         repeating-linear-gradient(
           45deg,
-          #ded8ca,
-          #ded8ca 8px,
-          #e8e2d5 8px,
-          #e8e2d5 16px
+          var(--light-blue),
+          var(--light-blue) 8px,
+          var(--cream) 8px,
+          var(--cream) 16px
         );
-      border: 1px solid #bbb1a0;
+      border: 1px solid var(--wine);
       font-family: Arial, sans-serif;
       font-size: 12px;
+      font-weight: bold;
       letter-spacing: 0.12em;
       text-align: center;
       text-transform: uppercase;
     }
 
-    /* Home collage */
+    /* HOME COLLAGE */
 
     .home-page {
       display: none;
@@ -168,25 +214,43 @@
       display: grid;
     }
 
+    /*
+      Main wine-red folder
+    */
+
     .folder {
       position: relative;
       width: min(1100px, 96%);
       min-height: 700px;
-      margin: 20px auto;
+      margin: 35px auto 20px;
       padding: 55px;
-      background: #bf7482;
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        var(--wine);
+      border: 3px solid var(--dark-wine);
       border-radius: 35px 35px 14px 14px;
-      box-shadow: 0 18px 34px var(--shadow);
+      box-shadow:
+        0 18px 34px var(--shadow),
+        inset 0 0 0 6px rgba(255, 248, 223, 0.08);
     }
 
     .folder::before {
       content: "";
       position: absolute;
-      top: -23px;
+      top: -26px;
       left: 25px;
       width: 230px;
-      height: 50px;
-      background: #bf7482;
+      height: 52px;
+      background: var(--wine);
+      border: 3px solid var(--dark-wine);
+      border-bottom: 0;
       border-radius: 20px 25px 0 0;
     }
 
@@ -196,7 +260,7 @@
       top: 0;
       bottom: 0;
       left: 50%;
-      border-left: 1px solid rgba(73, 43, 48, 0.18);
+      border-left: 1px solid rgba(255, 248, 223, 0.22);
     }
 
     .intro-paper {
@@ -207,9 +271,17 @@
       width: 36%;
       min-height: 510px;
       padding: 55px 45px;
-      background: #eee7d8;
-      border: 1px solid #c9bca9;
-      box-shadow: 4px 8px 14px rgba(51, 35, 29, 0.2);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(121, 25, 35, 0.035) 0,
+          rgba(121, 25, 35, 0.035) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        var(--cream);
+      border: 1px solid var(--dark-wine);
+      box-shadow: 4px 8px 14px rgba(51, 20, 25, 0.28);
       transform: rotate(-1deg);
     }
 
@@ -220,7 +292,7 @@
       left: 20px;
       width: 28px;
       height: 5px;
-      background: #7a7770;
+      background: var(--wine);
       box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
     }
 
@@ -234,6 +306,7 @@
 
     .welcome {
       margin: 0 0 30px;
+      color: var(--wine);
       font-family: Arial, sans-serif;
       font-size: 19px;
       font-weight: bold;
@@ -252,11 +325,12 @@
       grid-template-columns: 105px 1fr;
       gap: 12px;
       padding: 9px 0;
-      border-bottom: 1px dotted #7e7569;
+      border-bottom: 1px dotted var(--wine);
       font-size: 15px;
     }
 
     .profile-lines strong {
+      color: var(--wine);
       font-family: Arial, sans-serif;
       font-size: 10px;
       letter-spacing: 0.05em;
@@ -264,8 +338,8 @@
     }
 
     .handwritten {
+      color: #4b3540;
       font-family: "Comic Sans MS", "Bradley Hand", cursive;
-      color: #4b4553;
     }
 
     .home-photo {
@@ -276,8 +350,9 @@
       width: 34%;
       height: 440px;
       padding: 13px 13px 48px;
-      background: white;
-      box-shadow: 5px 8px 14px rgba(49, 33, 27, 0.26);
+      background: var(--cream);
+      border: 1px solid var(--dark-wine);
+      box-shadow: 5px 8px 14px rgba(49, 18, 22, 0.32);
       transform: rotate(5deg);
     }
 
@@ -293,8 +368,9 @@
       width: 27%;
       height: 250px;
       padding: 12px 12px 42px;
-      background: white;
-      box-shadow: 5px 7px 12px rgba(49, 33, 27, 0.22);
+      background: var(--cream);
+      border: 1px solid var(--dark-wine);
+      box-shadow: 5px 7px 12px rgba(49, 18, 22, 0.3);
       transform: rotate(7deg);
     }
 
@@ -311,10 +387,10 @@
       width: 28%;
       min-height: 230px;
       padding: 27px;
-      color: #f9f2df;
-      background: #647047;
-      border: 2px dashed rgba(255, 255, 255, 0.55);
-      box-shadow: 4px 8px 12px rgba(43, 33, 26, 0.2);
+      color: var(--wine);
+      background: var(--powder-blue);
+      border: 2px dashed var(--wine);
+      box-shadow: 4px 8px 12px rgba(43, 18, 22, 0.28);
       transform: rotate(-5deg);
     }
 
@@ -327,21 +403,22 @@
     .project-ticket button {
       margin-top: 15px;
       padding: 10px 15px;
-      color: #fff7e7;
-      background: transparent;
-      border: 1px solid #fff7e7;
+      color: var(--cream);
+      background: var(--wine);
+      border: 1px solid var(--dark-wine);
     }
 
     .project-ticket button:hover {
-      color: var(--green);
-      background: #fff7e7;
+      color: var(--wine);
+      background: var(--cream);
     }
 
     .sticker {
       position: absolute;
       z-index: 10;
+      color: var(--cream);
       user-select: none;
-      filter: drop-shadow(2px 4px 2px rgba(37, 23, 18, 0.2));
+      filter: drop-shadow(2px 4px 2px rgba(37, 12, 17, 0.35));
     }
 
     .sticker-star {
@@ -354,6 +431,7 @@
     .sticker-flower {
       bottom: 30px;
       left: 28%;
+      color: var(--powder-blue);
       font-size: 70px;
       transform: rotate(10deg);
     }
@@ -365,7 +443,7 @@
       transform: rotate(-8deg);
     }
 
-    /* About */
+    /* ABOUT */
 
     .about-board {
       position: relative;
@@ -377,6 +455,7 @@
     .about-paper {
       position: absolute;
       padding: 35px;
+      border: 2px solid var(--dark-wine);
       box-shadow: 5px 8px 16px var(--shadow);
     }
 
@@ -386,12 +465,13 @@
       left: 30%;
       width: 42%;
       min-height: 540px;
-      background: var(--blue);
+      background: var(--powder-blue);
       transform: rotate(1deg);
     }
 
     .about-bio h2 {
       margin: 0 0 25px;
+      color: var(--wine);
       font-size: clamp(35px, 4vw, 60px);
       font-weight: normal;
       text-align: center;
@@ -409,9 +489,11 @@
       width: fit-content;
       margin: 35px auto 0;
       padding: 15px 22px;
-      border: 3px double var(--ink);
-      text-decoration: none;
+      color: var(--cream);
+      background: var(--wine);
+      border: 3px double var(--cream);
       text-align: center;
+      text-decoration: none;
       text-transform: uppercase;
     }
 
@@ -421,7 +503,8 @@
       left: 1%;
       width: 33%;
       min-height: 570px;
-      background: #b76e7d;
+      color: var(--cream);
+      background: var(--wine);
       transform: rotate(-6deg);
     }
 
@@ -431,7 +514,8 @@
       right: 1%;
       width: 30%;
       min-height: 570px;
-      background: #899273;
+      color: var(--wine);
+      background: var(--cream);
       transform: rotate(7deg);
     }
 
@@ -444,7 +528,7 @@
 
     .experience-item {
       padding: 16px 0;
-      border-bottom: 1px solid rgba(32, 27, 24, 0.25);
+      border-bottom: 1px solid rgba(255, 248, 223, 0.45);
     }
 
     .experience-item strong {
@@ -458,7 +542,7 @@
       line-height: 1.9;
     }
 
-    /* Work */
+    /* SELECTED WORK */
 
     .work-grid {
       display: grid;
@@ -474,8 +558,8 @@
       min-height: 460px;
       padding: 12px;
       background: var(--paper);
-      border: 1px solid #d2c9b9;
-      box-shadow: 0 5px 12px rgba(63, 48, 38, 0.18);
+      border: 2px solid var(--wine);
+      box-shadow: 7px 8px 0 rgba(84, 16, 25, 0.18);
       transition: transform 0.25s ease;
     }
 
@@ -496,12 +580,15 @@
       position: absolute;
       top: 0;
       right: 0;
+      color: var(--wine);
       font-size: 15px;
+      font-weight: bold;
     }
 
     .project-copy h2 {
       max-width: 85%;
       margin: 0 0 25px;
+      color: var(--wine);
       font-size: 24px;
       font-weight: normal;
       line-height: 0.95;
@@ -518,11 +605,13 @@
       right: 20px;
       bottom: 12px;
       left: 22px;
+      color: var(--wine);
       font-size: 12px;
+      font-weight: bold;
       line-height: 1.35;
     }
 
-    /* Journal gallery */
+    /* JOURNAL GALLERY */
 
     .gallery-board {
       position: relative;
@@ -534,8 +623,9 @@
     .gallery-piece {
       position: absolute;
       padding: 10px 10px 35px;
-      background: white;
-      box-shadow: 4px 6px 13px rgba(47, 35, 27, 0.22);
+      background: var(--cream);
+      border: 2px solid var(--wine);
+      box-shadow: 6px 7px 0 rgba(84, 16, 25, 0.18);
       transition: transform 0.25s ease, z-index 0s;
     }
 
@@ -552,11 +642,13 @@
 
     .gallery-piece span {
       position: absolute;
+      right: 12px;
       bottom: 10px;
       left: 12px;
-      right: 12px;
+      color: var(--wine);
       font-family: Arial, sans-serif;
       font-size: 11px;
+      font-weight: bold;
       text-align: center;
     }
 
@@ -611,8 +703,9 @@
     .gallery-decoration {
       position: absolute;
       z-index: 20;
+      color: var(--wine);
       font-size: 65px;
-      filter: drop-shadow(3px 4px 2px rgba(48, 34, 27, 0.17));
+      filter: drop-shadow(3px 4px 2px rgba(48, 12, 17, 0.2));
     }
 
     .decoration-one {
@@ -625,7 +718,7 @@
       right: 30%;
     }
 
-    /* Contact */
+    /* CONTACT */
 
     .contact-page.active {
       display: grid;
@@ -645,8 +738,8 @@
       left: 50%;
       width: min(650px, 95%);
       height: 410px;
-      background: #7e9ab7;
-      border: 1px solid #536c85;
+      background: #88aec8;
+      border: 2px solid var(--wine);
       box-shadow: 0 15px 28px var(--shadow);
       transform: translateX(-50%);
     }
@@ -659,7 +752,7 @@
       width: 0;
       height: 0;
       border-right: 325px solid transparent;
-      border-bottom: 160px solid #9cb3cb;
+      border-bottom: 160px solid var(--powder-blue);
       border-left: 325px solid transparent;
     }
 
@@ -673,12 +766,12 @@
       background:
         linear-gradient(
           32deg,
-          #718da9 0 49%,
+          #7fa6c0 0 49%,
           transparent 50%
         ),
         linear-gradient(
           -32deg,
-          #87a2bd 0 49%,
+          #9cbfd5 0 49%,
           transparent 50%
         );
     }
@@ -691,10 +784,12 @@
       width: min(500px, 80%);
       min-height: 350px;
       padding: 50px 45px;
-      background: #83966f;
+      color: var(--cream);
+      background: var(--wine);
+      border: 2px solid var(--dark-wine);
       box-shadow: 4px 7px 13px var(--shadow);
-      transform: translateX(-50%) rotate(-4deg);
       text-align: center;
+      transform: translateX(-50%) rotate(-4deg);
     }
 
     .contact-card h1 {
@@ -715,12 +810,18 @@
       line-height: 1.6;
     }
 
+    /*
+      This signature keeps a regular handwritten style.
+      The special calligraphy remains only at the top.
+    */
+
     .large-signature {
       position: absolute;
       z-index: 8;
       right: 0;
       bottom: -5px;
       left: 0;
+      color: var(--wine);
       font-family: "Brush Script MT", "Segoe Script", cursive;
       font-size: clamp(60px, 10vw, 135px);
       font-weight: normal;
@@ -728,18 +829,32 @@
       pointer-events: none;
     }
 
-    /* Mobile */
+    /* MOBILE */
 
     @media (max-width: 850px) {
+      body {
+        background:
+          repeating-linear-gradient(
+            90deg,
+            var(--powder-blue) 0,
+            var(--powder-blue) 38px,
+            var(--cream) 38px,
+            var(--cream) 76px
+          );
+      }
+
       .navigation {
         grid-template-columns: 1fr;
         gap: 12px;
+        min-height: 165px;
         padding: 14px 4%;
         text-align: center;
       }
 
       .site-name {
         grid-row: 1;
+        font-size: 64px;
+        line-height: 0.75;
       }
 
       .nav-group,
@@ -868,16 +983,29 @@
 <body>
   <header class="navigation">
     <nav class="nav-group" aria-label="Primary navigation">
-      <button class="nav-link active" data-page="home">Home</button>
-      <button class="nav-link" data-page="about">About</button>
-      <button class="nav-link" data-page="work">Selected Work</button>
+      <button class="nav-link active" data-page="home">
+        Home
+      </button>
+
+      <button class="nav-link" data-page="about">
+        About
+      </button>
+
+      <button class="nav-link" data-page="work">
+        Selected Work
+      </button>
     </nav>
 
     <div class="site-name">Jumara Sandoval</div>
 
     <nav class="nav-group nav-right" aria-label="Secondary navigation">
-      <button class="nav-link" data-page="gallery">Journal Gallery</button>
-      <button class="nav-link" data-page="contact">Contact</button>
+      <button class="nav-link" data-page="gallery">
+        Journal Gallery
+      </button>
+
+      <button class="nav-link" data-page="contact">
+        Contact
+      </button>
     </nav>
   </header>
 
@@ -901,12 +1029,18 @@
 
             <li>
               <strong>Area of study</strong>
-              <span class="handwritten">Information Technology</span>
+
+              <span class="handwritten">
+                Information Technology
+              </span>
             </li>
 
             <li>
               <strong>Interests</strong>
-              <span class="handwritten">Cybersecurity, GRC and cloud</span>
+
+              <span class="handwritten">
+                Cybersecurity, GRC and cloud
+              </span>
             </li>
 
             <li>
@@ -916,13 +1050,18 @@
 
             <li>
               <strong>Current chapter</strong>
-              <span class="handwritten">Student, intern and creator</span>
+
+              <span class="handwritten">
+                Student, intern and creator
+              </span>
             </li>
 
             <li>
               <strong>My story</strong>
+
               <span class="handwritten">
-                First-generation Mexican American building a career in technology.
+                First-generation Mexican American building a career in
+                technology.
               </span>
             </li>
           </ul>
@@ -940,12 +1079,22 @@
             through information technology.
           </p>
 
-          <button type="button" data-go="work">View my work</button>
+          <button type="button" data-go="work">
+            View my work
+          </button>
         </article>
 
-        <span class="sticker sticker-star" aria-hidden="true">✦</span>
-        <span class="sticker sticker-flower" aria-hidden="true">❀</span>
-        <span class="sticker sticker-heart" aria-hidden="true">♡</span>
+        <span class="sticker sticker-star" aria-hidden="true">
+          ✦
+        </span>
+
+        <span class="sticker sticker-flower" aria-hidden="true">
+          ❀
+        </span>
+
+        <span class="sticker sticker-heart" aria-hidden="true">
+          ♡
+        </span>
       </div>
     </section>
 
@@ -958,6 +1107,7 @@
 
           <div class="experience-item">
             <strong>Security and GRC Intern</strong>
+
             <span>
               Reviewed vendor security questionnaires, findings and compliance
               information.
@@ -966,6 +1116,7 @@
 
           <div class="experience-item">
             <strong>Information Technology Student</strong>
+
             <span>
               Studying technology, cybersecurity, cloud systems and political
               science.
@@ -974,14 +1125,16 @@
 
           <div class="experience-item">
             <strong>MoodyPi Team Project</strong>
+
             <span>
-              Helped develop an emotion-recognition experience using Raspberry Pi,
-              OpenCV and TensorFlow Lite.
+              Helped develop an emotion-recognition experience using Raspberry
+              Pi, OpenCV and TensorFlow Lite.
             </span>
           </div>
 
           <div class="experience-item">
             <strong>Cloud and Security Learning</strong>
+
             <span>
               Building experience with Azure, AWS, compliance and system
               administration.
@@ -990,7 +1143,10 @@
         </article>
 
         <article class="about-paper about-bio">
-          <h2>Welcome to<br>my Digi-Journal</h2>
+          <h2>
+            Welcome to<br>
+            my Digi-Journal
+          </h2>
 
           <p>
             I am a first-generation Mexican American Information Technology
@@ -1010,8 +1166,13 @@
             ideas that are shaping my career.
           </p>
 
-          <a class="resume-button" href="#" aria-label="Resume will be added later">
-            Download<br>my resume
+          <a
+            class="resume-button"
+            href="#"
+            aria-label="Resume will be added later"
+          >
+            Download<br>
+            my resume
           </a>
         </article>
 
@@ -1032,7 +1193,12 @@
             <li>HTML and CSS</li>
           </ul>
 
-          <h2 class="paper-title" style="margin-top: 35px;">Creative interests</h2>
+          <h2
+            class="paper-title"
+            style="margin-top: 35px;"
+          >
+            Creative interests
+          </h2>
 
           <ul class="skill-list">
             <li>Digital storytelling</li>
@@ -1051,20 +1217,24 @@
 
       <div class="work-grid">
         <article class="project-card">
-          <div class="placeholder project-image">MoodyPi project image</div>
+          <div class="placeholder project-image">
+            MoodyPi project image
+          </div>
 
           <div class="project-copy">
             <span class="project-number">01.</span>
+
             <h2>MoodyPi Emotion Recognition Project</h2>
 
             <p>
-              MoodyPi is a Raspberry Pi experience that uses a camera and machine
-              learning model to recognize facial expressions.
+              MoodyPi is a Raspberry Pi experience that uses a camera and
+              machine learning model to recognize facial expressions.
             </p>
 
             <p>
-              Our team used Python, OpenCV, TensorFlow Lite and a thermal printer
-              to transform a detected emotion into an interactive printed result.
+              Our team used Python, OpenCV, TensorFlow Lite and a thermal
+              printer to transform a detected emotion into an interactive
+              printed result.
             </p>
 
             <div class="project-tags">
@@ -1074,15 +1244,18 @@
         </article>
 
         <article class="project-card">
-          <div class="placeholder project-image">SeguraNet screenshot</div>
+          <div class="placeholder project-image">
+            SeguraNet screenshot
+          </div>
 
           <div class="project-copy">
             <span class="project-number">02.</span>
+
             <h2>SeguraNet Secure Cloud Storage</h2>
 
             <p>
-              SeguraNet is a secure file-management website developed with PHP and
-              Microsoft Azure.
+              SeguraNet is a secure file-management website developed with PHP
+              and Microsoft Azure.
             </p>
 
             <p>
@@ -1097,15 +1270,18 @@
         </article>
 
         <article class="project-card">
-          <div class="placeholder project-image">Windows Server lab screenshot</div>
+          <div class="placeholder project-image">
+            Windows Server lab screenshot
+          </div>
 
           <div class="project-copy">
             <span class="project-number">03.</span>
+
             <h2>Windows Server and Active Directory Lab</h2>
 
             <p>
-              This lab involved configuring Windows Server as a domain controller
-              and connecting a Windows 11 client to the domain.
+              This lab involved configuring Windows Server as a domain
+              controller and connecting a Windows 11 client to the domain.
             </p>
 
             <p>
@@ -1120,15 +1296,18 @@
         </article>
 
         <article class="project-card">
-          <div class="placeholder project-image">GRC experience image</div>
+          <div class="placeholder project-image">
+            GRC experience image
+          </div>
 
           <div class="project-copy">
             <span class="project-number">04.</span>
+
             <h2>Security and GRC Internship</h2>
 
             <p>
-              My internship introduced me to vendor security reviews, compliance
-              findings and risk follow-ups.
+              My internship introduced me to vendor security reviews,
+              compliance findings and risk follow-ups.
             </p>
 
             <p>
@@ -1161,7 +1340,10 @@
         </figure>
 
         <figure class="gallery-piece piece-three">
-          <div class="placeholder">Campus or graduation photo</div>
+          <div class="placeholder">
+            Campus or graduation photo
+          </div>
+
           <span>My college journey</span>
         </figure>
 
@@ -1180,8 +1362,19 @@
           <span>More memories coming soon</span>
         </figure>
 
-        <span class="gallery-decoration decoration-one" aria-hidden="true">✿</span>
-        <span class="gallery-decoration decoration-two" aria-hidden="true">★</span>
+        <span
+          class="gallery-decoration decoration-one"
+          aria-hidden="true"
+        >
+          ✿
+        </span>
+
+        <span
+          class="gallery-decoration decoration-two"
+          aria-hidden="true"
+        >
+          ★
+        </span>
       </div>
     </section>
 
@@ -1198,21 +1391,27 @@
             YOUR-EMAIL@example.com
           </a>
 
-          <a href="#" aria-label="LinkedIn link will be added later">
+          <a
+            href="#"
+            aria-label="LinkedIn link will be added later"
+          >
             LinkedIn
           </a>
 
-          <a href="#" aria-label="GitHub link will be added later">
+          <a
+            href="#"
+            aria-label="GitHub link will be added later"
+          >
             GitHub
           </a>
 
           <p>
-            My email is open to internship opportunities, entry-level positions,
-            collaborations and conversations about technology.
+            My email is open to internship opportunities, entry-level
+            positions, collaborations and conversations about technology.
           </p>
         </article>
 
-        <div class="large-signature">Jamara Sandoval</div>
+        <div class="large-signature">Jumara Sandoval</div>
       </div>
     </section>
   </main>
@@ -1228,7 +1427,10 @@
       });
 
       navigationButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.page === pageName);
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
       });
 
       window.scrollTo({
