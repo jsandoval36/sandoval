@@ -2,22 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8df">
 
   <title>Jumara Sandoval | Portfolio Journal</title>
 
-  <!-- Calligraphy font used only for the name at the top -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
     href="https://fonts.googleapis.com/css2?family=Italianno&display=swap"
@@ -32,7 +23,6 @@
       --light-blue: #d9eaf3;
       --wine: #791923;
       --dark-wine: #541019;
-      --soft-wine: #963b48;
       --ink: #301b1e;
       --shadow: rgba(62, 28, 31, 0.23);
     }
@@ -49,11 +39,6 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-
-      /*
-        Main blue and cream striped background
-      */
-
       background:
         repeating-linear-gradient(
           90deg,
@@ -62,7 +47,6 @@
           var(--cream) 72px,
           var(--cream) 144px
         );
-
       background-attachment: fixed;
       font-family: Georgia, "Times New Roman", serif;
     }
@@ -125,11 +109,6 @@
       border-bottom-color: var(--wine);
     }
 
-    /*
-      The elegant font is only used for
-      Jumara Sandoval at the top.
-    */
-
     .site-name {
       color: var(--wine);
       font-family: "Italianno", cursive;
@@ -147,14 +126,14 @@
       display: none;
       min-height: calc(100vh - 135px);
       padding: 40px 5% 80px;
-      animation: appear 0.45s ease;
+      animation: pageAppear 0.45s ease;
     }
 
     .page.active {
       display: block;
     }
 
-    @keyframes appear {
+    @keyframes pageAppear {
       from {
         opacity: 0;
         transform: translateY(8px);
@@ -202,7 +181,7 @@
       text-transform: uppercase;
     }
 
-    /* HOME COLLAGE */
+    /* HOME PAGE */
 
     .home-page {
       display: none;
@@ -214,17 +193,12 @@
       display: grid;
     }
 
-    /*
-      Main wine-red folder
-    */
-
     .folder {
       position: relative;
       width: min(1100px, 96%);
       min-height: 700px;
       margin: 35px auto 20px;
       padding: 55px;
-      color: var(--ink);
       background:
         repeating-linear-gradient(
           0deg,
@@ -263,14 +237,60 @@
       border-left: 1px solid rgba(255, 248, 223, 0.22);
     }
 
+    /* MAIN PORTRAIT */
+
+    .home-photo {
+      position: absolute;
+      z-index: 3;
+      top: 100px;
+      left: 5%;
+      width: 34%;
+      height: 440px;
+      padding: 13px 13px 48px;
+      background: var(--cream);
+      border: 1px solid var(--dark-wine);
+      box-shadow: 5px 8px 14px rgba(49, 18, 22, 0.32);
+      transform: rotate(5deg);
+    }
+
+    .home-photo .placeholder {
+      height: 100%;
+    }
+
+    .washi-tape {
+      position: absolute;
+      z-index: 12;
+      width: 85px;
+      height: 31px;
+      background: rgba(184, 215, 234, 0.76);
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 1px solid rgba(89, 124, 145, 0.2);
+      box-shadow: 0 2px 3px rgba(45, 39, 35, 0.12);
+      pointer-events: none;
+    }
+
+    .tape-one {
+      top: 82px;
+      left: 3.5%;
+      transform: rotate(-28deg);
+    }
+
+    .tape-two {
+      bottom: 135px;
+      left: 31%;
+      transform: rotate(-22deg);
+    }
+
+    /* CENTER INFORMATION PAPER */
+
     .intro-paper {
       position: absolute;
       z-index: 5;
-      top: 75px;
-      left: 37%;
-      width: 36%;
-      min-height: 510px;
-      padding: 55px 45px;
+      top: 58px;
+      left: 36%;
+      width: 37%;
+      min-height: 550px;
+      padding: 48px 38px 42px;
       background:
         repeating-linear-gradient(
           0deg,
@@ -282,7 +302,7 @@
         var(--cream);
       border: 1px solid var(--dark-wine);
       box-shadow: 4px 8px 14px rgba(51, 20, 25, 0.28);
-      transform: rotate(-1deg);
+      transform: rotate(-0.5deg);
     }
 
     .intro-paper::before,
@@ -305,12 +325,12 @@
     }
 
     .welcome {
-      margin: 0 0 30px;
+      margin: 0 0 22px;
       color: var(--wine);
       font-family: Arial, sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
-      line-height: 0.9;
+      line-height: 1;
       text-transform: uppercase;
     }
 
@@ -322,49 +342,34 @@
 
     .profile-lines li {
       display: grid;
-      grid-template-columns: 105px 1fr;
-      gap: 12px;
-      padding: 9px 0;
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 10px;
+      padding: 7px 0;
       border-bottom: 1px dotted var(--wine);
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .profile-lines strong {
       color: var(--wine);
       font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.05em;
+      font-size: 9px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     .handwritten {
       color: #4b3540;
       font-family: "Comic Sans MS", "Bradley Hand", cursive;
+      line-height: 1.3;
     }
 
-    .home-photo {
-      position: absolute;
-      z-index: 3;
-      top: 100px;
-      left: 5%;
-      width: 34%;
-      height: 440px;
-      padding: 13px 13px 48px;
-      background: var(--cream);
-      border: 1px solid var(--dark-wine);
-      box-shadow: 5px 8px 14px rgba(49, 18, 22, 0.32);
-      transform: rotate(5deg);
-    }
-
-    .home-photo .placeholder {
-      height: 100%;
-    }
+    /* JOURNAL COVER */
 
     .small-photo {
       position: absolute;
       z-index: 7;
       top: 34px;
-      right: 5%;
+      right: 4%;
       width: 27%;
       height: 250px;
       padding: 12px 12px 42px;
@@ -379,13 +384,15 @@
       min-height: 0;
     }
 
+    /* PROJECT TICKET */
+
     .project-ticket {
       position: absolute;
       z-index: 4;
-      right: 5%;
-      bottom: 55px;
-      width: 28%;
-      min-height: 230px;
+      right: 4%;
+      bottom: 28px;
+      width: 29%;
+      min-height: 210px;
       padding: 27px;
       color: var(--wine);
       background: var(--powder-blue);
@@ -395,13 +402,17 @@
     }
 
     .project-ticket h2 {
-      margin-top: 0;
+      margin: 0 0 12px;
       font-size: 25px;
       font-weight: normal;
     }
 
+    .project-ticket p {
+      margin-bottom: 15px;
+      line-height: 1.35;
+    }
+
     .project-ticket button {
-      margin-top: 15px;
       padding: 10px 15px;
       color: var(--cream);
       background: var(--wine);
@@ -413,34 +424,221 @@
       background: var(--cream);
     }
 
-    .sticker {
+    /* STICKERS */
+
+    .sticker-layer {
       position: absolute;
-      z-index: 10;
-      color: var(--cream);
+      z-index: 15;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sticker-image {
+      position: absolute;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(2px 4px 3px rgba(35, 12, 17, 0.32));
       user-select: none;
-      filter: drop-shadow(2px 4px 2px rgba(37, 12, 17, 0.35));
+      -webkit-user-drag: none;
     }
 
-    .sticker-star {
-      top: 40px;
-      left: 20px;
-      font-size: 60px;
-      transform: rotate(-12deg);
+    /* PAPERCLIP */
+
+    .star-paperclip {
+      z-index: 20;
+      top: 16px;
+      left: 65%;
+      width: 82px;
+      transform: rotate(4deg);
     }
 
-    .sticker-flower {
-      bottom: 30px;
+    /* GREEN CHARACTER */
+
+    .green-teacher {
+      z-index: 18;
+      top: 330px;
+      right: 20%;
+      width: 76px;
+      transform: rotate(-2deg);
+    }
+
+    /* AZTEC STAMP */
+
+    .aztec-stamp {
+      z-index: 18;
+      top: 300px;
+      right: 2%;
+      width: 79px;
+      transform: rotate(3deg);
+    }
+
+    /* SILVER STARS */
+
+    .silver-star {
+      --star-rotation: 0deg;
+      z-index: 19;
+      animation:
+        starFloat 4.5s ease-in-out infinite,
+        starTwinkle 3.2s ease-in-out infinite;
+      transition: filter 0.25s ease;
+    }
+
+    .silver-star:hover {
+      filter:
+        drop-shadow(2px 4px 3px rgba(35, 12, 17, 0.32))
+        brightness(1.18);
+    }
+
+    .main-silver-star {
+      --star-rotation: -8deg;
+      top: 42px;
+      left: 29%;
+      width: 105px;
+      animation-delay: -1.2s, -0.4s;
+    }
+
+    .star-one {
+      --star-rotation: -12deg;
+      top: -18px;
+      left: 6%;
+      width: 48px;
+      animation-delay: -0.3s, -1.5s;
+    }
+
+    .star-two {
+      --star-rotation: 8deg;
+      top: 250px;
+      left: -1%;
+      width: 48px;
+      animation-delay: -2.4s, -0.8s;
+    }
+
+    .star-three {
+      --star-rotation: -5deg;
+      top: 285px;
+      right: 27%;
+      width: 42px;
+      animation-delay: -1.8s, -2.3s;
+    }
+
+    .star-four {
+      --star-rotation: 12deg;
+      top: 205px;
+      right: -1%;
+      width: 53px;
+      animation-delay: -3.1s, -1.1s;
+    }
+
+    .star-five {
+      --star-rotation: -9deg;
+      right: 4%;
+      bottom: 12px;
+      width: 43px;
+      animation-delay: -0.9s, -2.8s;
+    }
+
+    @keyframes starFloat {
+      0%,
+      100% {
+        transform:
+          translateY(0)
+          rotate(var(--star-rotation))
+          scale(1);
+      }
+
+      50% {
+        transform:
+          translateY(-8px)
+          rotate(calc(var(--star-rotation) + 4deg))
+          scale(1.035);
+      }
+    }
+
+    @keyframes starTwinkle {
+      0%,
+      100% {
+        opacity: 0.92;
+        filter:
+          drop-shadow(2px 4px 3px rgba(35, 12, 17, 0.32))
+          brightness(1);
+      }
+
+      50% {
+        opacity: 1;
+        filter:
+          drop-shadow(2px 5px 5px rgba(35, 12, 17, 0.4))
+          brightness(1.2);
+      }
+    }
+
+    /* PINNED NOTE */
+
+    .pin-note {
+      position: absolute;
+      z-index: 17;
+      bottom: 20px;
+      left: 2%;
+      padding: 15px 24px;
+      color: var(--wine);
+      background: var(--cream);
+      border: 1px solid rgba(84, 16, 25, 0.35);
+      box-shadow: 3px 5px 8px rgba(39, 15, 19, 0.26);
+      font-family: "Comic Sans MS", "Bradley Hand", cursive;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      transform: rotate(-4deg);
+    }
+
+    .pin-note::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 17px;
+      height: 17px;
+      background: linear-gradient(135deg, #f1e1af, #77623e);
+      border-radius: 50%;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+      transform: translateX(-50%);
+    }
+
+    .heart-charm {
+      position: absolute;
+      z-index: 19;
+      bottom: 18px;
+      left: 48%;
+      color: #d7d7d7;
+      font-size: 42px;
+      line-height: 1;
+      text-shadow:
+        1px 1px 0 #4e4e4e,
+        -1px -1px 0 #ffffff,
+        2px 4px 3px rgba(34, 11, 15, 0.35);
+      transform: rotate(-5deg);
+    }
+
+    .cream-sparkle {
+      position: absolute;
+      z-index: 17;
+      top: 70px;
+      left: 1%;
+      color: var(--cream);
+      font-size: 52px;
+      text-shadow: 2px 4px 3px rgba(35, 12, 17, 0.25);
+      transform: rotate(-8deg);
+    }
+
+    .outline-flower {
+      position: absolute;
+      z-index: 17;
+      bottom: 10px;
       left: 28%;
       color: var(--powder-blue);
-      font-size: 70px;
-      transform: rotate(10deg);
-    }
-
-    .sticker-heart {
-      right: 31%;
-      bottom: 22px;
-      font-size: 52px;
-      transform: rotate(-8deg);
+      font-size: 48px;
+      text-shadow:
+        1px 1px 0 var(--cream),
+        -1px -1px 0 var(--wine);
     }
 
     /* ABOUT */
@@ -611,7 +809,7 @@
       line-height: 1.35;
     }
 
-    /* JOURNAL GALLERY */
+    /* GALLERY */
 
     .gallery-board {
       position: relative;
@@ -698,24 +896,6 @@
       width: 30%;
       height: 350px;
       transform: rotate(6deg);
-    }
-
-    .gallery-decoration {
-      position: absolute;
-      z-index: 20;
-      color: var(--wine);
-      font-size: 65px;
-      filter: drop-shadow(3px 4px 2px rgba(48, 12, 17, 0.2));
-    }
-
-    .decoration-one {
-      top: 330px;
-      left: 33%;
-    }
-
-    .decoration-two {
-      top: 335px;
-      right: 30%;
     }
 
     /* CONTACT */
@@ -810,11 +990,6 @@
       line-height: 1.6;
     }
 
-    /*
-      This signature keeps a regular handwritten style.
-      The special calligraphy remains only at the top.
-    */
-
     .large-signature {
       position: absolute;
       z-index: 8;
@@ -898,8 +1073,76 @@
         height: 300px;
       }
 
-      .sticker {
+      .intro-paper {
+        padding: 45px 25px 40px;
+      }
+
+      .profile-lines li {
+        grid-template-columns: 90px minmax(0, 1fr);
+      }
+
+      .washi-tape {
         display: none;
+      }
+
+      .sticker-layer {
+        position: relative;
+        inset: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5px 0;
+      }
+
+      .sticker-image,
+      .pin-note,
+      .heart-charm,
+      .cream-sparkle,
+      .outline-flower {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+      }
+
+      .main-silver-star {
+        width: 68px;
+      }
+
+      .star-one,
+      .star-two,
+      .star-three,
+      .star-four,
+      .star-five {
+        width: 38px;
+      }
+
+      .star-paperclip {
+        width: 65px;
+      }
+
+      .green-teacher {
+        width: 65px;
+      }
+
+      .aztec-stamp {
+        width: 62px;
+      }
+
+      .pin-note {
+        font-size: 13px;
+      }
+
+      .heart-charm {
+        font-size: 32px;
+      }
+
+      .cream-sparkle,
+      .outline-flower {
+        font-size: 35px;
       }
 
       .about-board {
@@ -957,10 +1200,6 @@
         transform: none;
       }
 
-      .gallery-decoration {
-        display: none;
-      }
-
       .contact-scene {
         min-height: 620px;
       }
@@ -975,6 +1214,17 @@
 
       .large-signature {
         font-size: 60px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1015,23 +1265,34 @@
     <section class="page home-page active" id="home">
       <div class="folder">
         <div class="home-photo">
-          <div class="placeholder">Your main portrait</div>
+          <div class="placeholder">
+            Your main portrait
+          </div>
         </div>
 
+        <span class="washi-tape tape-one" aria-hidden="true"></span>
+        <span class="washi-tape tape-two" aria-hidden="true"></span>
+
         <article class="intro-paper">
-          <p class="welcome">Welcome to the world of</p>
+          <p class="welcome">
+            Welcome to the world of
+          </p>
 
           <ul class="profile-lines">
             <li>
               <strong>Name</strong>
-              <span class="handwritten">Jumara Sandoval</span>
+
+              <span class="handwritten">
+                Jumara Sandoval
+              </span>
             </li>
 
             <li>
-              <strong>Area of study</strong>
+              <strong>Area of Study</strong>
 
               <span class="handwritten">
-                Information Technology
+                Information Technology — Systems &amp; Security,
+                with minors in Political Science and Religious Studies
               </span>
             </li>
 
@@ -1039,44 +1300,50 @@
               <strong>Interests</strong>
 
               <span class="handwritten">
-                Cybersecurity, GRC and cloud
+                Traveling, reading, and spending time with my dog
               </span>
             </li>
 
             <li>
-              <strong>Based in</strong>
-              <span class="handwritten">Georgia</span>
-            </li>
-
-            <li>
-              <strong>Current chapter</strong>
+              <strong>Based In</strong>
 
               <span class="handwritten">
-                Student, intern and creator
+                Georgia
               </span>
             </li>
 
             <li>
-              <strong>My story</strong>
+              <strong>Current Chapter</strong>
 
               <span class="handwritten">
-                First-generation Mexican American building a career in
-                technology.
+                Information Technology student at Georgia Gwinnett College
+                and Security Intern at NGHS
+              </span>
+            </li>
+
+            <li>
+              <strong>My Story</strong>
+
+              <span class="handwritten">
+                First-generation Mexican American building a career
+                in technology
               </span>
             </li>
           </ul>
         </article>
 
         <div class="small-photo">
-          <div class="placeholder">Your journal cover</div>
+          <div class="placeholder">
+            Your journal cover
+          </div>
         </div>
 
         <article class="project-ticket">
           <h2>My portfolio journal</h2>
 
           <p>
-            A collection of projects, experiences and lessons from my journey
-            through information technology.
+            A collection of projects, experiences and lessons from my
+            journey through information technology.
           </p>
 
           <button type="button" data-go="work">
@@ -1084,17 +1351,70 @@
           </button>
         </article>
 
-        <span class="sticker sticker-star" aria-hidden="true">
-          ✦
-        </span>
+        <div class="sticker-layer" aria-hidden="true">
+          <span class="cream-sparkle">✦</span>
 
-        <span class="sticker sticker-flower" aria-hidden="true">
-          ❀
-        </span>
+          <img
+            class="sticker-image silver-star main-silver-star"
+            src="silver-star.PNG"
+            alt=""
+          >
 
-        <span class="sticker sticker-heart" aria-hidden="true">
-          ♡
-        </span>
+          <img
+            class="sticker-image silver-star star-one"
+            src="silver-star.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image silver-star star-two"
+            src="silver-star.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image silver-star star-three"
+            src="silver-star.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image silver-star star-four"
+            src="silver-star.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image silver-star star-five"
+            src="silver-star.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image star-paperclip"
+            src="paperclip.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image green-teacher"
+            src="green-teacher.PNG"
+            alt=""
+          >
+
+          <img
+            class="sticker-image aztec-stamp"
+            src="aztec-stamp.PNG"
+            alt=""
+          >
+
+          <div class="pin-note">
+            IT • GRC • CLOUD
+          </div>
+
+          <span class="heart-charm">♡</span>
+          <span class="outline-flower">✿</span>
+        </div>
       </div>
     </section>
 
@@ -1103,14 +1423,16 @@
     <section class="page" id="about">
       <div class="about-board">
         <article class="about-paper about-experience">
-          <h2 class="paper-title">Experience and highlights</h2>
+          <h2 class="paper-title">
+            Experience and highlights
+          </h2>
 
           <div class="experience-item">
-            <strong>Security and GRC Intern</strong>
+            <strong>Security Intern at NGHS</strong>
 
             <span>
-              Reviewed vendor security questionnaires, findings and compliance
-              information.
+              Reviewed vendor security questionnaires, findings and
+              compliance information.
             </span>
           </div>
 
@@ -1118,8 +1440,8 @@
             <strong>Information Technology Student</strong>
 
             <span>
-              Studying technology, cybersecurity, cloud systems and political
-              science.
+              Studying systems, security, cloud technology, Political
+              Science and Religious Studies.
             </span>
           </div>
 
@@ -1127,8 +1449,8 @@
             <strong>MoodyPi Team Project</strong>
 
             <span>
-              Helped develop an emotion-recognition experience using Raspberry
-              Pi, OpenCV and TensorFlow Lite.
+              Helped develop an emotion-recognition experience using
+              Raspberry Pi, OpenCV and TensorFlow Lite.
             </span>
           </div>
 
@@ -1150,20 +1472,19 @@
 
           <p>
             I am a first-generation Mexican American Information Technology
-            student with an interest in cybersecurity, governance, risk and
-            compliance. My work combines technical learning with practical
-            experience.
+            student concentrating in Systems and Security, with minors in
+            Political Science and Religious Studies.
 
-            I enjoy creating projects that connect technology with real people.
-            From building Raspberry Pi projects to creating secure cloud
-            applications, I am always looking for opportunities to learn.
+            I am interested in cybersecurity, governance, risk, compliance
+            and cloud technology. My work combines technical learning with
+            practical experience.
 
-            My professional experience has helped me understand vendor risk,
-            security questionnaires, compliance findings and the importance of
-            clear communication.
+            My Security internship at NGHS has helped me understand vendor
+            risk, security questionnaires, compliance findings and the
+            importance of clear communication.
 
-            This portfolio is a living journal of the projects, experiences and
-            ideas that are shaping my career.
+            This portfolio is a living journal of the projects, experiences
+            and ideas shaping my career.
           </p>
 
           <a
@@ -1177,7 +1498,9 @@
         </article>
 
         <article class="about-paper about-skills">
-          <h2 class="paper-title">Technical interests</h2>
+          <h2 class="paper-title">
+            Technical interests
+          </h2>
 
           <ul class="skill-list">
             <li>Governance, risk and compliance</li>
@@ -1193,18 +1516,14 @@
             <li>HTML and CSS</li>
           </ul>
 
-          <h2
-            class="paper-title"
-            style="margin-top: 35px;"
-          >
-            Creative interests
+          <h2 class="paper-title" style="margin-top: 35px;">
+            Personal interests
           </h2>
 
           <ul class="skill-list">
-            <li>Digital storytelling</li>
-            <li>Portfolio design</li>
-            <li>Project presentations</li>
-            <li>Community-focused technology</li>
+            <li>Traveling</li>
+            <li>Reading</li>
+            <li>Spending time with my dog</li>
           </ul>
         </article>
       </div>
@@ -1213,7 +1532,9 @@
     <!-- SELECTED WORK -->
 
     <section class="page" id="work">
-      <h1 class="page-heading">Selected Work</h1>
+      <h1 class="page-heading">
+        Selected Work
+      </h1>
 
       <div class="work-grid">
         <article class="project-card">
@@ -1224,11 +1545,13 @@
           <div class="project-copy">
             <span class="project-number">01.</span>
 
-            <h2>MoodyPi Emotion Recognition Project</h2>
+            <h2>
+              MoodyPi Emotion Recognition Project
+            </h2>
 
             <p>
               MoodyPi is a Raspberry Pi experience that uses a camera and
-              machine learning model to recognize facial expressions.
+              machine-learning model to recognize facial expressions.
             </p>
 
             <p>
@@ -1251,20 +1574,24 @@
           <div class="project-copy">
             <span class="project-number">02.</span>
 
-            <h2>SeguraNet Secure Cloud Storage</h2>
+            <h2>
+              SeguraNet Secure Cloud Storage
+            </h2>
 
             <p>
-              SeguraNet is a secure file-management website developed with PHP
-              and Microsoft Azure.
+              SeguraNet is a secure file-management website developed with
+              PHP and Microsoft Azure.
             </p>
 
             <p>
               The project includes accounts, personal folders, file uploads,
-              previews, searching, sorting, malware scanning and cloud storage.
+              previews, searching, sorting, malware scanning and cloud
+              storage.
             </p>
 
             <div class="project-tags">
-              Microsoft Azure / PHP / Cloud Storage / Security / Web Development
+              Microsoft Azure / PHP / Cloud Storage / Security /
+              Web Development
             </div>
           </div>
         </article>
@@ -1277,7 +1604,9 @@
           <div class="project-copy">
             <span class="project-number">03.</span>
 
-            <h2>Windows Server and Active Directory Lab</h2>
+            <h2>
+              Windows Server and Active Directory Lab
+            </h2>
 
             <p>
               This lab involved configuring Windows Server as a domain
@@ -1290,20 +1619,23 @@
             </p>
 
             <div class="project-tags">
-              Windows Server / Active Directory / DNS / VirtualBox / Networking
+              Windows Server / Active Directory / DNS / VirtualBox /
+              Networking
             </div>
           </div>
         </article>
 
         <article class="project-card">
           <div class="placeholder project-image">
-            GRC experience image
+            NGHS security internship image
           </div>
 
           <div class="project-copy">
             <span class="project-number">04.</span>
 
-            <h2>Security and GRC Internship</h2>
+            <h2>
+              Security Internship at NGHS
+            </h2>
 
             <p>
               My internship introduced me to vendor security reviews,
@@ -1316,7 +1648,8 @@
             </p>
 
             <div class="project-tags">
-              GRC / Vendor Risk / Compliance / Security Reviews / Communication
+              GRC / Vendor Risk / Compliance / Security Reviews /
+              Communication
             </div>
           </div>
         </article>
@@ -1326,17 +1659,25 @@
     <!-- JOURNAL GALLERY -->
 
     <section class="page" id="gallery">
-      <h1 class="page-heading">Journal Gallery</h1>
+      <h1 class="page-heading">
+        Journal Gallery
+      </h1>
 
       <div class="gallery-board">
         <figure class="gallery-piece piece-one">
-          <div class="placeholder">Project showcase photo</div>
+          <div class="placeholder">
+            Project showcase photo
+          </div>
+
           <span>Presenting MoodyPi</span>
         </figure>
 
         <figure class="gallery-piece piece-two">
-          <div class="placeholder">Internship photo</div>
-          <span>Learning about GRC</span>
+          <div class="placeholder">
+            Internship photo
+          </div>
+
+          <span>Learning about security and GRC</span>
         </figure>
 
         <figure class="gallery-piece piece-three">
@@ -1344,37 +1685,32 @@
             Campus or graduation photo
           </div>
 
-          <span>My college journey</span>
+          <span>My Georgia Gwinnett College journey</span>
         </figure>
 
         <figure class="gallery-piece piece-four">
-          <div class="placeholder">SeguraNet image</div>
+          <div class="placeholder">
+            SeguraNet image
+          </div>
+
           <span>Building secure cloud projects</span>
         </figure>
 
         <figure class="gallery-piece piece-five">
-          <div class="placeholder">Personal journal picture</div>
+          <div class="placeholder">
+            Personal journal picture
+          </div>
+
           <span>Notes, ideas and inspiration</span>
         </figure>
 
         <figure class="gallery-piece piece-six">
-          <div class="placeholder">Favorite project photo</div>
+          <div class="placeholder">
+            Favorite project photo
+          </div>
+
           <span>More memories coming soon</span>
         </figure>
-
-        <span
-          class="gallery-decoration decoration-one"
-          aria-hidden="true"
-        >
-          ✿
-        </span>
-
-        <span
-          class="gallery-decoration decoration-two"
-          aria-hidden="true"
-        >
-          ★
-        </span>
       </div>
     </section>
 
@@ -1391,17 +1727,11 @@
             YOUR-EMAIL@example.com
           </a>
 
-          <a
-            href="#"
-            aria-label="LinkedIn link will be added later"
-          >
+          <a href="#" aria-label="LinkedIn link will be added later">
             LinkedIn
           </a>
 
-          <a
-            href="#"
-            aria-label="GitHub link will be added later"
-          >
+          <a href="#" aria-label="GitHub link will be added later">
             GitHub
           </a>
 
@@ -1411,7 +1741,9 @@
           </p>
         </article>
 
-        <div class="large-signature">Jumara Sandoval</div>
+        <div class="large-signature">
+          Jumara Sandoval
+        </div>
       </div>
     </section>
   </main>
