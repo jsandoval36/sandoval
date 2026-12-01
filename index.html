@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eadb">
+  <title>Jamara Sandoval — My Journal</title>
+  <style>
+    :root {
+      --paper: #f2eadb;
+      --ink: #302923;
+      --wine: #762c3d;
+      --rose: #c7807d;
+      --green: #78816a;
+      --line: #d7c8b1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 20%, #ffffff88, transparent 32%),
+        repeating-linear-gradient(0deg, #efe6d6 0 1px, #f4edde 1px 5px);
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+    }
+
+    button { font: inherit; }
+
+    .site {
+      width: min(1100px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: #766b5d;
+      font: 12px/1.4 Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 0 8px 18px;
+    }
+
+    .book {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      perspective: 1800px;
+      filter: drop-shadow(0 18px 18px #46382a35);
+    }
+
+    .cover, .inside {
+      position: relative;
+      min-height: 650px;
+      padding: clamp(28px, 5vw, 64px);
+      overflow: hidden;
+    }
+
+    .cover {
+      color: #f8eddb;
+      background:
+        radial-gradient(circle at 20% 25%, #ffffff13 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 70%, #00000012 0 1px, transparent 2px),
+        repeating-linear-gradient(8deg, transparent 0 7px, #ffffff08 8px 9px),
+        var(--wine);
+      border: 9px solid #4f2530;
+      border-radius: 13px 4px 4px 13px;
+      transform-origin: right center;
+      transition: transform .9s cubic-bezier(.2,.75,.2,1), opacity .5s;
+      z-index: 2;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid #e6cba766;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cover.open {
+      transform: rotateY(-105deg);
+      opacity: .15;
+      pointer-events: none;
+    }
+
+    .cover-label {
+      position: relative;
+      z-index: 1;
+      min-height: 510px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid #e9d7bd88;
+      padding: 28px;
+    }
+
+    .small-note {
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1;
+      font-weight: normal;
+      margin: 28px 0 16px;
+    }
+
+    .cover p {
+      max-width: 260px;
+      color: #f0dccc;
+      line-height: 1.6;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 43px;
+      filter: drop-shadow(2px 3px 0 #321c1d55);
+    }
+
+    .sticker.one { top: 24px; right: 26px; transform: rotate(12deg); }
+    .sticker.two { bottom: 28px; left: 24px; transform: rotate(-12deg); }
+
+    .open-button {
+      margin-top: 24px;
+      border: 1px solid #f2ddc3;
+      color: #fff4e3;
+      background: transparent;
+      padding: 12px 20px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .open-button:hover, .open-button:focus-visible {
+      color: var(--wine);
+      background: #f2ddc3;
+    }
+
+    .inside {
+      background:
+        repeating-linear-gradient(transparent 0 34px, #b9a99055 35px 36px),
+        var(--paper);
+      border: 1px solid #d4c5ae;
+      box-shadow: inset 8px 0 12px #57422a12;
+    }
+
+    .inside::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 18px;
+      border-left: 1px solid #bf777166;
+    }
+
+    .page-content { position: relative; z-index: 1; }
+
+    .date {
+      color: #817462;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 18px 0 12px;
+      color: var(--wine);
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: normal;
+    }
+
+    .intro {
+      max-width: 420px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 26px 0 18px;
+    }
+
+    .tab {
+      border: 1px solid #a99a82;
+      background: #f7f0e3;
+      color: var(--ink);
+      padding: 8px 11px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tab[aria-selected="true"] {
+      color: white;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .entry {
+      min-height: 170px;
+      padding: 16px 18px;
+      background: #fffaf0b8;
+      border: 1px solid #d7c8b1;
+      box-shadow: 2px 3px 0 #725b3a12;
+      line-height: 1.65;
+    }
+
+    .entry h3 {
+      color: var(--wine);
+      font-size: 21px;
+      font-weight: normal;
+      margin: 0 0 8px;
+    }
+
+    .entry p { margin: 0; }
+
+    .page-number {
+      position: absolute;
+      right: 28px;
+      bottom: 20px;
+      color: #8e806d;
+      font: 12px Arial, sans-serif;
+    }
+
+    footer {
+      padding: 17px 8px 0;
+      text-align: center;
+      color: #766b5d;
+      font: 12px Arial, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .site { width: min(560px, 94%); padding-top: 18px; }
+      .book { display: block; min-height: 0; }
+      .cover, .inside { min-height: 590px; }
+      .cover { border-radius: 13px; }
+      .cover.open { display: none; }
+      .inside { border-radius: 5px; }
+      .cover-label { min-height: 480px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <div class="topline">
+      <span>Personal portfolio</span>
+      <span>Est. 2026 · Georgia</span>
+    </div>
+
+    <section class="book" aria-label="Jamara's journal portfolio">
+      <div class="cover" id="cover">
+        <div class="cover-label">
+          <span class="small-note">A collection of work & little beginnings</span>
+          <h1>Jamara<br>Sandoval</h1>
+          <p>My journal of projects, learning, and the things I’m building along the way.</p>
+          <button class="open-button" id="openBook" type="button">Open the journal</button>
+        </div>
+        <span class="sticker one" aria-hidden="true">✿</span>
+        <span class="sticker two" aria-hidden="true">♡</span>
+      </div>
+
+      <article class="inside">
+        <div class="page-content">
+          <span class="date">A page from my portfolio</span>
+          <h2 id="sectionTitle">A little about me</h2>
+          <p class="intro" id="sectionIntro">
+            Welcome to my corner of the internet. I’m an Information Technology student
+            interested in security, technology, and making useful things.
+          </p>
+
+          <nav class="tabs" aria-label="Journal sections">
+            <button class="tab" type="button" data-page="about" aria-selected="true">About</button>
+            <button class="tab" type="button" data-page="projects" aria-selected="false">Projects</button>
+            <button class="tab" type="button" data-page="learning" aria-selected="false">What I’m learning</button>
+            <button class="tab" type="button" data-page="contact" aria-selected="false">Contact</button>
+          </nav>
+
+          <section class="entry" id="entry" aria-live="polite">
+            <h3>Notes about me</h3>
+            <p>
+              I’m a first-generation Mexican American college student studying Information
+              Technology. I enjoy learning how systems work and finding thoughtful ways
+              to make technology useful.
+            </p>
+          </section>
+        </div>
+        <span class="page-number">01</span>
+      </article>
+    </section>
+
+    <footer>Made with care, one page at a time.</footer>
+  </main>
+
+  <script>
+    const pages = {
+      about: {
+        title: "A little about me",
+        intro: "Welcome to my corner of the internet. I’m an Information Technology student interested in security, technology, and making useful things.",
+        heading: "Notes about me",
+        text: "I’m a first-generation Mexican American college student studying Information Technology. I enjoy learning how systems work and finding thoughtful ways to make technology useful."
+      },
+      projects: {
+        title: "Things I’ve made",
+        intro: "A few projects and experiences I’m proud to share. I’ll keep adding to this page as I learn and build.",
+        heading: "Project scrapbook",
+        text: "MoodyPi — a Raspberry Pi project that explores emotion recognition and creates a small printed response. More project notes are coming soon."
+      },
+      learning: {
+        title: "Currently learning",
+        intro: "This page is for the skills I’m practicing and the new ideas I’m exploring.",
+        heading: "Open notebook",
+        text: "I’m building my foundation in cybersecurity, cloud services, and governance, risk, and compliance. This section can grow with my experience."
+      },
+      contact: {
+        title: "Leave a note",
+        intro: "Thanks for taking a look through my journal. You can add your professional contact links here.",
+        heading: "Find me",
+        text: "Add your LinkedIn profile and email address here when you’re ready. For privacy, only include contact details you want to share publicly."
+      }
+    };
+
+    const tabs = document.querySelectorAll(".tab");
+    const title = document.querySelector("#sectionTitle");
+    const intro = document.querySelector("#sectionIntro");
+    const entry = document.querySelector("#entry");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const page = pages[tab.dataset.page];
+        title.textContent = page.title;
+        intro.textContent = page.intro;
+        entry.innerHTML = `<h3>${page.heading}</h3><p>${page.text}</p>`;
+        tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+      });
+    });
+
+    document.querySelector("#openBook").addEventListener("click", () => {
+      document.querySelector("#cover").classList.add("open");
+    });
+  </script>
+</body>
+</html>
