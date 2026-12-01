@@ -2,360 +2,1251 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2eadb">
-  <title>Jumara Sandoval — My Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Jumara Sandoval | Portfolio Journal</title>
+
   <style>
     :root {
-      --paper: #f2eadb;
-      --ink: #302923;
-      --wine: #762c3d;
-      --rose: #c7807d;
-      --green: #78816a;
-      --line: #d7c8b1;
+      --cream: #f3edda;
+      --paper: #fffdf6;
+      --pink: #bd7281;
+      --dark-pink: #864454;
+      --blue: #a8bed0;
+      --green: #7d8a65;
+      --burgundy: #722d40;
+      --ink: #211d1b;
+      --shadow: rgba(60, 43, 34, 0.22);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
+      min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 15% 20%, #ffffff88, transparent 32%),
-        repeating-linear-gradient(0deg, #efe6d6 0 1px, #f4edde 1px 5px);
+        repeating-linear-gradient(
+          0deg,
+          rgba(90, 70, 40, 0.025) 0,
+          rgba(90, 70, 40, 0.025) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        var(--cream);
       font-family: Georgia, "Times New Roman", serif;
-      min-height: 100vh;
     }
 
-    button { font: inherit; }
-
-    .site {
-      width: min(1100px, 94%);
-      margin: 0 auto;
-      padding: 28px 0 40px;
+    button,
+    a {
+      color: inherit;
+      font: inherit;
     }
 
-    .topline {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      color: #766b5d;
-      font: 12px/1.4 Arial, sans-serif;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 0 8px 18px;
+    button {
+      cursor: pointer;
     }
 
-    .book {
-      min-height: 650px;
+    /* Navigation */
+
+    .navigation {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      perspective: 1800px;
-      filter: drop-shadow(0 18px 18px #46382a35);
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 30px;
+      min-height: 85px;
+      padding: 16px 5%;
+      background: rgba(243, 237, 218, 0.94);
+      border-bottom: 1px solid rgba(60, 43, 34, 0.12);
+      backdrop-filter: blur(8px);
     }
 
-    .cover, .inside {
-      position: relative;
-      min-height: 650px;
-      padding: clamp(28px, 5vw, 64px);
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      padding: 4px 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      border-bottom-color: var(--ink);
+    }
+
+    .site-name {
+      font-size: clamp(25px, 3vw, 41px);
+      font-weight: normal;
+      white-space: nowrap;
+    }
+
+    /* General pages */
+
+    .page {
+      display: none;
+      min-height: calc(100vh - 85px);
+      padding: 40px 5% 80px;
+      animation: appear 0.45s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-heading {
+      margin: 25px 0 35px;
+      font-size: clamp(37px, 5vw, 70px);
+      font-weight: normal;
+    }
+
+    .placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      color: #625951;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #ded8ca,
+          #ded8ca 8px,
+          #e8e2d5 8px,
+          #e8e2d5 16px
+        );
+      border: 1px solid #bbb1a0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Home collage */
+
+    .home-page {
+      display: none;
+      place-items: center;
       overflow: hidden;
     }
 
-    .cover {
-      color: #f8eddb;
-      background:
-        radial-gradient(circle at 20% 25%, #ffffff13 0 2px, transparent 3px),
-        radial-gradient(circle at 70% 70%, #00000012 0 1px, transparent 2px),
-        repeating-linear-gradient(8deg, transparent 0 7px, #ffffff08 8px 9px),
-        var(--wine);
-      border: 9px solid #4f2530;
-      border-radius: 13px 4px 4px 13px;
-      transform-origin: right center;
-      transition: transform .9s cubic-bezier(.2,.75,.2,1), opacity .5s;
-      z-index: 2;
+    .home-page.active {
+      display: grid;
     }
 
-    .cover::after {
+    .folder {
+      position: relative;
+      width: min(1100px, 96%);
+      min-height: 700px;
+      margin: 20px auto;
+      padding: 55px;
+      background: #bf7482;
+      border-radius: 35px 35px 14px 14px;
+      box-shadow: 0 18px 34px var(--shadow);
+    }
+
+    .folder::before {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 1px solid #e6cba766;
-      border-radius: 6px;
-      pointer-events: none;
+      top: -23px;
+      left: 25px;
+      width: 230px;
+      height: 50px;
+      background: #bf7482;
+      border-radius: 20px 25px 0 0;
     }
 
-    .cover.open {
-      transform: rotateY(-105deg);
-      opacity: .15;
-      pointer-events: none;
-    }
-
-    .cover-label {
-      position: relative;
-      z-index: 1;
-      min-height: 510px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1px solid #e9d7bd88;
-      padding: 28px;
-    }
-
-    .small-note {
-      font: 11px Arial, sans-serif;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1;
-      font-weight: normal;
-      margin: 28px 0 16px;
-    }
-
-    .cover p {
-      max-width: 260px;
-      color: #f0dccc;
-      line-height: 1.6;
-    }
-
-    .sticker {
-      position: absolute;
-      font-size: 43px;
-      filter: drop-shadow(2px 3px 0 #321c1d55);
-    }
-
-    .sticker.one { top: 24px; right: 26px; transform: rotate(12deg); }
-    .sticker.two { bottom: 28px; left: 24px; transform: rotate(-12deg); }
-
-    .open-button {
-      margin-top: 24px;
-      border: 1px solid #f2ddc3;
-      color: #fff4e3;
-      background: transparent;
-      padding: 12px 20px;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: background .2s, color .2s;
-    }
-
-    .open-button:hover, .open-button:focus-visible {
-      color: var(--wine);
-      background: #f2ddc3;
-    }
-
-    .inside {
-      background:
-        repeating-linear-gradient(transparent 0 34px, #b9a99055 35px 36px),
-        var(--paper);
-      border: 1px solid #d4c5ae;
-      box-shadow: inset 8px 0 12px #57422a12;
-    }
-
-    .inside::before {
+    .folder::after {
       content: "";
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 18px;
-      border-left: 1px solid #bf777166;
+      left: 50%;
+      border-left: 1px solid rgba(73, 43, 48, 0.18);
     }
 
-    .page-content { position: relative; z-index: 1; }
+    .intro-paper {
+      position: absolute;
+      z-index: 5;
+      top: 75px;
+      left: 37%;
+      width: 36%;
+      min-height: 510px;
+      padding: 55px 45px;
+      background: #eee7d8;
+      border: 1px solid #c9bca9;
+      box-shadow: 4px 8px 14px rgba(51, 35, 29, 0.2);
+      transform: rotate(-1deg);
+    }
 
-    .date {
-      color: #817462;
-      font: 11px Arial, sans-serif;
-      letter-spacing: .14em;
+    .intro-paper::before,
+    .intro-paper::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      width: 28px;
+      height: 5px;
+      background: #7a7770;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .intro-paper::before {
+      top: 18px;
+    }
+
+    .intro-paper::after {
+      bottom: 18px;
+    }
+
+    .welcome {
+      margin: 0 0 30px;
+      font-family: Arial, sans-serif;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 0.9;
       text-transform: uppercase;
     }
 
-    h2 {
-      margin: 18px 0 12px;
-      color: var(--wine);
-      font-size: clamp(27px, 3vw, 38px);
-      font-weight: normal;
+    .profile-lines {
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .intro {
-      max-width: 420px;
-      font-size: 17px;
-      line-height: 1.7;
+    .profile-lines li {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dotted #7e7569;
+      font-size: 15px;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 26px 0 18px;
+    .profile-lines strong {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
-    .tab {
-      border: 1px solid #a99a82;
-      background: #f7f0e3;
-      color: var(--ink);
-      padding: 8px 11px;
-      cursor: pointer;
-      font-size: 14px;
+    .handwritten {
+      font-family: "Comic Sans MS", "Bradley Hand", cursive;
+      color: #4b4553;
     }
 
-    .tab[aria-selected="true"] {
-      color: white;
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .entry {
-      min-height: 170px;
-      padding: 16px 18px;
-      background: #fffaf0b8;
-      border: 1px solid #d7c8b1;
-      box-shadow: 2px 3px 0 #725b3a12;
-      line-height: 1.65;
-    }
-
-    .entry h3 {
-      color: var(--wine);
-      font-size: 21px;
-      font-weight: normal;
-      margin: 0 0 8px;
-    }
-
-    .entry p { margin: 0; }
-
-    .page-number {
+    .home-photo {
       position: absolute;
-      right: 28px;
-      bottom: 20px;
-      color: #8e806d;
-      font: 12px Arial, sans-serif;
+      z-index: 3;
+      top: 100px;
+      left: 5%;
+      width: 34%;
+      height: 440px;
+      padding: 13px 13px 48px;
+      background: white;
+      box-shadow: 5px 8px 14px rgba(49, 33, 27, 0.26);
+      transform: rotate(5deg);
     }
 
-    footer {
-      padding: 17px 8px 0;
+    .home-photo .placeholder {
+      height: 100%;
+    }
+
+    .small-photo {
+      position: absolute;
+      z-index: 7;
+      top: 34px;
+      right: 5%;
+      width: 27%;
+      height: 250px;
+      padding: 12px 12px 42px;
+      background: white;
+      box-shadow: 5px 7px 12px rgba(49, 33, 27, 0.22);
+      transform: rotate(7deg);
+    }
+
+    .small-photo .placeholder {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .project-ticket {
+      position: absolute;
+      z-index: 4;
+      right: 5%;
+      bottom: 55px;
+      width: 28%;
+      min-height: 230px;
+      padding: 27px;
+      color: #f9f2df;
+      background: #647047;
+      border: 2px dashed rgba(255, 255, 255, 0.55);
+      box-shadow: 4px 8px 12px rgba(43, 33, 26, 0.2);
+      transform: rotate(-5deg);
+    }
+
+    .project-ticket h2 {
+      margin-top: 0;
+      font-size: 25px;
+      font-weight: normal;
+    }
+
+    .project-ticket button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      color: #fff7e7;
+      background: transparent;
+      border: 1px solid #fff7e7;
+    }
+
+    .project-ticket button:hover {
+      color: var(--green);
+      background: #fff7e7;
+    }
+
+    .sticker {
+      position: absolute;
+      z-index: 10;
+      user-select: none;
+      filter: drop-shadow(2px 4px 2px rgba(37, 23, 18, 0.2));
+    }
+
+    .sticker-star {
+      top: 40px;
+      left: 20px;
+      font-size: 60px;
+      transform: rotate(-12deg);
+    }
+
+    .sticker-flower {
+      bottom: 30px;
+      left: 28%;
+      font-size: 70px;
+      transform: rotate(10deg);
+    }
+
+    .sticker-heart {
+      right: 31%;
+      bottom: 22px;
+      font-size: 52px;
+      transform: rotate(-8deg);
+    }
+
+    /* About */
+
+    .about-board {
+      position: relative;
+      min-height: 730px;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    .about-paper {
+      position: absolute;
+      padding: 35px;
+      box-shadow: 5px 8px 16px var(--shadow);
+    }
+
+    .about-bio {
+      z-index: 4;
+      top: 70px;
+      left: 30%;
+      width: 42%;
+      min-height: 540px;
+      background: var(--blue);
+      transform: rotate(1deg);
+    }
+
+    .about-bio h2 {
+      margin: 0 0 25px;
+      font-size: clamp(35px, 4vw, 60px);
+      font-weight: normal;
       text-align: center;
-      color: #766b5d;
-      font: 12px Arial, sans-serif;
     }
 
-    @media (max-width: 760px) {
-      .site { width: min(560px, 94%); padding-top: 18px; }
-      .book { display: block; min-height: 0; }
-      .cover, .inside { min-height: 590px; }
-      .cover { border-radius: 13px; }
-      .cover.open { display: none; }
-      .inside { border-radius: 5px; }
-      .cover-label { min-height: 480px; }
+    .about-bio p {
+      column-count: 2;
+      column-gap: 28px;
+      font-size: 15px;
+      line-height: 1.55;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+    .resume-button {
+      display: block;
+      width: fit-content;
+      margin: 35px auto 0;
+      padding: 15px 22px;
+      border: 3px double var(--ink);
+      text-decoration: none;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .about-experience {
+      z-index: 2;
+      top: 25px;
+      left: 1%;
+      width: 33%;
+      min-height: 570px;
+      background: #b76e7d;
+      transform: rotate(-6deg);
+    }
+
+    .about-skills {
+      z-index: 3;
+      top: 70px;
+      right: 1%;
+      width: 30%;
+      min-height: 570px;
+      background: #899273;
+      transform: rotate(7deg);
+    }
+
+    .paper-title {
+      margin: 0 0 24px;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      text-transform: uppercase;
+    }
+
+    .experience-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(32, 27, 24, 0.25);
+    }
+
+    .experience-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .skill-list {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.9;
+    }
+
+    /* Work */
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      min-height: 460px;
+      padding: 12px;
+      background: var(--paper);
+      border: 1px solid #d2c9b9;
+      box-shadow: 0 5px 12px rgba(63, 48, 38, 0.18);
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px) rotate(-0.3deg);
+    }
+
+    .project-image {
+      min-height: 430px;
+    }
+
+    .project-copy {
+      position: relative;
+      padding: 12px 22px 48px;
+    }
+
+    .project-number {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 15px;
+    }
+
+    .project-copy h2 {
+      max-width: 85%;
+      margin: 0 0 25px;
+      font-size: 24px;
+      font-weight: normal;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .project-copy p {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .project-tags {
+      position: absolute;
+      right: 20px;
+      bottom: 12px;
+      left: 22px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    /* Journal gallery */
+
+    .gallery-board {
+      position: relative;
+      min-height: 780px;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    .gallery-piece {
+      position: absolute;
+      padding: 10px 10px 35px;
+      background: white;
+      box-shadow: 4px 6px 13px rgba(47, 35, 27, 0.22);
+      transition: transform 0.25s ease, z-index 0s;
+    }
+
+    .gallery-piece:hover {
+      z-index: 30;
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    .gallery-piece .placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .gallery-piece span {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .piece-one {
+      top: 40px;
+      left: 2%;
+      width: 32%;
+      height: 320px;
+      transform: rotate(-6deg);
+    }
+
+    .piece-two {
+      top: 35px;
+      left: 37%;
+      width: 25%;
+      height: 260px;
+      transform: rotate(5deg);
+    }
+
+    .piece-three {
+      top: 50px;
+      right: 2%;
+      width: 30%;
+      height: 300px;
+      transform: rotate(-3deg);
+    }
+
+    .piece-four {
+      bottom: 40px;
+      left: 8%;
+      width: 27%;
+      height: 330px;
+      transform: rotate(4deg);
+    }
+
+    .piece-five {
+      bottom: 80px;
+      left: 39%;
+      width: 23%;
+      height: 280px;
+      transform: rotate(-5deg);
+    }
+
+    .piece-six {
+      right: 5%;
+      bottom: 25px;
+      width: 30%;
+      height: 350px;
+      transform: rotate(6deg);
+    }
+
+    .gallery-decoration {
+      position: absolute;
+      z-index: 20;
+      font-size: 65px;
+      filter: drop-shadow(3px 4px 2px rgba(48, 34, 27, 0.17));
+    }
+
+    .decoration-one {
+      top: 330px;
+      left: 33%;
+    }
+
+    .decoration-two {
+      top: 335px;
+      right: 30%;
+    }
+
+    /* Contact */
+
+    .contact-page.active {
+      display: grid;
+      place-items: center;
+    }
+
+    .contact-scene {
+      position: relative;
+      width: min(850px, 95%);
+      min-height: 680px;
+      margin: 20px auto;
+    }
+
+    .envelope {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      width: min(650px, 95%);
+      height: 410px;
+      background: #7e9ab7;
+      border: 1px solid #536c85;
+      box-shadow: 0 15px 28px var(--shadow);
+      transform: translateX(-50%);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      left: -1px;
+      width: 0;
+      height: 0;
+      border-right: 325px solid transparent;
+      border-bottom: 160px solid #9cb3cb;
+      border-left: 325px solid transparent;
+    }
+
+    .envelope::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 100%;
+      background:
+        linear-gradient(
+          32deg,
+          #718da9 0 49%,
+          transparent 50%
+        ),
+        linear-gradient(
+          -32deg,
+          #87a2bd 0 49%,
+          transparent 50%
+        );
+    }
+
+    .contact-card {
+      position: absolute;
+      z-index: 4;
+      top: 25px;
+      left: 50%;
+      width: min(500px, 80%);
+      min-height: 350px;
+      padding: 50px 45px;
+      background: #83966f;
+      box-shadow: 4px 7px 13px var(--shadow);
+      transform: translateX(-50%) rotate(-4deg);
+      text-align: center;
+    }
+
+    .contact-card h1 {
+      margin: 0 0 25px;
+      font-size: 45px;
+      font-weight: normal;
+    }
+
+    .contact-card a {
+      display: block;
+      margin: 13px 0;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .contact-card p {
+      margin-top: 30px;
+      line-height: 1.6;
+    }
+
+    .large-signature {
+      position: absolute;
+      z-index: 8;
+      right: 0;
+      bottom: -5px;
+      left: 0;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(60px, 10vw, 135px);
+      font-weight: normal;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 850px) {
+      .navigation {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px 4%;
+        text-align: center;
+      }
+
+      .site-name {
+        grid-row: 1;
+      }
+
+      .nav-group,
+      .nav-right {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 10px;
+      }
+
+      .folder {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-height: auto;
+        padding: 30px 20px;
+      }
+
+      .folder::after {
+        display: none;
+      }
+
+      .intro-paper,
+      .home-photo,
+      .small-photo,
+      .project-ticket {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        min-height: auto;
+        transform: none;
+      }
+
+      .home-photo,
+      .small-photo {
+        height: 300px;
+      }
+
+      .sticker {
+        display: none;
+      }
+
+      .about-board {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-height: auto;
+      }
+
+      .about-paper {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        width: 100%;
+        min-height: auto;
+        transform: none;
+      }
+
+      .about-bio p {
+        column-count: 1;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-image {
+        min-height: 300px;
+      }
+
+      .project-copy {
+        min-height: 340px;
+      }
+
+      .gallery-board {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 25px;
+        min-height: auto;
+      }
+
+      .gallery-piece {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        height: 330px;
+        transform: none;
+      }
+
+      .gallery-decoration {
+        display: none;
+      }
+
+      .contact-scene {
+        min-height: 620px;
+      }
+
+      .envelope::before {
+        display: none;
+      }
+
+      .contact-card {
+        width: 88%;
+      }
+
+      .large-signature {
+        font-size: 60px;
       }
     }
   </style>
 </head>
+
 <body>
-  <main class="site">
-    <div class="topline">
-      <span>Personal portfolio</span>
-      <span>Est. 2026 · Georgia</span>
-    </div>
+  <header class="navigation">
+    <nav class="nav-group" aria-label="Primary navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="about">About</button>
+      <button class="nav-link" data-page="work">Selected Work</button>
+    </nav>
 
-    <section class="book" aria-label="Jamara's journal portfolio">
-      <div class="cover" id="cover">
-        <div class="cover-label">
-          <span class="small-note">A collection of work & little beginnings</span>
-          <h1>Jamara<br>Sandoval</h1>
-          <p>My journal of projects, learning, and the things I’m building along the way.</p>
-          <button class="open-button" id="openBook" type="button">Open the journal</button>
+    <div class="site-name">Jamara Sandoval</div>
+
+    <nav class="nav-group nav-right" aria-label="Secondary navigation">
+      <button class="nav-link" data-page="gallery">Journal Gallery</button>
+      <button class="nav-link" data-page="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+
+    <section class="page home-page active" id="home">
+      <div class="folder">
+        <div class="home-photo">
+          <div class="placeholder">Your main portrait</div>
         </div>
-        <span class="sticker one" aria-hidden="true">✿</span>
-        <span class="sticker two" aria-hidden="true">♡</span>
-      </div>
 
-      <article class="inside">
-        <div class="page-content">
-          <span class="date">A page from my portfolio</span>
-          <h2 id="sectionTitle">A little about me</h2>
-          <p class="intro" id="sectionIntro">
-            Welcome to my corner of the internet. I’m an Information Technology student
-            interested in security, technology, and making useful things.
+        <article class="intro-paper">
+          <p class="welcome">Welcome to the world of</p>
+
+          <ul class="profile-lines">
+            <li>
+              <strong>Name</strong>
+              <span class="handwritten">Jamara Sandoval</span>
+            </li>
+
+            <li>
+              <strong>Area of study</strong>
+              <span class="handwritten">Information Technology</span>
+            </li>
+
+            <li>
+              <strong>Interests</strong>
+              <span class="handwritten">Cybersecurity, GRC and cloud</span>
+            </li>
+
+            <li>
+              <strong>Based in</strong>
+              <span class="handwritten">Georgia</span>
+            </li>
+
+            <li>
+              <strong>Current chapter</strong>
+              <span class="handwritten">Student, intern and creator</span>
+            </li>
+
+            <li>
+              <strong>My story</strong>
+              <span class="handwritten">
+                First-generation Mexican American building a career in technology.
+              </span>
+            </li>
+          </ul>
+        </article>
+
+        <div class="small-photo">
+          <div class="placeholder">Your journal cover</div>
+        </div>
+
+        <article class="project-ticket">
+          <h2>My portfolio journal</h2>
+
+          <p>
+            A collection of projects, experiences and lessons from my journey
+            through information technology.
           </p>
 
-          <nav class="tabs" aria-label="Journal sections">
-            <button class="tab" type="button" data-page="about" aria-selected="true">About</button>
-            <button class="tab" type="button" data-page="projects" aria-selected="false">Projects</button>
-            <button class="tab" type="button" data-page="learning" aria-selected="false">What I’m learning</button>
-            <button class="tab" type="button" data-page="contact" aria-selected="false">Contact</button>
-          </nav>
+          <button type="button" data-go="work">View my work</button>
+        </article>
 
-          <section class="entry" id="entry" aria-live="polite">
-            <h3>Notes about me</h3>
-            <p>
-              I’m a first-generation Mexican American college student studying Information
-              Technology. I enjoy learning how systems work and finding thoughtful ways
-              to make technology useful.
-            </p>
-          </section>
-        </div>
-        <span class="page-number">01</span>
-      </article>
+        <span class="sticker sticker-star" aria-hidden="true">✦</span>
+        <span class="sticker sticker-flower" aria-hidden="true">❀</span>
+        <span class="sticker sticker-heart" aria-hidden="true">♡</span>
+      </div>
     </section>
 
-    <footer>Made with care, one page at a time.</footer>
+    <!-- ABOUT -->
+
+    <section class="page" id="about">
+      <div class="about-board">
+        <article class="about-paper about-experience">
+          <h2 class="paper-title">Experience and highlights</h2>
+
+          <div class="experience-item">
+            <strong>Security and GRC Intern</strong>
+            <span>
+              Reviewed vendor security questionnaires, findings and compliance
+              information.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>Information Technology Student</strong>
+            <span>
+              Studying technology, cybersecurity, cloud systems and political
+              science.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>MoodyPi Team Project</strong>
+            <span>
+              Helped develop an emotion-recognition experience using Raspberry Pi,
+              OpenCV and TensorFlow Lite.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>Cloud and Security Learning</strong>
+            <span>
+              Building experience with Azure, AWS, compliance and system
+              administration.
+            </span>
+          </div>
+        </article>
+
+        <article class="about-paper about-bio">
+          <h2>Welcome to<br>my Digi-Journal</h2>
+
+          <p>
+            I am a first-generation Mexican American Information Technology
+            student with an interest in cybersecurity, governance, risk and
+            compliance. My work combines technical learning with practical
+            experience.
+
+            I enjoy creating projects that connect technology with real people.
+            From building Raspberry Pi projects to creating secure cloud
+            applications, I am always looking for opportunities to learn.
+
+            My professional experience has helped me understand vendor risk,
+            security questionnaires, compliance findings and the importance of
+            clear communication.
+
+            This portfolio is a living journal of the projects, experiences and
+            ideas that are shaping my career.
+          </p>
+
+          <a class="resume-button" href="#" aria-label="Resume will be added later">
+            Download<br>my resume
+          </a>
+        </article>
+
+        <article class="about-paper about-skills">
+          <h2 class="paper-title">Technical interests</h2>
+
+          <ul class="skill-list">
+            <li>Governance, risk and compliance</li>
+            <li>Cybersecurity</li>
+            <li>Microsoft Azure</li>
+            <li>AWS cloud services</li>
+            <li>Windows Server</li>
+            <li>Active Directory</li>
+            <li>Linux administration</li>
+            <li>Vendor risk reviews</li>
+            <li>Security questionnaires</li>
+            <li>Raspberry Pi</li>
+            <li>HTML and CSS</li>
+          </ul>
+
+          <h2 class="paper-title" style="margin-top: 35px;">Creative interests</h2>
+
+          <ul class="skill-list">
+            <li>Digital storytelling</li>
+            <li>Portfolio design</li>
+            <li>Project presentations</li>
+            <li>Community-focused technology</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+
+    <section class="page" id="work">
+      <h1 class="page-heading">Selected Work</h1>
+
+      <div class="work-grid">
+        <article class="project-card">
+          <div class="placeholder project-image">MoodyPi project image</div>
+
+          <div class="project-copy">
+            <span class="project-number">01.</span>
+            <h2>MoodyPi Emotion Recognition Project</h2>
+
+            <p>
+              MoodyPi is a Raspberry Pi experience that uses a camera and machine
+              learning model to recognize facial expressions.
+            </p>
+
+            <p>
+              Our team used Python, OpenCV, TensorFlow Lite and a thermal printer
+              to transform a detected emotion into an interactive printed result.
+            </p>
+
+            <div class="project-tags">
+              Raspberry Pi / Python / OpenCV / TensorFlow Lite / Teamwork
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="placeholder project-image">SeguraNet screenshot</div>
+
+          <div class="project-copy">
+            <span class="project-number">02.</span>
+            <h2>SeguraNet Secure Cloud Storage</h2>
+
+            <p>
+              SeguraNet is a secure file-management website developed with PHP and
+              Microsoft Azure.
+            </p>
+
+            <p>
+              The project includes accounts, personal folders, file uploads,
+              previews, searching, sorting, malware scanning and cloud storage.
+            </p>
+
+            <div class="project-tags">
+              Microsoft Azure / PHP / Cloud Storage / Security / Web Development
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="placeholder project-image">Windows Server lab screenshot</div>
+
+          <div class="project-copy">
+            <span class="project-number">03.</span>
+            <h2>Windows Server and Active Directory Lab</h2>
+
+            <p>
+              This lab involved configuring Windows Server as a domain controller
+              and connecting a Windows 11 client to the domain.
+            </p>
+
+            <p>
+              I worked with Active Directory Domain Services, DNS, network
+              configuration and user management.
+            </p>
+
+            <div class="project-tags">
+              Windows Server / Active Directory / DNS / VirtualBox / Networking
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="placeholder project-image">GRC experience image</div>
+
+          <div class="project-copy">
+            <span class="project-number">04.</span>
+            <h2>Security and GRC Internship</h2>
+
+            <p>
+              My internship introduced me to vendor security reviews, compliance
+              findings and risk follow-ups.
+            </p>
+
+            <p>
+              I reviewed security questionnaires and helped track information
+              needed to understand third-party security risk.
+            </p>
+
+            <div class="project-tags">
+              GRC / Vendor Risk / Compliance / Security Reviews / Communication
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- JOURNAL GALLERY -->
+
+    <section class="page" id="gallery">
+      <h1 class="page-heading">Journal Gallery</h1>
+
+      <div class="gallery-board">
+        <figure class="gallery-piece piece-one">
+          <div class="placeholder">Project showcase photo</div>
+          <span>Presenting MoodyPi</span>
+        </figure>
+
+        <figure class="gallery-piece piece-two">
+          <div class="placeholder">Internship photo</div>
+          <span>Learning about GRC</span>
+        </figure>
+
+        <figure class="gallery-piece piece-three">
+          <div class="placeholder">Campus or graduation photo</div>
+          <span>My college journey</span>
+        </figure>
+
+        <figure class="gallery-piece piece-four">
+          <div class="placeholder">SeguraNet image</div>
+          <span>Building secure cloud projects</span>
+        </figure>
+
+        <figure class="gallery-piece piece-five">
+          <div class="placeholder">Personal journal picture</div>
+          <span>Notes, ideas and inspiration</span>
+        </figure>
+
+        <figure class="gallery-piece piece-six">
+          <div class="placeholder">Favorite project photo</div>
+          <span>More memories coming soon</span>
+        </figure>
+
+        <span class="gallery-decoration decoration-one" aria-hidden="true">✿</span>
+        <span class="gallery-decoration decoration-two" aria-hidden="true">★</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="page contact-page" id="contact">
+      <div class="contact-scene">
+        <div class="envelope"></div>
+
+        <article class="contact-card">
+          <h1>Let’s connect</h1>
+
+          <a href="mailto:YOUR-EMAIL@example.com">
+            YOUR-EMAIL@example.com
+          </a>
+
+          <a href="#" aria-label="LinkedIn link will be added later">
+            LinkedIn
+          </a>
+
+          <a href="#" aria-label="GitHub link will be added later">
+            GitHub
+          </a>
+
+          <p>
+            My email is open to internship opportunities, entry-level positions,
+            collaborations and conversations about technology.
+          </p>
+        </article>
+
+        <div class="large-signature">Jamara Sandoval</div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const pages = {
-      about: {
-        title: "A little about me",
-        intro: "Welcome to my corner of the internet. I’m an Information Technology student interested in security, technology, and making useful things.",
-        heading: "Notes about me",
-        text: "I’m a first-generation Mexican American college student studying Information Technology. I enjoy learning how systems work and finding thoughtful ways to make technology useful."
-      },
-      projects: {
-        title: "Things I’ve made",
-        intro: "A few projects and experiences I’m proud to share. I’ll keep adding to this page as I learn and build.",
-        heading: "Project scrapbook",
-        text: "MoodyPi — a Raspberry Pi project that explores emotion recognition and creates a small printed response. More project notes are coming soon."
-      },
-      learning: {
-        title: "Currently learning",
-        intro: "This page is for the skills I’m practicing and the new ideas I’m exploring.",
-        heading: "Open notebook",
-        text: "I’m building my foundation in cybersecurity, cloud services, and governance, risk, and compliance. This section can grow with my experience."
-      },
-      contact: {
-        title: "Leave a note",
-        intro: "Thanks for taking a look through my journal. You can add your professional contact links here.",
-        heading: "Find me",
-        text: "Add your LinkedIn profile and email address here when you’re ready. For privacy, only include contact details you want to share publicly."
-      }
-    };
+    const pages = document.querySelectorAll(".page");
+    const navigationButtons = document.querySelectorAll(".nav-link");
+    const pageButtons = document.querySelectorAll("[data-go]");
 
-    const tabs = document.querySelectorAll(".tab");
-    const title = document.querySelector("#sectionTitle");
-    const intro = document.querySelector("#sectionIntro");
-    const entry = document.querySelector("#entry");
+    function openPage(pageName) {
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === pageName);
+      });
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const page = pages[tab.dataset.page];
-        title.textContent = page.title;
-        intro.textContent = page.intro;
-        entry.innerHTML = `<h3>${page.heading}</h3><p>${page.text}</p>`;
-        tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+      navigationButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.page === pageName);
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    navigationButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        openPage(button.dataset.page);
       });
     });
 
-    document.querySelector("#openBook").addEventListener("click", () => {
-      document.querySelector("#cover").classList.add("open");
+    pageButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        openPage(button.dataset.go);
+      });
     });
   </script>
 </body>
