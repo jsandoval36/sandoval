@@ -193,6 +193,31 @@
             transform: rotate(-1deg);
         }
 
+        /* BUTTON */
+
+        .wine-button {
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            color: white;
+            background: var(--wine);
+
+            border: 2px solid var(--dark-wine);
+
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .wine-button:hover {
+            background: var(--dark-wine);
+            transform: translateY(-3px);
+        }
+
         /* HOME */
 
         .journal-folder {
@@ -308,8 +333,6 @@
         }
 
         .home-center {
-            position: relative;
-
             display: flex;
             flex-direction: column;
             gap: 26px;
@@ -420,29 +443,6 @@
         .portfolio-ticket p {
             margin: 0 0 20px;
             line-height: 1.55;
-        }
-
-        .wine-button {
-            display: inline-block;
-
-            padding: 12px 20px;
-
-            color: white;
-            background: var(--wine);
-
-            border: 2px solid var(--dark-wine);
-
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .wine-button:hover {
-            background: var(--dark-wine);
-            transform: translateY(-3px);
         }
 
         /* STICKERS */
@@ -1304,7 +1304,7 @@
 
     <header class="site-header">
 
-        <nav class="nav-left" aria-label="Primary navigation">
+        <nav class="nav-left">
 
             <button
                 class="nav-button active"
@@ -1334,7 +1334,7 @@
 
         <h1 class="site-name">Jumara Sandoval</h1>
 
-        <nav class="nav-right" aria-label="Secondary navigation">
+        <nav class="nav-right">
 
             <button
                 class="nav-button"
@@ -1358,7 +1358,7 @@
 
     <main>
 
-        <!-- HOME PAGE -->
+        <!-- HOME -->
 
         <section id="home" class="page active">
 
@@ -1422,7 +1422,7 @@
 
                         <img
                             class="main-portrait"
-                            src="Jumara.png"
+                            src="Jumara..png"
                             alt="Portrait of Jumara Sandoval"
                         >
 
@@ -1439,9 +1439,7 @@
                             <h2>Welcome to the world of</h2>
 
                             <div class="profile-row">
-                                <span class="profile-label">
-                                    Name
-                                </span>
+                                <span class="profile-label">Name</span>
 
                                 <span class="profile-answer">
                                     Jumara Sandoval
@@ -1538,7 +1536,7 @@
 
         </section>
 
-        <!-- ABOUT PAGE -->
+        <!-- ABOUT -->
 
         <section id="about" class="page">
 
@@ -1741,7 +1739,7 @@
 
                                 <img
                                     class="memory-image"
-                                    src="mexico.jpeg"
+                                    src="mexico..jpeg"
                                     alt="Jumara traveling in Mexico"
                                 >
 
@@ -1778,7 +1776,7 @@
 
                                 <img
                                     class="memory-image"
-                                    src="dogs.jpeg"
+                                    src="dogs..jpeg"
                                     alt="Jumara spending time with her dogs"
                                 >
 
@@ -1808,7 +1806,7 @@
 
         </section>
 
-        <!-- SELECTED WORK PAGE -->
+        <!-- SELECTED WORK -->
 
         <section id="work" class="page">
 
@@ -1832,7 +1830,7 @@
 
                         <img
                             class="project-image"
-                            src="moody.jpeg"
+                            src="moody..jpeg"
                             alt="Jumara working on the MoodyPi project"
                         >
 
@@ -1849,21 +1847,10 @@
                         </p>
 
                         <div class="project-tags">
-                            <span class="project-tag">
-                                Raspberry Pi
-                            </span>
-
-                            <span class="project-tag">
-                                Python
-                            </span>
-
-                            <span class="project-tag">
-                                OpenCV
-                            </span>
-
-                            <span class="project-tag">
-                                TensorFlow Lite
-                            </span>
+                            <span class="project-tag">Raspberry Pi</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">OpenCV</span>
+                            <span class="project-tag">TensorFlow Lite</span>
                         </div>
 
                     </article>
@@ -1872,7 +1859,7 @@
 
                         <img
                             class="project-image"
-                            src="segura.jpeg"
+                            src="segura..jpeg"
                             alt="SeguraNet secure information management login page"
                         >
 
@@ -1892,17 +1879,13 @@
                                 Microsoft Azure
                             </span>
 
-                            <span class="project-tag">
-                                PHP
-                            </span>
+                            <span class="project-tag">PHP</span>
 
                             <span class="project-tag">
                                 Cloud Storage
                             </span>
 
-                            <span class="project-tag">
-                                Security
-                            </span>
+                            <span class="project-tag">Security</span>
                         </div>
 
                     </article>
@@ -1911,7 +1894,7 @@
 
                         <img
                             class="project-image"
-                            src="ad.jpeg"
+                            src="ad..jpeg"
                             alt="Windows Server and Active Directory project"
                         >
 
@@ -1938,13 +1921,8 @@
                                 Active Directory
                             </span>
 
-                            <span class="project-tag">
-                                DNS
-                            </span>
-
-                            <span class="project-tag">
-                                VirtualBox
-                            </span>
+                            <span class="project-tag">DNS</span>
+                            <span class="project-tag">VirtualBox</span>
                         </div>
 
                     </article>
@@ -1953,7 +1931,7 @@
 
                         <img
                             class="project-image project-logo"
-                            src="nghs.jpeg"
+                            src="nghs..jpeg"
                             alt="Northeast Georgia Health System logo"
                         >
 
@@ -1971,21 +1949,10 @@
                         </p>
 
                         <div class="project-tags">
-                            <span class="project-tag">
-                                GRC
-                            </span>
-
-                            <span class="project-tag">
-                                Vendor Risk
-                            </span>
-
-                            <span class="project-tag">
-                                Compliance
-                            </span>
-
-                            <span class="project-tag">
-                                Healthcare IT
-                            </span>
+                            <span class="project-tag">GRC</span>
+                            <span class="project-tag">Vendor Risk</span>
+                            <span class="project-tag">Compliance</span>
+                            <span class="project-tag">Healthcare IT</span>
                         </div>
 
                     </article>
@@ -2035,7 +2002,7 @@
 
                         <img
                             class="gallery-image"
-                            src="mexico.jpeg"
+                            src="mexico..jpeg"
                             alt="Jumara traveling in Mexico"
                         >
 
@@ -2053,7 +2020,7 @@
 
                         <img
                             class="gallery-image"
-                            src="dogs.jpeg"
+                            src="dogs..jpeg"
                             alt="Jumara spending time with her dogs"
                         >
 
@@ -2072,7 +2039,7 @@
 
         </section>
 
-        <!-- CONTACT PAGE -->
+        <!-- CONTACT -->
 
         <section id="contact" class="page">
 
