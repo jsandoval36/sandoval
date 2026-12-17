@@ -10,7 +10,6 @@
 
     <title>Jumara Sandoval | Portfolio Journal</title>
 
-    <!-- Fonts -->
     <link
         rel="preconnect"
         href="https://fonts.googleapis.com"
@@ -31,17 +30,12 @@
         :root {
             --wine: #7d1424;
             --dark-wine: #54101c;
-            --light-wine: #a23140;
-
             --blue: #b6d8ec;
             --deep-blue: #78a9c7;
-
             --cream: #fff8df;
             --paper: #fffbed;
             --ink: #382f2e;
-
-            --shadow:
-                0 18px 35px rgba(66, 32, 32, 0.22);
+            --shadow: 0 18px 35px rgba(66, 32, 32, 0.22);
         }
 
         * {
@@ -53,9 +47,10 @@
         }
 
         body {
+            min-height: 100vh;
             margin: 0;
+
             color: var(--ink);
-            font-family: "Libre Baskerville", Georgia, serif;
 
             background:
                 repeating-linear-gradient(
@@ -66,7 +61,7 @@
                     var(--cream) 164px
                 );
 
-            min-height: 100vh;
+            font-family: "Libre Baskerville", Georgia, serif;
         }
 
         button,
@@ -78,9 +73,7 @@
             max-width: 100%;
         }
 
-        /* ---------------------------- */
-        /* HEADER                       */
-        /* ---------------------------- */
+        /* HEADER */
 
         .site-header {
             position: sticky;
@@ -101,6 +94,7 @@
 
         .site-name {
             margin: 0;
+
             color: var(--wine);
 
             font-family: "Italianno", cursive;
@@ -114,7 +108,7 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 25px;
         }
 
         .nav-left {
@@ -130,11 +124,12 @@
 
             color: var(--wine);
             background: transparent;
+
             border: 0;
             border-bottom: 2px solid transparent;
 
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -149,19 +144,14 @@
             transform: translateY(-2px);
         }
 
-        /* ---------------------------- */
-        /* PAGE CONTROLS                */
-        /* ---------------------------- */
-
-        main {
-            width: 100%;
-        }
+        /* PAGES */
 
         .page {
             display: none;
+
             width: 100%;
             min-height: calc(100vh - 126px);
-            padding: 65px 5% 100px;
+            padding: 70px 5% 100px;
         }
 
         .page.active {
@@ -181,9 +171,29 @@
             }
         }
 
-        /* ---------------------------- */
-        /* HOME PAGE                    */
-        /* ---------------------------- */
+        .section-wrapper {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            width: fit-content;
+            margin: 0 auto 55px;
+            padding: 15px 42px;
+
+            color: var(--cream);
+            background: var(--wine);
+
+            border: 3px solid var(--dark-wine);
+            box-shadow: 8px 8px 0 rgba(84, 16, 28, 0.18);
+
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            text-align: center;
+
+            transform: rotate(-1deg);
+        }
+
+        /* HOME */
 
         .journal-folder {
             position: relative;
@@ -208,6 +218,7 @@
 
         .journal-folder::before {
             content: "";
+
             position: absolute;
             top: -37px;
             left: 30px;
@@ -216,6 +227,7 @@
             height: 76px;
 
             background: var(--wine);
+
             border: 4px solid var(--dark-wine);
             border-bottom: 0;
             border-radius: 28px 28px 0 0;
@@ -228,6 +240,7 @@
             left: 50%;
 
             width: 2px;
+
             background: rgba(255, 255, 255, 0.08);
         }
 
@@ -237,67 +250,66 @@
 
             display: grid;
             grid-template-columns: 0.9fr 1.15fr;
-            gap: 26px;
-
+            gap: 28px;
             align-items: center;
-        }
-
-        .portrait-polaroid,
-        .journal-polaroid {
-            background: var(--cream);
-            border: 1px solid rgba(79, 37, 31, 0.5);
-            box-shadow: 0 12px 22px rgba(43, 15, 20, 0.27);
         }
 
         .portrait-polaroid {
             position: relative;
-            transform: rotate(3deg);
+
             padding: 20px 20px 58px;
+
+            background: var(--cream);
+
+            border: 1px solid rgba(79, 37, 31, 0.5);
+            box-shadow: 0 12px 22px rgba(43, 15, 20, 0.27);
+
+            transform: rotate(3deg);
         }
 
-        .portrait-space {
-            min-height: 465px;
+        .main-portrait {
+            display: block;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-
-            color: var(--wine);
-
-            background:
-                repeating-linear-gradient(
-                    45deg,
-                    var(--blue),
-                    var(--blue) 10px,
-                    var(--cream) 10px,
-                    var(--cream) 20px
-                );
+            width: 100%;
+            height: 465px;
 
             border: 1px solid var(--wine);
 
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .portrait-caption {
+            position: absolute;
+            right: 20px;
+            bottom: 18px;
+            left: 20px;
+
+            color: var(--wine);
+
+            font-family: "Patrick Hand", cursive;
+            font-size: 1.25rem;
+            text-align: center;
         }
 
         .washi-tape {
             position: absolute;
             top: -16px;
             left: 50%;
+            z-index: 2;
 
             width: 130px;
             height: 38px;
 
             background: rgba(166, 209, 235, 0.9);
-            transform: translateX(-50%) rotate(-3deg);
             opacity: 0.9;
+
+            transform: translateX(-50%) rotate(-3deg);
         }
 
         .home-center {
             position: relative;
+
             display: flex;
             flex-direction: column;
             gap: 26px;
@@ -318,12 +330,14 @@
 
             border: 1px solid rgba(93, 51, 43, 0.52);
             box-shadow: 0 10px 22px rgba(48, 19, 24, 0.25);
+
             transform: rotate(-1deg);
         }
 
         .profile-paper::before,
         .profile-paper::after {
             content: "";
+
             position: absolute;
             left: 22px;
 
@@ -345,11 +359,11 @@
             margin: 0 0 28px;
 
             color: var(--wine);
-            text-align: center;
 
             font-family: Arial, Helvetica, sans-serif;
             font-size: clamp(1rem, 2vw, 1.35rem);
             letter-spacing: 0.06em;
+            text-align: center;
             text-transform: uppercase;
         }
 
@@ -359,6 +373,7 @@
             gap: 18px;
 
             padding: 13px 0;
+
             border-bottom: 1px dotted rgba(100, 55, 47, 0.55);
         }
 
@@ -388,13 +403,16 @@
             padding: 30px;
 
             background: var(--blue);
+
             border: 2px dashed var(--wine);
             box-shadow: 0 8px 18px rgba(43, 15, 20, 0.25);
+
             transform: rotate(-3deg);
         }
 
         .portfolio-ticket h3 {
             margin: 0 0 12px;
+
             color: var(--wine);
             font-weight: 400;
         }
@@ -411,6 +429,7 @@
 
             color: white;
             background: var(--wine);
+
             border: 2px solid var(--dark-wine);
 
             font-size: 0.82rem;
@@ -426,35 +445,40 @@
             transform: translateY(-3px);
         }
 
-        /* ---------------------------- */
-        /* HOME DECORATIONS             */
-        /* ---------------------------- */
+        /* STICKERS */
 
         .sticker {
             position: absolute;
             z-index: 8;
-            pointer-events: none;
+
             object-fit: contain;
+            pointer-events: none;
         }
 
         .paperclip {
             top: -25px;
             right: 26%;
+
             width: 78px;
+
             transform: rotate(10deg);
         }
 
         .green-teacher {
             right: 20px;
             bottom: 38px;
+
             width: 122px;
+
             transform: rotate(3deg);
         }
 
         .aztec-stamp {
-            right: 30px;
             top: 165px;
+            right: 30px;
+
             width: 105px;
+
             transform: rotate(7deg);
         }
 
@@ -466,6 +490,7 @@
             height: 54px;
 
             object-fit: contain;
+
             filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.22));
 
             animation:
@@ -481,28 +506,36 @@
         .star-two {
             top: 34px;
             right: 160px;
+
             width: 42px;
+
             animation-delay: -1s;
         }
 
         .star-three {
             right: 150px;
             bottom: 130px;
+
             width: 48px;
+
             animation-delay: -2s;
         }
 
         .star-four {
-            left: 45%;
             bottom: 18px;
+            left: 45%;
+
             width: 38px;
+
             animation-delay: -0.5s;
         }
 
         .star-five {
-            left: 29%;
             top: 18px;
+            left: 29%;
+
             width: 35px;
+
             animation-delay: -2.5s;
         }
 
@@ -521,6 +554,7 @@
             0%,
             100% {
                 opacity: 0.75;
+
                 filter:
                     drop-shadow(0 5px 4px rgba(0, 0, 0, 0.2))
                     brightness(0.95);
@@ -528,39 +562,14 @@
 
             50% {
                 opacity: 1;
+
                 filter:
                     drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))
                     brightness(1.25);
             }
         }
 
-        /* ---------------------------- */
-        /* SHARED INNER PAGE STYLES     */
-        /* ---------------------------- */
-
-        .section-wrapper {
-            width: min(1180px, 100%);
-            margin: 0 auto;
-        }
-
-        .section-heading {
-            width: fit-content;
-            margin: 0 auto 55px;
-            padding: 15px 42px;
-
-            color: var(--cream);
-            background: var(--wine);
-            border: 3px solid var(--dark-wine);
-            box-shadow: 8px 8px 0 rgba(84, 16, 28, 0.18);
-            transform: rotate(-1deg);
-
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            text-align: center;
-        }
-
-        /* ---------------------------- */
-        /* ABOUT PAGE                   */
-        /* ---------------------------- */
+        /* ABOUT */
 
         .about-journal {
             display: grid;
@@ -570,18 +579,20 @@
         }
 
         .experience-card {
-            position: relative;
             padding: 42px 38px;
 
             color: var(--cream);
-            background: linear-gradient(
-                155deg,
-                #981f32,
-                var(--wine)
-            );
+
+            background:
+                linear-gradient(
+                    155deg,
+                    #981f32,
+                    var(--wine)
+                );
 
             border: 3px solid var(--dark-wine);
             box-shadow: var(--shadow);
+
             transform: rotate(-2deg);
         }
 
@@ -589,6 +600,7 @@
             margin: 0 0 26px;
 
             color: white;
+
             font-family: Arial, Helvetica, sans-serif;
             font-size: 1.12rem;
             letter-spacing: 0.06em;
@@ -597,6 +609,7 @@
 
         .experience-item {
             padding: 18px 0;
+
             border-bottom: 1px solid rgba(255, 248, 223, 0.35);
         }
 
@@ -611,13 +624,12 @@
 
         .experience-item p {
             margin: 0;
+
             font-size: 0.88rem;
             line-height: 1.6;
         }
 
         .about-main-paper {
-            position: relative;
-
             padding: 55px 52px 52px;
 
             background:
@@ -629,11 +641,13 @@
 
             border: 2px solid rgba(71, 37, 34, 0.6);
             box-shadow: var(--shadow);
+
             transform: rotate(1deg);
         }
 
         .about-main-paper h1 {
             margin: 0 0 28px;
+
             color: var(--wine);
 
             font-size: clamp(2.3rem, 5vw, 4.4rem);
@@ -667,14 +681,13 @@
             margin-top: 28px;
         }
 
-        /* Fixes the cut-off problem */
         .interests-layout {
             display: grid;
-            grid-template-columns: 0.72fr 1.28fr;
+            grid-template-columns: 0.68fr 1.32fr;
             gap: 28px;
 
             width: 95%;
-            margin: 35px auto 0;
+            margin: 40px auto 0;
 
             align-items: start;
         }
@@ -683,10 +696,10 @@
         .personal-card {
             height: auto;
             min-height: 100%;
-
             padding: 36px;
 
             background: var(--cream);
+
             border: 2px solid rgba(81, 43, 39, 0.65);
             box-shadow: var(--shadow);
 
@@ -698,7 +711,6 @@
         }
 
         .personal-card {
-            position: relative;
             transform: rotate(-1deg);
         }
 
@@ -707,6 +719,7 @@
             margin: 0 0 24px;
 
             color: var(--wine);
+
             font-family: Arial, Helvetica, sans-serif;
             font-size: 1rem;
             letter-spacing: 0.06em;
@@ -723,6 +736,7 @@
 
         .personal-card h3 {
             margin: 0 0 12px;
+
             color: var(--wine);
             font-size: 1.7rem;
         }
@@ -745,6 +759,7 @@
 
             color: var(--wine);
             background: var(--blue);
+
             border: 1px solid var(--deep-blue);
             border-radius: 30px;
 
@@ -752,7 +767,6 @@
             font-size: 1.08rem;
         }
 
-        /* Get to know me photo section */
         .personal-photo-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -763,6 +777,7 @@
             padding: 12px 12px 19px;
 
             background: #fffdf2;
+
             border: 1px solid rgba(77, 42, 38, 0.55);
             box-shadow: 0 8px 14px rgba(55, 25, 26, 0.17);
 
@@ -789,45 +804,36 @@
             transform: rotate(0) translateY(-5px);
         }
 
-        .memory-image-placeholder {
-            min-height: 170px;
+        .memory-image {
+            display: block;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 15px;
-            text-align: center;
-
-            color: var(--wine);
-
-            background:
-                repeating-linear-gradient(
-                    45deg,
-                    var(--blue),
-                    var(--blue) 10px,
-                    var(--cream) 10px,
-                    var(--cream) 20px
-                );
+            width: 100%;
+            height: 235px;
 
             border: 1px solid rgba(88, 40, 42, 0.52);
 
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            line-height: 1.5;
-            text-transform: uppercase;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .memory-image.books-image {
+            padding: 10px;
+
+            background: var(--blue);
+
+            object-fit: contain;
         }
 
         .memory-photo h4 {
             margin: 15px 0 7px;
+
             color: var(--wine);
             font-size: 1rem;
         }
 
         .memory-photo p {
             margin: 0;
+
             font-size: 0.78rem;
             line-height: 1.5;
         }
@@ -839,27 +845,49 @@
 
             color: var(--wine);
             background: var(--blue);
+
             border: 2px dashed var(--wine);
             box-shadow: 0 8px 15px rgba(52, 24, 28, 0.16);
 
             text-align: center;
+
             transform: rotate(-1deg);
         }
 
-        /* ---------------------------- */
-        /* SELECTED WORK                */
-        /* ---------------------------- */
+        /* SELECTED WORK */
+
+        .work-introduction {
+            width: min(750px, 100%);
+            margin: -25px auto 50px;
+            padding: 22px 30px;
+
+            background: var(--cream);
+
+            border: 2px solid var(--wine);
+            box-shadow: 6px 6px 0 rgba(125, 20, 36, 0.15);
+
+            line-height: 1.7;
+            text-align: center;
+
+            transform: rotate(0.5deg);
+        }
 
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 38px;
+
+            align-items: stretch;
         }
 
         .project-card {
+            display: flex;
+            flex-direction: column;
+
             padding: 20px 20px 30px;
 
             background: var(--cream);
+
             border: 2px solid rgba(82, 43, 38, 0.65);
             box-shadow: var(--shadow);
 
@@ -867,7 +895,7 @@
         }
 
         .project-card:nth-child(1) {
-            transform: rotate(-2deg);
+            transform: rotate(-1.5deg);
         }
 
         .project-card:nth-child(2) {
@@ -875,6 +903,10 @@
         }
 
         .project-card:nth-child(3) {
+            transform: rotate(1.5deg);
+        }
+
+        .project-card:nth-child(4) {
             transform: rotate(-1deg);
         }
 
@@ -883,40 +915,64 @@
         }
 
         .project-image {
-            min-height: 220px;
+            display: block;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            height: 340px;
 
-            padding: 20px;
-            color: var(--wine);
-
-            background:
-                repeating-linear-gradient(
-                    45deg,
-                    var(--blue),
-                    var(--blue) 10px,
-                    var(--cream) 10px,
-                    var(--cream) 20px
-                );
-
+            background: var(--blue);
             border: 1px solid var(--wine);
-            text-align: center;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .project-image.project-logo {
+            padding: 25px;
+
+            background: white;
+
+            object-fit: contain;
         }
 
         .project-card h3 {
             margin: 22px 0 10px;
+
             color: var(--wine);
         }
 
         .project-card p {
+            margin: 0;
+
             line-height: 1.65;
         }
 
-        /* ---------------------------- */
-        /* JOURNAL GALLERY              */
-        /* ---------------------------- */
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .project-tag {
+            padding: 6px 10px;
+
+            color: var(--wine);
+            background: var(--blue);
+
+            border: 1px solid var(--deep-blue);
+            border-radius: 20px;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* GALLERY */
 
         .gallery-introduction {
             width: min(700px, 100%);
@@ -940,6 +996,7 @@
             padding: 15px 15px 25px;
 
             background: var(--cream);
+
             border: 2px solid rgba(87, 43, 39, 0.6);
             box-shadow: var(--shadow);
         }
@@ -953,17 +1010,16 @@
         }
 
         .gallery-image {
-            min-height: 260px;
+            display: block;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            height: 290px;
 
             background: var(--blue);
             border: 1px solid var(--wine);
 
-            color: var(--wine);
-            text-align: center;
+            object-fit: cover;
+            object-position: center;
         }
 
         .gallery-entry h3 {
@@ -975,9 +1031,7 @@
             line-height: 1.6;
         }
 
-        /* ---------------------------- */
-        /* CONTACT PAGE                 */
-        /* ---------------------------- */
+        /* CONTACT */
 
         .contact-envelope {
             position: relative;
@@ -987,6 +1041,7 @@
             padding: 90px 55px 70px;
 
             background: var(--blue);
+
             border: 4px solid var(--deep-blue);
             box-shadow: var(--shadow);
         }
@@ -994,6 +1049,7 @@
         .contact-envelope::before,
         .contact-envelope::after {
             content: "";
+
             position: absolute;
             top: 0;
 
@@ -1021,15 +1077,18 @@
 
             color: var(--cream);
             background: var(--wine);
+
             border: 3px solid var(--dark-wine);
             box-shadow: 0 13px 25px rgba(58, 22, 26, 0.27);
 
             text-align: center;
+
             transform: rotate(-1deg);
         }
 
         .contact-card h2 {
             margin: 0 0 12px;
+
             font-size: clamp(2rem, 4vw, 3.3rem);
         }
 
@@ -1049,6 +1108,7 @@
 
             color: var(--wine);
             background: var(--cream);
+
             border: 2px solid var(--dark-wine);
 
             font-family: Arial, Helvetica, sans-serif;
@@ -1065,10 +1125,6 @@
             transform: translateY(-3px);
         }
 
-        /* ---------------------------- */
-        /* FOOTER                       */
-        /* ---------------------------- */
-
         footer {
             padding: 24px;
 
@@ -1079,9 +1135,7 @@
             text-align: center;
         }
 
-        /* ---------------------------- */
-        /* TABLET                       */
-        /* ---------------------------- */
+        /* TABLETS */
 
         @media (max-width: 1050px) {
             .site-header {
@@ -1115,34 +1169,25 @@
                 margin: 0 auto;
             }
 
-            .portrait-space {
-                min-height: 380px;
-            }
-
             .interests-layout {
                 grid-template-columns: 1fr;
                 width: 100%;
-            }
-
-            .project-grid,
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
             }
 
             .green-teacher,
             .aztec-stamp {
                 position: relative;
                 inset: auto;
+
                 display: inline-block;
+
                 margin: 20px 10px 0;
             }
         }
 
-        /* ---------------------------- */
-        /* PHONE                        */
-        /* ---------------------------- */
+        /* PHONES */
 
-        @media (max-width: 700px) {
+        @media (max-width: 800px) {
             body {
                 background:
                     repeating-linear-gradient(
@@ -1159,8 +1204,8 @@
             }
 
             .site-name {
-                white-space: normal;
                 font-size: 4.5rem;
+                white-space: normal;
             }
 
             .nav-left,
@@ -1213,8 +1258,16 @@
                 grid-template-columns: 1fr;
             }
 
-            .memory-image-placeholder {
-                min-height: 200px;
+            .project-image {
+                height: 300px;
+            }
+
+            .memory-image {
+                height: 280px;
+            }
+
+            .gallery-image {
+                height: 320px;
             }
 
             .contact-envelope {
@@ -1249,10 +1302,10 @@
 
 <body>
 
-    <!-- HEADER -->
     <header class="site-header">
 
         <nav class="nav-left" aria-label="Primary navigation">
+
             <button
                 class="nav-button active"
                 data-page="home"
@@ -1276,11 +1329,13 @@
             >
                 Selected Work
             </button>
+
         </nav>
 
         <h1 class="site-name">Jumara Sandoval</h1>
 
         <nav class="nav-right" aria-label="Secondary navigation">
+
             <button
                 class="nav-button"
                 data-page="gallery"
@@ -1296,15 +1351,14 @@
             >
                 Contact
             </button>
+
         </nav>
 
     </header>
 
     <main>
 
-        <!-- ================================== -->
-        <!-- HOME PAGE                          -->
-        <!-- ================================== -->
+        <!-- HOME PAGE -->
 
         <section id="home" class="page active">
 
@@ -1312,7 +1366,6 @@
 
                 <div class="folder-line"></div>
 
-                <!-- Animated silver stars -->
                 <img
                     class="silver-star star-one"
                     src="silver-star.PNG"
@@ -1343,7 +1396,6 @@
                     alt=""
                 >
 
-                <!-- Other decorations -->
                 <img
                     class="sticker paperclip"
                     src="paperclip.PNG"
@@ -1368,8 +1420,14 @@
 
                         <div class="washi-tape"></div>
 
-                        <div class="portrait-space">
-                            Your main portrait will go here
+                        <img
+                            class="main-portrait"
+                            src="Jumara.png"
+                            alt="Portrait of Jumara Sandoval"
+                        >
+
+                        <div class="portrait-caption">
+                            Jumara Sandoval
                         </div>
 
                     </div>
@@ -1381,7 +1439,10 @@
                             <h2>Welcome to the world of</h2>
 
                             <div class="profile-row">
-                                <span class="profile-label">Name</span>
+                                <span class="profile-label">
+                                    Name
+                                </span>
+
                                 <span class="profile-answer">
                                     Jumara Sandoval
                                 </span>
@@ -1460,11 +1521,11 @@
                             </p>
 
                             <button
-                                class="wine-button page-link"
+                                class="wine-button"
                                 data-page="work"
                                 type="button"
                             >
-                                View my work
+                                View My Work
                             </button>
 
                         </article>
@@ -1477,9 +1538,7 @@
 
         </section>
 
-        <!-- ================================== -->
-        <!-- ABOUT PAGE                         -->
-        <!-- ================================== -->
+        <!-- ABOUT PAGE -->
 
         <section id="about" class="page">
 
@@ -1491,7 +1550,6 @@
 
                 <div class="about-journal">
 
-                    <!-- Experience remains on the page -->
                     <aside class="experience-card">
 
                         <h2>Experience and Highlights</h2>
@@ -1541,7 +1599,6 @@
 
                     </aside>
 
-                    <!-- Updated introduction -->
                     <article class="about-main-paper">
 
                         <h1>
@@ -1582,11 +1639,7 @@
                                 NGHS, I have gained practical
                                 experience reviewing vendor risks,
                                 security questionnaires, findings,
-                                and compliance information. This
-                                experience has helped me understand
-                                how strong security practices
-                                support organizations and the people
-                                they serve.
+                                and compliance information.
                             </p>
 
                             <p>
@@ -1604,7 +1657,7 @@
 
                             <a
                                 class="wine-button"
-                                href="Jumara-Sandoval-Resume.pdf"
+                                href="Jumara%20Sandoval%20Resume%202026.pdf"
                                 target="_blank"
                                 rel="noopener"
                             >
@@ -1617,7 +1670,6 @@
 
                 </div>
 
-                <!-- Fixed interests layout -->
                 <div class="interests-layout">
 
                     <article class="technical-card">
@@ -1640,14 +1692,11 @@
 
                     </article>
 
-                    <!-- Personal interests are now larger -->
                     <article class="personal-card">
 
                         <h2>Get to Know Me</h2>
 
-                        <h3>
-                            More than technology
-                        </h3>
+                        <h3>More than technology</h3>
 
                         <p>
                             Outside of school and work, I enjoy
@@ -1661,54 +1710,42 @@
                         </p>
 
                         <div class="interest-tags">
-                            <span class="interest-tag">
-                                Traveling
-                            </span>
-
-                            <span class="interest-tag">
-                                Japan
-                            </span>
-
-                            <span class="interest-tag">
-                                Reading
-                            </span>
-
-                            <span class="interest-tag">
-                                My dogs
-                            </span>
-
-                            <span class="interest-tag">
-                                New cultures
-                            </span>
+                            <span class="interest-tag">Traveling</span>
+                            <span class="interest-tag">Japan</span>
+                            <span class="interest-tag">Reading</span>
+                            <span class="interest-tag">My dogs</span>
+                            <span class="interest-tag">New cultures</span>
                         </div>
 
                         <div class="personal-photo-grid">
 
                             <article class="memory-photo">
 
-                                <div class="memory-image-placeholder">
-                                    Add a picture from your study
-                                    abroad experience in Japan
-                                </div>
+                                <img
+                                    class="memory-image"
+                                    src="japan.jpeg"
+                                    alt="Jumara studying abroad in Japan"
+                                >
 
                                 <h4>Studying Abroad in Japan</h4>
 
                                 <p>
-                                    One of the experiences that
-                                    expanded my perspective and
-                                    encouraged my love of travel.
+                                    An experience that expanded my
+                                    perspective and strengthened my
+                                    love of travel and learning.
                                 </p>
 
                             </article>
 
                             <article class="memory-photo">
 
-                                <div class="memory-image-placeholder">
-                                    Add one of your favorite travel
-                                    pictures
-                                </div>
+                                <img
+                                    class="memory-image"
+                                    src="mexico.jpeg"
+                                    alt="Jumara traveling in Mexico"
+                                >
 
-                                <h4>Traveling</h4>
+                                <h4>Traveling and Culture</h4>
 
                                 <p>
                                     I enjoy visiting new places,
@@ -1721,10 +1758,11 @@
 
                             <article class="memory-photo">
 
-                                <div class="memory-image-placeholder">
-                                    Add a picture of you reading or
-                                    one of your favorite books
-                                </div>
+                                <img
+                                    class="memory-image books-image"
+                                    src="books.png"
+                                    alt="Books representing Jumara's love of reading"
+                                >
 
                                 <h4>Reading</h4>
 
@@ -1738,10 +1776,11 @@
 
                             <article class="memory-photo">
 
-                                <div class="memory-image-placeholder">
-                                    Add a picture of you with your
-                                    dogs
-                                </div>
+                                <img
+                                    class="memory-image"
+                                    src="dogs.jpeg"
+                                    alt="Jumara spending time with her dogs"
+                                >
 
                                 <h4>Spending Time With My Dogs</h4>
 
@@ -1769,9 +1808,7 @@
 
         </section>
 
-        <!-- ================================== -->
-        <!-- SELECTED WORK PAGE                 -->
-        <!-- ================================== -->
+        <!-- SELECTED WORK PAGE -->
 
         <section id="work" class="page">
 
@@ -1781,57 +1818,175 @@
                     Selected Work
                 </h2>
 
+                <div class="work-introduction">
+                    A collection of projects and professional
+                    experiences that have helped me develop my
+                    skills in cybersecurity, cloud technology,
+                    systems administration, and information
+                    technology.
+                </div>
+
                 <div class="project-grid">
 
                     <article class="project-card">
 
-                        <div class="project-image">
-                            Add your MoodyPi project picture here
-                        </div>
+                        <img
+                            class="project-image"
+                            src="moody.jpeg"
+                            alt="Jumara working on the MoodyPi project"
+                        >
 
                         <h3>MoodyPi</h3>
 
                         <p>
-                            A Raspberry Pi emotion-recognition
-                            project created using Python, OpenCV,
+                            MoodyPi is a Raspberry Pi
+                            emotion-recognition project developed
+                            with my team. It uses Python, OpenCV,
                             TensorFlow Lite, and an Epson receipt
-                            printer.
+                            printer to create an interactive
+                            experience based on the emotion
+                            detected.
                         </p>
+
+                        <div class="project-tags">
+                            <span class="project-tag">
+                                Raspberry Pi
+                            </span>
+
+                            <span class="project-tag">
+                                Python
+                            </span>
+
+                            <span class="project-tag">
+                                OpenCV
+                            </span>
+
+                            <span class="project-tag">
+                                TensorFlow Lite
+                            </span>
+                        </div>
 
                     </article>
 
                     <article class="project-card">
 
-                        <div class="project-image">
-                            Add your SeguraNet project picture here
-                        </div>
+                        <img
+                            class="project-image"
+                            src="segura.jpeg"
+                            alt="SeguraNet secure information management login page"
+                        >
 
                         <h3>SeguraNet</h3>
 
                         <p>
-                            A secure cloud-storage website built
-                            with PHP and Microsoft Azure, featuring
-                            user accounts, file organization,
-                            malware scanning, and Azure Blob
-                            Storage.
+                            SeguraNet is a secure online information
+                            management website created with PHP and
+                            Microsoft Azure. It includes secure
+                            login, reCAPTCHA, file organization,
+                            uploading, searching, malware scanning,
+                            and Azure Blob Storage.
                         </p>
+
+                        <div class="project-tags">
+                            <span class="project-tag">
+                                Microsoft Azure
+                            </span>
+
+                            <span class="project-tag">
+                                PHP
+                            </span>
+
+                            <span class="project-tag">
+                                Cloud Storage
+                            </span>
+
+                            <span class="project-tag">
+                                Security
+                            </span>
+                        </div>
 
                     </article>
 
                     <article class="project-card">
 
-                        <div class="project-image">
-                            Add your systems and security project
-                            picture here
-                        </div>
+                        <img
+                            class="project-image"
+                            src="ad.jpeg"
+                            alt="Windows Server and Active Directory project"
+                        >
 
-                        <h3>Systems and Security Lab</h3>
+                        <h3>
+                            Windows Server &amp; Active Directory
+                        </h3>
 
                         <p>
-                            A virtualized development environment
-                            using Windows Server, Active Directory,
-                            Windows 11, Ubuntu, and AlmaLinux.
+                            I created a virtualized systems
+                            environment using Windows Server,
+                            Windows 11, Ubuntu, and AlmaLinux. The
+                            project included Active Directory
+                            Domain Services, DNS, user accounts,
+                            networking, and joining a Windows 11
+                            computer to the domain.
                         </p>
+
+                        <div class="project-tags">
+                            <span class="project-tag">
+                                Windows Server
+                            </span>
+
+                            <span class="project-tag">
+                                Active Directory
+                            </span>
+
+                            <span class="project-tag">
+                                DNS
+                            </span>
+
+                            <span class="project-tag">
+                                VirtualBox
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="project-card">
+
+                        <img
+                            class="project-image project-logo"
+                            src="nghs.jpeg"
+                            alt="Northeast Georgia Health System logo"
+                        >
+
+                        <h3>Security Internship at NGHS</h3>
+
+                        <p>
+                            As a Security Intern at Northeast
+                            Georgia Health System, I assist with
+                            vendor security questionnaires, review
+                            findings and compliance information,
+                            and support vendor follow-ups. This
+                            experience has strengthened my
+                            understanding of GRC and healthcare
+                            information security.
+                        </p>
+
+                        <div class="project-tags">
+                            <span class="project-tag">
+                                GRC
+                            </span>
+
+                            <span class="project-tag">
+                                Vendor Risk
+                            </span>
+
+                            <span class="project-tag">
+                                Compliance
+                            </span>
+
+                            <span class="project-tag">
+                                Healthcare IT
+                            </span>
+                        </div>
 
                     </article>
 
@@ -1841,9 +1996,7 @@
 
         </section>
 
-        <!-- ================================== -->
-        <!-- JOURNAL GALLERY PAGE               -->
-        <!-- ================================== -->
+        <!-- JOURNAL GALLERY -->
 
         <section id="gallery" class="page">
 
@@ -1855,7 +2008,7 @@
 
                 <div class="gallery-introduction">
                     A visual collection of the experiences,
-                    projects, travels, and small moments that are
+                    travels, interests, and small moments that are
                     part of my story.
                 </div>
 
@@ -1863,9 +2016,11 @@
 
                     <article class="gallery-entry">
 
-                        <div class="gallery-image">
-                            Add a picture from Japan
-                        </div>
+                        <img
+                            class="gallery-image"
+                            src="japan.jpeg"
+                            alt="Jumara studying abroad in Japan"
+                        >
 
                         <h3>Study Abroad in Japan</h3>
 
@@ -1878,30 +2033,35 @@
 
                     <article class="gallery-entry">
 
-                        <div class="gallery-image">
-                            Add a project picture
-                        </div>
+                        <img
+                            class="gallery-image"
+                            src="mexico.jpeg"
+                            alt="Jumara traveling in Mexico"
+                        >
 
-                        <h3>Project Memories</h3>
+                        <h3>Travel and Culture</h3>
 
                         <p>
-                            Behind-the-scenes moments from my
-                            technology projects and presentations.
+                            Exploring meaningful places and staying
+                            connected to culture, family, and new
+                            experiences.
                         </p>
 
                     </article>
 
                     <article class="gallery-entry">
 
-                        <div class="gallery-image">
-                            Add a picture with your dogs
-                        </div>
+                        <img
+                            class="gallery-image"
+                            src="dogs.jpeg"
+                            alt="Jumara spending time with her dogs"
+                        >
 
                         <h3>Life Outside of School</h3>
 
                         <p>
-                            The people, pets, and everyday moments
-                            that keep me motivated.
+                            The pets and everyday moments that keep
+                            me happy and motivated.
                         </p>
 
                     </article>
@@ -1912,9 +2072,7 @@
 
         </section>
 
-        <!-- ================================== -->
-        <!-- CONTACT PAGE                       -->
-        <!-- ================================== -->
+        <!-- CONTACT PAGE -->
 
         <section id="contact" class="page">
 
@@ -1965,7 +2123,7 @@
 
                             <a
                                 class="contact-link"
-                                href="Jumara-Sandoval-Resume.pdf"
+                                href="Jumara%20Sandoval%20Resume%202026.pdf"
                                 target="_blank"
                                 rel="noopener"
                             >
