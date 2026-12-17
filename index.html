@@ -10,10 +10,7 @@
 
     <title>Jumara Sandoval | Portfolio Journal</title>
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link
         rel="preconnect"
@@ -449,7 +446,7 @@
             line-height: 1.55;
         }
 
-        /* HOME STICKERS */
+        /* STICKERS */
 
         .sticker {
             position: absolute;
@@ -924,10 +921,10 @@
             width: 100%;
             height: 340px;
 
-            background: var(--blue);
+            background: white;
             border: 1px solid var(--wine);
 
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
         }
 
@@ -1047,8 +1044,12 @@
         .gallery-media {
             position: relative;
 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
             width: 100%;
-            height: 235px;
+            height: 255px;
 
             overflow: hidden;
 
@@ -1056,25 +1057,28 @@
             border: 1px solid var(--wine);
         }
 
+        /*
+           This section makes the ENTIRE picture visible.
+           The picture is no longer cropped.
+        */
+
         .gallery-image {
             display: block;
 
             width: 100%;
             height: 100%;
+            padding: 8px;
 
-            object-fit: cover;
+            background: white;
+
+            object-fit: contain;
             object-position: center;
 
             transition: transform 0.35s ease;
         }
 
-        .gallery-image.contain-image {
-            padding: 10px;
-            object-fit: contain;
-        }
-
         .gallery-entry:hover .gallery-image {
-            transform: scale(1.035);
+            transform: scale(1.01);
         }
 
         .gallery-pdf {
@@ -1295,7 +1299,7 @@
             text-align: center;
         }
 
-        /* TABLETS */
+        /* TABLET */
 
         @media (max-width: 1050px) {
             .site-header {
@@ -1349,7 +1353,7 @@
             }
         }
 
-        /* PHONES */
+        /* PHONE */
 
         @media (max-width: 800px) {
             body {
@@ -1431,7 +1435,7 @@
             }
 
             .gallery-media {
-                height: 260px;
+                height: 280px;
             }
 
             .contact-envelope {
@@ -2039,16 +2043,9 @@
                         </p>
 
                         <div class="project-tags">
-                            <span class="project-tag">
-                                Microsoft Azure
-                            </span>
-
+                            <span class="project-tag">Microsoft Azure</span>
                             <span class="project-tag">PHP</span>
-
-                            <span class="project-tag">
-                                Cloud Storage
-                            </span>
-
+                            <span class="project-tag">Cloud Storage</span>
                             <span class="project-tag">Security</span>
                         </div>
 
@@ -2077,14 +2074,8 @@
                         </p>
 
                         <div class="project-tags">
-                            <span class="project-tag">
-                                Windows Server
-                            </span>
-
-                            <span class="project-tag">
-                                Active Directory
-                            </span>
-
+                            <span class="project-tag">Windows Server</span>
+                            <span class="project-tag">Active Directory</span>
                             <span class="project-tag">DNS</span>
                             <span class="project-tag">VirtualBox</span>
                         </div>
@@ -2106,10 +2097,7 @@
                             Georgia Health System, I assist with
                             vendor security questionnaires, review
                             findings and compliance information,
-                            and support vendor follow-ups. This
-                            experience has strengthened my
-                            understanding of GRC and healthcare
-                            information security.
+                            and support vendor follow-ups.
                         </p>
 
                         <div class="project-tags">
@@ -2162,7 +2150,7 @@
                             <iframe
                                 class="gallery-pdf"
                                 src="FinalAssemblyBOM.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-                                title="LEGO car final assembly preview"
+                                title="LEGO car final assembly"
                             ></iframe>
 
                             <a
@@ -2211,14 +2199,14 @@
 
                     </article>
 
-                    <!-- NETWORKING -->
+                    <!-- NETWORK -->
 
                     <article class="gallery-entry">
 
                         <div class="gallery-media">
 
                             <img
-                                class="gallery-image contain-image"
+                                class="gallery-image"
                                 src="networking.png"
                                 alt="Cisco Packet Tracer network system"
                             >
@@ -2235,8 +2223,7 @@
                             Designed a multi-site network in Cisco
                             Packet Tracer with routers, switches,
                             firewalls, servers, wireless devices,
-                            a DMZ, and an IPsec tunnel connecting
-                            the main and remote locations.
+                            a DMZ, and an IPsec tunnel.
                         </p>
 
                         <div class="gallery-tags">
@@ -2276,7 +2263,7 @@
                             <img
                                 class="gallery-image"
                                 src="segura..jpeg"
-                                alt="SeguraNet secure online information management system"
+                                alt="SeguraNet secure information management system"
                             >
 
                         </div>
@@ -2326,7 +2313,7 @@
                             <img
                                 class="gallery-image"
                                 src="moody..jpeg"
-                                alt="Jumara demonstrating the MoodyPi project"
+                                alt="Jumara demonstrating MoodyPi"
                             >
 
                         </div>
@@ -2341,8 +2328,7 @@
                             Helped create an interactive Raspberry
                             Pi system that detects facial emotions
                             with a camera and machine-learning model,
-                            then prints a positive personalized
-                            message in real time.
+                            then prints a positive message.
                         </p>
 
                         <div class="gallery-tags">
@@ -2383,9 +2369,9 @@
                         <div class="gallery-media">
 
                             <img
-                                class="gallery-image contain-image"
+                                class="gallery-image"
                                 src="coffeeshop.png"
-                                alt="Coffee shop database entity relationship diagram"
+                                alt="Coffee shop database diagram"
                             >
 
                         </div>
@@ -2400,8 +2386,7 @@
                             Designed a relational database diagram
                             for a coffee shop containing customers,
                             orders, payments, products, staff, and
-                            shop locations with connected primary
-                            and foreign keys.
+                            shop locations.
                         </p>
 
                         <div class="gallery-tags">
@@ -2451,15 +2436,14 @@
                             inside an authorized, controlled lab to
                             study common web vulnerabilities and
                             understand how weaknesses such as
-                            command injection can be identified and
-                            prevented.
+                            command injection can be prevented.
                         </p>
 
                         <div class="gallery-tags">
                             <span class="gallery-tag">DVWA</span>
                             <span class="gallery-tag">Kali Linux</span>
                             <span class="gallery-tag">Web Security</span>
-                            <span class="gallery-tag">Lab Environment</span>
+                            <span class="gallery-tag">Controlled Lab</span>
                         </div>
 
                         <div class="gallery-links">
