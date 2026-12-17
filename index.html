@@ -193,9 +193,10 @@
             transform: rotate(-1deg);
         }
 
-        /* BUTTON */
+        /* BUTTONS */
 
-        .wine-button {
+        .wine-button,
+        .project-link {
             display: inline-block;
 
             padding: 12px 20px;
@@ -205,15 +206,18 @@
 
             border: 2px solid var(--dark-wine);
 
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
             text-decoration: none;
 
             cursor: pointer;
             transition: 0.2s ease;
         }
 
-        .wine-button:hover {
+        .wine-button:hover,
+        .project-link:hover {
             background: var(--dark-wine);
             transform: translateY(-3px);
         }
@@ -445,7 +449,7 @@
             line-height: 1.55;
         }
 
-        /* STICKERS */
+        /* HOME STICKERS */
 
         .sticker {
             position: absolute;
@@ -956,7 +960,8 @@
             padding-top: 20px;
         }
 
-        .project-tag {
+        .project-tag,
+        .gallery-tag {
             padding: 6px 10px;
 
             color: var(--wine);
@@ -966,21 +971,22 @@
             border-radius: 20px;
 
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 700;
             letter-spacing: 0.03em;
             text-transform: uppercase;
         }
 
-        /* GALLERY */
+        /* JOURNAL GALLERY */
 
         .gallery-introduction {
-            width: min(700px, 100%);
-            margin: -25px auto 45px;
-            padding: 20px 28px;
+            width: min(780px, 100%);
+            margin: -25px auto 55px;
+            padding: 24px 30px;
 
             background: var(--cream);
             border: 2px solid var(--wine);
+            box-shadow: 7px 7px 0 rgba(125, 20, 36, 0.13);
 
             line-height: 1.7;
             text-align: center;
@@ -988,47 +994,201 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px;
+            align-items: stretch;
         }
 
         .gallery-entry {
-            padding: 15px 15px 25px;
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 15px 15px 26px;
 
             background: var(--cream);
 
             border: 2px solid rgba(87, 43, 39, 0.6);
             box-shadow: var(--shadow);
+
+            transition: 0.25s ease;
         }
 
-        .gallery-entry:nth-child(even) {
-            transform: rotate(1.5deg);
+        .gallery-entry:nth-child(1) {
+            transform: rotate(-1.4deg);
         }
 
-        .gallery-entry:nth-child(odd) {
-            transform: rotate(-1.5deg);
+        .gallery-entry:nth-child(2) {
+            transform: rotate(1deg);
+        }
+
+        .gallery-entry:nth-child(3) {
+            transform: rotate(-0.7deg);
+        }
+
+        .gallery-entry:nth-child(4) {
+            transform: rotate(1.3deg);
+        }
+
+        .gallery-entry:nth-child(5) {
+            transform: rotate(-1deg);
+        }
+
+        .gallery-entry:nth-child(6) {
+            transform: rotate(0.8deg);
+        }
+
+        .gallery-entry:hover {
+            z-index: 5;
+            transform: translateY(-8px) rotate(0);
+        }
+
+        .gallery-media {
+            position: relative;
+
+            width: 100%;
+            height: 235px;
+
+            overflow: hidden;
+
+            background: white;
+            border: 1px solid var(--wine);
         }
 
         .gallery-image {
             display: block;
 
             width: 100%;
-            height: 290px;
-
-            background: var(--blue);
-            border: 1px solid var(--wine);
+            height: 100%;
 
             object-fit: cover;
             object-position: center;
+
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-image.contain-image {
+            padding: 10px;
+            object-fit: contain;
+        }
+
+        .gallery-entry:hover .gallery-image {
+            transform: scale(1.035);
+        }
+
+        .gallery-pdf {
+            width: 100%;
+            height: 100%;
+
+            background: white;
+            border: 0;
+
+            pointer-events: none;
+        }
+
+        .pdf-cover-link {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            padding: 15px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    transparent 55%,
+                    rgba(46, 12, 18, 0.72)
+                );
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .gallery-media:hover .pdf-cover-link {
+            opacity: 1;
         }
 
         .gallery-entry h3 {
+            margin: 20px 0 10px;
+
             color: var(--wine);
+            font-size: 1.1rem;
+            line-height: 1.35;
+        }
+
+        .gallery-course {
+            margin: 0 0 12px;
+
+            color: #79625d;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .gallery-entry p {
-            font-size: 0.88rem;
-            line-height: 1.6;
+            margin: 0 0 18px;
+
+            font-size: 0.84rem;
+            line-height: 1.65;
+        }
+
+        .gallery-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-top: auto;
+            padding-bottom: 18px;
+        }
+
+        .gallery-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .gallery-links .project-link {
+            flex: 1 1 130px;
+        }
+
+        .gallery-star {
+            position: absolute;
+            z-index: 4;
+
+            width: 36px;
+
+            filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+
+            animation: starTwinkle 2.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .gallery-star-one {
+            top: -19px;
+            right: -17px;
+        }
+
+        .gallery-star-two {
+            right: -16px;
+            bottom: 95px;
+
+            animation-delay: -1.2s;
         }
 
         /* CONTACT */
@@ -1174,6 +1334,10 @@
                 width: 100%;
             }
 
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .green-teacher,
             .aztec-stamp {
                 position: relative;
@@ -1266,8 +1430,8 @@
                 height: 280px;
             }
 
-            .gallery-image {
-                height: 320px;
+            .gallery-media {
+                height: 260px;
             }
 
             .contact-envelope {
@@ -1974,62 +2138,342 @@
                 </h2>
 
                 <div class="gallery-introduction">
-                    A visual collection of the experiences,
-                    travels, interests, and small moments that are
-                    part of my story.
+                    A visual archive of projects I completed
+                    throughout my coursework in engineering,
+                    networking, cloud development, databases,
+                    cybersecurity, and applied artificial
+                    intelligence.
                 </div>
 
                 <div class="gallery-grid">
 
+                    <!-- LEGO CAR -->
+
                     <article class="gallery-entry">
 
                         <img
-                            class="gallery-image"
-                            src="japan.jpeg"
-                            alt="Jumara studying abroad in Japan"
+                            class="gallery-star gallery-star-one"
+                            src="silver-star.PNG"
+                            alt=""
                         >
 
-                        <h3>Study Abroad in Japan</h3>
+                        <div class="gallery-media">
+
+                            <iframe
+                                class="gallery-pdf"
+                                src="FinalAssemblyBOM.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                title="LEGO car final assembly preview"
+                            ></iframe>
+
+                            <a
+                                class="pdf-cover-link"
+                                href="FinalAssemblyBOM.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Open Drawing
+                            </a>
+
+                        </div>
+
+                        <h3>LEGO Car Design</h3>
+
+                        <div class="gallery-course">
+                            Engineering and Graphic Design
+                        </div>
 
                         <p>
-                            A memory from studying, traveling, and
-                            experiencing a different culture.
+                            Designed a LEGO race car assembly and
+                            created a detailed bill of materials
+                            showing the parts, quantities, part
+                            numbers, and completed model.
                         </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">AutoCAD</span>
+                            <span class="gallery-tag">3D Design</span>
+                            <span class="gallery-tag">BOM</span>
+                            <span class="gallery-tag">Engineering</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="FinalAssemblyBOM.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View PDF
+                            </a>
+
+                        </div>
 
                     </article>
 
+                    <!-- NETWORKING -->
+
                     <article class="gallery-entry">
 
-                        <img
-                            class="gallery-image"
-                            src="mexico..jpeg"
-                            alt="Jumara traveling in Mexico"
-                        >
+                        <div class="gallery-media">
 
-                        <h3>Travel and Culture</h3>
+                            <img
+                                class="gallery-image contain-image"
+                                src="networking.png"
+                                alt="Cisco Packet Tracer network system"
+                            >
+
+                        </div>
+
+                        <h3>Enterprise Network Design</h3>
+
+                        <div class="gallery-course">
+                            Networking Fundamentals
+                        </div>
 
                         <p>
-                            Exploring meaningful places and staying
-                            connected to culture, family, and new
-                            experiences.
+                            Designed a multi-site network in Cisco
+                            Packet Tracer with routers, switches,
+                            firewalls, servers, wireless devices,
+                            a DMZ, and an IPsec tunnel connecting
+                            the main and remote locations.
                         </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Cisco</span>
+                            <span class="gallery-tag">Packet Tracer</span>
+                            <span class="gallery-tag">Firewalls</span>
+                            <span class="gallery-tag">IPsec</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="networking.png"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Diagram
+                            </a>
+
+                        </div>
 
                     </article>
 
+                    <!-- SEGURANET -->
+
                     <article class="gallery-entry">
 
                         <img
-                            class="gallery-image"
-                            src="dogs..jpeg"
-                            alt="Jumara spending time with her dogs"
+                            class="gallery-star gallery-star-two"
+                            src="silver-star.PNG"
+                            alt=""
                         >
 
-                        <h3>Life Outside of School</h3>
+                        <div class="gallery-media">
+
+                            <img
+                                class="gallery-image"
+                                src="segura..jpeg"
+                                alt="SeguraNet secure online information management system"
+                            >
+
+                        </div>
+
+                        <h3>SeguraNet</h3>
+
+                        <div class="gallery-course">
+                            Information Technology Capstone
+                        </div>
 
                         <p>
-                            The pets and everyday moments that keep
-                            me happy and motivated.
+                            Worked with a team to develop a secure
+                            cloud-based information management
+                            system with authentication, file
+                            organization, Azure Blob Storage,
+                            malware detection, and reCAPTCHA.
                         </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Azure</span>
+                            <span class="gallery-tag">PHP</span>
+                            <span class="gallery-tag">SQL</span>
+                            <span class="gallery-tag">Cloud Security</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="seguranet.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Project Poster
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- MOODYPI -->
+
+                    <article class="gallery-entry">
+
+                        <div class="gallery-media">
+
+                            <img
+                                class="gallery-image"
+                                src="moody..jpeg"
+                                alt="Jumara demonstrating the MoodyPi project"
+                            >
+
+                        </div>
+
+                        <h3>MoodyPi</h3>
+
+                        <div class="gallery-course">
+                            Technology Ambassadors Program
+                        </div>
+
+                        <p>
+                            Helped create an interactive Raspberry
+                            Pi system that detects facial emotions
+                            with a camera and machine-learning model,
+                            then prints a positive personalized
+                            message in real time.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Raspberry Pi</span>
+                            <span class="gallery-tag">Python</span>
+                            <span class="gallery-tag">OpenCV</span>
+                            <span class="gallery-tag">TensorFlow Lite</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="https://tapggc.org/projects/2026/spring/moodypi/"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Visit Project Page
+                            </a>
+
+                            <a
+                                class="project-link"
+                                href="TAPPoster_MoodyPi_Ver1.pdf"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Poster
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- DATABASE -->
+
+                    <article class="gallery-entry">
+
+                        <div class="gallery-media">
+
+                            <img
+                                class="gallery-image contain-image"
+                                src="coffeeshop.png"
+                                alt="Coffee shop database entity relationship diagram"
+                            >
+
+                        </div>
+
+                        <h3>Coffee Shop Database</h3>
+
+                        <div class="gallery-course">
+                            Introduction to Databases
+                        </div>
+
+                        <p>
+                            Designed a relational database diagram
+                            for a coffee shop containing customers,
+                            orders, payments, products, staff, and
+                            shop locations with connected primary
+                            and foreign keys.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">SQL</span>
+                            <span class="gallery-tag">ER Diagram</span>
+                            <span class="gallery-tag">MySQL</span>
+                            <span class="gallery-tag">Database Design</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="coffeeshop.png"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Diagram
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ETHICAL HACKING -->
+
+                    <article class="gallery-entry">
+
+                        <div class="gallery-media">
+
+                            <img
+                                class="gallery-image"
+                                src="dvwa.png"
+                                alt="DVWA command injection practice lab"
+                            >
+
+                        </div>
+
+                        <h3>DVWA Security Lab</h3>
+
+                        <div class="gallery-course">
+                            Ethical Hacking
+                        </div>
+
+                        <p>
+                            Used Damn Vulnerable Web Application
+                            inside an authorized, controlled lab to
+                            study common web vulnerabilities and
+                            understand how weaknesses such as
+                            command injection can be identified and
+                            prevented.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">DVWA</span>
+                            <span class="gallery-tag">Kali Linux</span>
+                            <span class="gallery-tag">Web Security</span>
+                            <span class="gallery-tag">Lab Environment</span>
+                        </div>
+
+                        <div class="gallery-links">
+
+                            <a
+                                class="project-link"
+                                href="dvwa.png"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Lab
+                            </a>
+
+                        </div>
 
                     </article>
 
