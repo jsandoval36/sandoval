@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Open Jumara Sandoval’s portfolio journal.">
     <title>Home | Jumara Sandoval</title>
 
@@ -26,16 +26,16 @@
         }
 
         #home .journal-stage {
-            width: min(1090px, 100%);
+            width: min(1160px, 100%);
             margin-inline: auto;
         }
 
-        /* Closed folder */
+        /* Closed lily folder */
         #home .journal-cover {
             position: relative;
             display: block;
             isolation: isolate;
-            width: min(510px, 82vw);
+            width: min(640px, 82vw);
             margin: 44px auto 0;
             padding: 0;
             border: 0;
@@ -53,6 +53,7 @@
         #home .sonny-cover,
         #home .gem-cover {
             position: absolute;
+            height: auto;
             pointer-events: none;
         }
 
@@ -60,7 +61,7 @@
             z-index: 2;
             top: 13%;
             right: 16%;
-            width: clamp(60px, 14vw, 112px);
+            width: 22%;
             transform: translateY(-78%);
         }
 
@@ -68,7 +69,7 @@
             z-index: 3;
             top: 12%;
             right: 5%;
-            width: clamp(35px, 9vw, 66px);
+            width: 13%;
             transform: rotate(9deg);
         }
 
@@ -101,10 +102,10 @@
             position: relative;
             isolation: isolate;
             display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             align-items: start;
-            gap: clamp(20px, 3vw, 42px);
-            padding: clamp(35px, 4.5vw, 60px) clamp(24px, 4vw, 52px);
+            gap: clamp(20px, 3vw, 38px);
+            padding: clamp(35px, 4.5vw, 60px) clamp(20px, 3vw, 40px);
             border-radius: 18px;
             box-shadow: 0 14px 24px rgba(65, 33, 41, 0.2);
         }
@@ -116,11 +117,8 @@
             overflow: hidden;
             border-radius: inherit;
             background: linear-gradient(
-                90deg,
-                var(--folder) 0 49.6%,
-                #bc7189 50%,
-                #dd99aa 50.4%,
-                var(--folder) 100%
+                90deg, var(--folder) 0 49.6%, #bc7189 50%,
+                #dd99aa 50.4%, var(--folder) 100%
             );
         }
 
@@ -137,12 +135,12 @@
             height: 100%;
         }
 
-        /* Portrait, stamp, and Smiski */
+        /* Larger portrait and Smiski */
         #home .portrait-page {
             display: grid;
-            grid-template-columns: minmax(30px, 0.19fr) minmax(0, 1fr) minmax(28px, 0.17fr);
+            grid-template-columns: clamp(29px, 4vw, 55px) minmax(0, 1fr) clamp(43px, 6vw, 78px);
             align-items: center;
-            gap: clamp(5px, 1vw, 12px);
+            gap: clamp(5px, 0.8vw, 10px);
             min-width: 0;
         }
 
@@ -150,7 +148,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: clamp(14px, 2vw, 28px);
+            gap: clamp(22px, 3vw, 34px);
         }
 
         #home .portrait-stickers .stamp {
@@ -160,13 +158,19 @@
             transform: rotate(-9deg);
         }
 
-        #home .small-star { display: block; width: min(31px, 100%); }
+        #home .small-star {
+            display: block;
+            width: min(33px, 100%);
+            filter: drop-shadow(0 3px 4px rgba(72, 30, 49, 0.24));
+        }
 
         #home .smiski {
             display: block;
-            width: 100%;
+            width: 120%;
+            max-width: none;
             align-self: end;
-            margin-bottom: 28%;
+            justify-self: end;
+            margin-bottom: 20%;
             transform: rotate(4deg);
             filter: drop-shadow(0 3px 3px rgba(69, 26, 44, 0.18));
         }
@@ -174,7 +178,7 @@
         #home .portrait-frame {
             position: relative;
             isolation: isolate;
-            width: min(100%, 320px);
+            width: min(100%, 365px);
             aspect-ratio: 604 / 1000;
             margin: 0 auto;
         }
@@ -200,25 +204,25 @@
         #home .portrait-photo {
             position: absolute;
             top: 21%;
-            left: 12%;
-            width: 76%;
-            height: 61%;
+            left: 11%;
+            width: 78%;
+            height: 62%;
             object-fit: cover;
             object-position: center top;
         }
 
         #home .portrait-caption {
-            top: 83%;
+            position: absolute;
+            top: 83.5%;
             right: 10%;
             bottom: auto;
             left: 10%;
             color: var(--text);
-            font-family: "Patrick Hand", cursive;
-            font-size: clamp(0.85rem, 1.8vw, 1.2rem);
+            font: clamp(0.85rem, 1.8vw, 1.2rem) "Patrick Hand", cursive;
             text-align: center;
         }
 
-        /* Lined stationery with clean space for the profile */
+        /* Lined profile paper with a small rosy pushpin */
         #home .profile-sheet {
             position: relative;
             isolation: isolate;
@@ -234,9 +238,7 @@
             z-index: -1;
             inset: 0;
             background: repeating-linear-gradient(
-                to bottom,
-                var(--card) 0 25px,
-                #e1d6b7 25px 26px
+                to bottom, var(--card) 0 25px, #e1d6b7 25px 26px
             );
             border: 1px solid #cbb99b;
             border-radius: 8px 5px 9px 4px;
@@ -266,12 +268,41 @@
             );
         }
 
-        #home .sonny-inside {
+        #home .profile-pushpin {
             position: absolute;
-            top: -43px;
-            right: 24%;
-            width: clamp(40px, 6vw, 63px);
+            z-index: 2;
+            top: -10px;
+            left: 19%;
+            width: 19px;
+            height: 25px;
+            transform: rotate(-16deg);
             pointer-events: none;
+        }
+
+        #home .profile-pushpin::before,
+        #home .profile-pushpin::after {
+            content: "";
+            position: absolute;
+        }
+
+        #home .profile-pushpin::before {
+            top: 11px;
+            left: 8px;
+            width: 3px;
+            height: 14px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #7a6c6a, #eee5dc, #958582);
+        }
+
+        #home .profile-pushpin::after {
+            top: 0;
+            left: 0;
+            width: 19px;
+            height: 16px;
+            border: 1px solid #ad5e77;
+            border-radius: 50%;
+            background: radial-gradient(circle at 33% 28%, #ffe3eb, #dc96ac 45%, #ae5b76 85%);
+            box-shadow: 2px 3px 4px rgba(82, 41, 51, 0.28);
         }
 
         #home .profile-sheet h2 {
@@ -297,9 +328,7 @@
 
         #home .fact dd {
             margin: 0;
-            font-family: "Patrick Hand", cursive;
-            font-size: clamp(1rem, 1.55vw, 1.2rem);
-            line-height: 1.25;
+            font: clamp(1rem, 1.55vw, 1.2rem)/1.25 "Patrick Hand", cursive;
             overflow-wrap: anywhere;
         }
 
@@ -311,7 +340,6 @@
             pointer-events: none;
         }
 
-        /* Paper tabs attached to the folder edge */
         #home .journal-bookmarks {
             position: absolute;
             z-index: 3;
@@ -341,7 +369,7 @@
         #home .journal-bookmark:last-child { background: #f1bacb; }
         #home .journal-bookmark:hover { text-decoration: underline; }
 
-        /* Temporary hinged cover */
+        /* Hinged cover */
         .home-folder-flip {
             position: fixed;
             z-index: 900;
@@ -357,7 +385,8 @@
             transform-style: preserve-3d;
         }
 
-        .home-folder-front, .home-folder-back {
+        .home-folder-front,
+        .home-folder-back {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -377,15 +406,27 @@
         @media (prefers-reduced-motion: no-preference) {
             #home .journal-cover { transition: transform 0.22s ease; }
             #home .journal-cover:hover { transform: translateY(-4px) rotate(-1deg); }
+
+            #home .small-star { animation: journalStarDrift 5.2s ease-in-out infinite; }
+            #home .star-low { animation-delay: -2.4s; }
+        }
+
+        @keyframes journalStarDrift {
+            0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+            33% { transform: translate(5px, -7px) rotate(6deg); }
+            66% { transform: translate(-5px, 4px) rotate(-2deg); }
         }
 
         @media (max-width: 800px) {
             #home .open-folder { grid-template-columns: 1fr; gap: 32px; }
-            #home .portrait-page, #home .profile-sheet {
+
+            #home .portrait-page,
+            #home .profile-sheet {
                 width: min(460px, 100%);
                 margin-inline: auto;
             }
-            #home .portrait-frame { max-width: 240px; }
+
+            #home .portrait-frame { max-width: 280px; }
         }
 
         @media (max-width: 600px) {
@@ -409,7 +450,6 @@
             }
 
             #home .fact { grid-template-columns: 1fr; gap: 3px; }
-            #home .sonny-inside { top: -35px; }
         }
     </style>
 </head>
@@ -453,7 +493,7 @@
                                 <div class="portrait-stickers" aria-hidden="true">
                                     <img class="small-star" src="silver-star.PNG" alt="">
                                     <img class="stamp" src="aztec-stamp.PNG" alt="">
-                                    <img class="small-star" src="silver-star.PNG" alt="">
+                                    <img class="small-star star-low" src="silver-star.PNG" alt="">
                                 </div>
 
                                 <figure class="portrait-frame">
@@ -471,7 +511,7 @@
                                     data-crop="8 675 450 205" aria-hidden="true"></canvas>
                                 <canvas class="pink-clip" data-pdf="lined-profile-paper.pdf"
                                     data-crop="508 205 145 185" aria-hidden="true"></canvas>
-                                <img class="sonny-inside" src="Isolated%20pink%20bunny%20with%20clip-4.png" alt="">
+                                <span class="profile-pushpin" aria-hidden="true"></span>
 
                                 <h2 id="profile-heading" tabindex="-1">About Me</h2>
 
@@ -622,6 +662,7 @@
                 const page = await pdf.getPage(1);
                 const viewport = page.getViewport({ scale: 1 });
                 const source = document.createElement("canvas");
+
                 source.width = Math.ceil(viewport.width);
                 source.height = Math.ceil(viewport.height);
 
@@ -646,7 +687,6 @@
 
             await Promise.allSettled(Array.from(pieces, async (canvas) => {
                 const filename = canvas.dataset.pdf;
-
                 if (!renders.has(filename)) {
                     renders.set(filename, renderPdf(pdfjs, filename));
                 }
@@ -656,11 +696,9 @@
 
                 canvas.width = width;
                 canvas.height = height;
-
                 canvas.getContext("2d", { alpha: true }).drawImage(
                     source, x, y, width, height, 0, 0, width, height
                 );
-
                 canvas.classList.add("art-ready");
             }));
         }
