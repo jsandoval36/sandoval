@@ -5,33 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Get to know Jumara Sandoval, her experience, and the stories behind her portfolio.">
     <title>About | Jumara Sandoval</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 
     <style>
-        /* About page binder */
-
-        #about .binder {
-            position: relative;
-            width: min(1120px, 100%);
-            margin: 0 auto;
-        }
+        #about .binder { position: relative; width: min(1120px, 100%); margin: 0 auto; }
 
         #about .binder-tabs {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 8px;
             margin: 0 24px -4px 62px;
-            padding: 0;
         }
 
-        #about .binder-tabs[hidden],
-        #about .binder-panel[hidden] {
-            display: none;
-        }
+        #about .binder-tabs[hidden], #about .binder-panel[hidden] { display: none; }
 
         #about .binder-tab {
             position: relative;
@@ -47,9 +36,7 @@
             cursor: pointer;
         }
 
-        #about .binder-tab:hover {
-            background: #d0e8f4;
-        }
+        #about .binder-tab:hover { background: #d0e8f4; }
 
         #about .binder-tab[aria-selected="true"] {
             color: var(--cream);
@@ -57,8 +44,7 @@
             border-color: var(--dark-wine);
         }
 
-        #about .binder-tab:focus-visible,
-        #about .binder-panel:focus-visible {
+        #about .binder-tab:focus-visible, #about .binder-panel:focus-visible {
             z-index: 2;
             outline: 3px solid var(--deep-blue);
             outline-offset: 4px;
@@ -85,9 +71,7 @@
         #about .binder-rings {
             position: absolute;
             z-index: 3;
-            top: 56px;
-            bottom: 56px;
-            left: -12px;
+            inset: 56px auto 56px -12px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -105,13 +89,8 @@
             box-shadow: 0 3px 4px rgba(52, 29, 18, 0.3);
         }
 
-        #about .binder-panel + .binder-panel {
-            margin-top: 40px;
-        }
-
-        #about .binder-panel[hidden] + .binder-panel {
-            margin-top: 0;
-        }
+        #about .binder-panel + .binder-panel { margin-top: 40px; }
+        #about .binder-panel[hidden] + .binder-panel { margin-top: 0; }
 
         #about .binder-panel h2 {
             margin: 0 0 20px;
@@ -120,28 +99,18 @@
             line-height: 1.1;
         }
 
-        #about .binder-panel h3 {
-            color: var(--wine);
-        }
+        #about .binder-panel h3 { color: var(--wine); }
+        #about .binder-panel p { line-height: 1.75; }
 
-        #about .binder-panel p {
-            line-height: 1.75;
-        }
-
-        #about .story-layout {
+        #about .story-layout, #about .binder-experience {
             display: grid;
             grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
             gap: clamp(24px, 5vw, 56px);
             align-items: start;
         }
 
-        #about .story-copy p {
-            margin: 0 0 16px;
-        }
-
-        #about .story-copy .wine-button {
-            margin-top: 8px;
-        }
+        #about .story-copy p { margin: 0 0 16px; }
+        #about .story-copy .wine-button { margin-top: 8px; }
 
         #about .story-previews {
             display: grid;
@@ -163,36 +132,10 @@
             text-decoration: none;
         }
 
-        #about .story-preview:hover {
-            background: #fff4d8;
-        }
-
-        #about .story-preview img {
-            width: 70px;
-            height: 68px;
-            display: block;
-            object-fit: cover;
-            border: 1px solid #cdb697;
-        }
-
-        #about .story-preview strong,
-        #about .story-preview small {
-            display: block;
-        }
-
-        #about .story-preview small {
-            margin-top: 5px;
-            color: var(--ink);
-            font-size: 0.8rem;
-            line-height: 1.5;
-        }
-
-        #about .binder-experience {
-            display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
-        }
+        #about .story-preview:hover { background: #fff4d8; }
+        #about .story-preview img { width: 70px; height: 68px; object-fit: cover; }
+        #about .story-preview strong, #about .story-preview small { display: block; }
+        #about .story-preview small { margin-top: 5px; color: var(--ink); line-height: 1.5; }
 
         #about .binder-timeline {
             list-style: none;
@@ -201,14 +144,8 @@
             border-left: 2px solid var(--wine);
         }
 
-        #about .binder-timeline li {
-            position: relative;
-            padding: 0 0 18px;
-        }
-
-        #about .binder-timeline li:last-child {
-            padding-bottom: 0;
-        }
+        #about .binder-timeline li { position: relative; padding-bottom: 18px; }
+        #about .binder-timeline li:last-child { padding-bottom: 0; }
 
         #about .binder-timeline li::before {
             content: "";
@@ -222,22 +159,9 @@
             border-radius: 50%;
         }
 
-        #about .binder-timeline h3 {
-            margin: 0 0 6px;
-            font-size: 1.05rem;
-        }
-
-        #about .binder-timeline p {
-            margin: 0;
-            font-size: 0.95rem;
-        }
-
-        #about .binder-skills {
-            padding: 20px;
-            background: #e0eef5;
-            border: 1px solid var(--deep-blue);
-        }
-
+        #about .binder-timeline h3 { margin: 0 0 6px; font-size: 1.05rem; }
+        #about .binder-timeline p { margin: 0; font-size: 0.95rem; }
+        #about .binder-skills { padding: 20px; background: #e0eef5; border: 1px solid var(--deep-blue); }
         #about .binder-skills h3 { margin: 0 0 14px; }
 
         #about .binder-skill-list {
@@ -258,10 +182,7 @@
             line-height: 1.4;
         }
 
-        #about .binder-interests-intro {
-            max-width: 68ch;
-            margin: 0 0 24px;
-        }
+        #about .binder-interests-intro { max-width: 68ch; margin: 0 0 24px; }
 
         #about .binder-photos {
             display: grid;
@@ -284,47 +205,24 @@
             border: 1px solid #cdb697;
         }
 
-        #about .binder-photo .binder-books {
-            object-fit: contain;
-            background: var(--blue);
-        }
-
+        #about .binder-photo .binder-books { object-fit: contain; background: var(--blue); }
         #about .binder-photo h3 { margin: 12px 0 6px; }
         #about .binder-photo p { margin: 0; font-size: 0.9rem; }
 
         @media (max-width: 800px) {
-            #about .story-layout,
-            #about .binder-experience {
-                grid-template-columns: 1fr;
-            }
-
+            #about .story-layout, #about .binder-experience { grid-template-columns: 1fr; }
             #about .story-previews {
                 padding: 18px 0 0;
                 border-left: 0;
                 border-top: 1px solid #bd9d81;
             }
 
-            #about .binder-tabs {
-                gap: 4px;
-                margin-right: 11px;
-                margin-left: 20px;
-            }
-
+            #about .binder-tabs { gap: 4px; margin-inline: 20px 11px; }
             #about .binder-tab { border-radius: 12px 12px 0 0; }
             #about .binder-cover { padding: 8px 8px 11px 15px; }
             #about .binder-paper { padding: 24px 18px; }
-
-            #about .binder-rings {
-                left: -7px;
-                top: 48px;
-                bottom: 48px;
-            }
-
-            #about .binder-rings span {
-                width: 30px;
-                height: 12px;
-                border-width: 3px;
-            }
+            #about .binder-rings { inset: 48px auto 48px -7px; }
+            #about .binder-rings span { width: 30px; height: 12px; border-width: 3px; }
         }
 
         @media (max-width: 500px) {
@@ -332,9 +230,7 @@
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            #about .binder-panel.is-turning {
-                animation: aboutPageTurn 0.28s ease-out both;
-            }
+            #about .binder-panel.is-turning { animation: aboutPageTurn 0.28s ease-out both; }
         }
 
         @keyframes aboutPageTurn {
@@ -349,13 +245,10 @@
         <nav class="nav-left" aria-label="Primary navigation">
             <a class="nav-button" href="index.html">Home</a>
             <a class="nav-button active" href="about.html" aria-current="page">About</a>
-            <a class="nav-button" href="projects.html">Selected Work</a>
+            <a class="nav-button" href="gallery.html">Selected Work</a>
         </nav>
-
         <h1 class="site-name">Jumara Sandoval</h1>
-
         <nav class="nav-right" aria-label="Secondary navigation">
-            <a class="nav-button" href="gallery.html">Journal Gallery</a>
             <a class="nav-button" href="contact.html">Contact</a>
         </nav>
     </header>
@@ -364,79 +257,37 @@
         <section id="about" class="page active" aria-label="About Jumara Sandoval">
             <div class="binder">
                 <div class="binder-tabs" role="tablist" aria-label="About page sections" hidden>
-                    <button class="binder-tab" type="button" id="tab-story"
-                        role="tab" aria-controls="my-story" aria-selected="true">
-                        My Story
-                    </button>
-                    <button class="binder-tab" type="button" id="tab-experience"
-                        role="tab" aria-controls="my-experience" aria-selected="false" tabindex="-1">
-                        Experience
-                    </button>
-                    <button class="binder-tab" type="button" id="tab-personal"
-                        role="tab" aria-controls="get-to-know-me" aria-selected="false" tabindex="-1">
-                        Get to Know Me
-                    </button>
+                    <button class="binder-tab" type="button" id="tab-story" role="tab"
+                        aria-controls="my-story" aria-selected="true">My Story</button>
+                    <button class="binder-tab" type="button" id="tab-experience" role="tab"
+                        aria-controls="my-experience" aria-selected="false" tabindex="-1">Experience</button>
+                    <button class="binder-tab" type="button" id="tab-personal" role="tab"
+                        aria-controls="get-to-know-me" aria-selected="false" tabindex="-1">Get to Know Me</button>
                 </div>
 
                 <div class="binder-cover">
-                    <div class="binder-rings" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
+                    <div class="binder-rings" aria-hidden="true"><span></span><span></span><span></span></div>
 
                     <div class="binder-paper">
                         <section id="my-story" class="binder-panel" aria-labelledby="story-heading">
                             <div class="story-layout">
                                 <div class="story-copy">
                                     <h2 id="story-heading">About Me</h2>
-                                    <p>
-                                        I am a first-generation college student studying
-                                        Information Technology with a concentration in
-                                        Systems and Security at Georgia Gwinnett College.
-                                        I am also pursuing minors in Political Science
-                                        and Religious Studies.
-                                    </p>
-                                    <p>
-                                        My studies allow me to explore both technology and
-                                        the people, institutions, and communities that
-                                        technology affects. I am especially interested in
-                                        cybersecurity, governance, risk, compliance,
-                                        cloud technology, and information security.
-                                    </p>
-                                    <p>
-                                        Through my Security Internship at NGHS, I have
-                                        gained practical experience reviewing vendor
-                                        risks, security questionnaires, findings, and
-                                        compliance information.
-                                    </p>
-                                    <p>
-                                        This digital journal is a collection of my
-                                        projects, experiences, interests, and ideas as
-                                        I continue shaping my career. It also shares
-                                        more about who I am outside of technology.
-                                    </p>
-                                    <a class="wine-button"
-                                        href="Jumara%20Sandoval%20Resume%202026.pdf"
-                                        target="_blank" rel="noopener">
-                                        View My Résumé
-                                    </a>
+                                    <p>I am a first-generation college student studying Information Technology with a concentration in Systems and Security at Georgia Gwinnett College. I am also pursuing minors in Political Science and Religious Studies.</p>
+                                    <p>My studies allow me to explore both technology and the people, institutions, and communities that technology affects. I am especially interested in cybersecurity, governance, risk, compliance, cloud technology, and information security.</p>
+                                    <p>Through my Security Internship at NGHS, I have gained practical experience reviewing vendor risks, security questionnaires, findings, and compliance information.</p>
+                                    <p>This digital journal is a collection of my projects, experiences, interests, and ideas as I continue shaping my career. It also shares more about who I am outside of technology.</p>
+                                    <a class="wine-button" href="Jumara%20Sandoval%20Resume%202026.pdf" target="_blank" rel="noopener">View My Résumé</a>
                                 </div>
 
                                 <nav class="story-previews" aria-label="Explore the binder">
                                     <a class="story-preview" href="#my-experience">
                                         <img src="moody..jpeg" alt="">
-                                        <span>
-                                            <strong>Experience</strong>
-                                            <small>Security internship, MoodyPi, and technical interests</small>
-                                        </span>
+                                        <span><strong>Experience</strong><small>Security internship, MoodyPi, and technical interests</small></span>
                                     </a>
                                     <a class="story-preview" href="#get-to-know-me">
                                         <img src="dogs..jpeg" alt="">
-                                        <span>
-                                            <strong>Get to Know Me</strong>
-                                            <small>Japan, Mexico, reading, and my dogs</small>
-                                        </span>
+                                        <span><strong>Get to Know Me</strong><small>Japan, Mexico, reading, and my dogs</small></span>
                                     </a>
                                 </nav>
                             </div>
@@ -444,39 +295,23 @@
 
                         <section id="my-experience" class="binder-panel" aria-labelledby="experience-heading">
                             <h2 id="experience-heading">Experience and Highlights</h2>
-
                             <div class="binder-experience">
                                 <ul class="binder-timeline">
                                     <li>
                                         <h3>Security Intern at NGHS</h3>
-                                        <p>
-                                            Reviewing vendor security questionnaires,
-                                            documenting findings, and working with
-                                            compliance information.
-                                        </p>
+                                        <p>Reviewing vendor security questionnaires, documenting findings, and working with compliance information.</p>
                                     </li>
                                     <li>
                                         <h3>Information Technology Student</h3>
-                                        <p>
-                                            Studying systems, security, cloud technology,
-                                            political science, and religious studies.
-                                        </p>
+                                        <p>Studying systems, security, cloud technology, political science, and religious studies.</p>
                                     </li>
                                     <li>
                                         <h3>MoodyPi Team Project</h3>
-                                        <p>
-                                            Helped develop an emotion-recognition
-                                            experience using Raspberry Pi, OpenCV,
-                                            and TensorFlow Lite.
-                                        </p>
+                                        <p>Helped develop an emotion-recognition experience using Raspberry Pi, OpenCV, and TensorFlow Lite.</p>
                                     </li>
                                     <li>
                                         <h3>Cloud and Security Learning</h3>
-                                        <p>
-                                            Building experience with Azure, AWS,
-                                            compliance, cybersecurity, and system
-                                            administration.
-                                        </p>
+                                        <p>Building experience with Azure, AWS, compliance, cybersecurity, and system administration.</p>
                                     </li>
                                 </ul>
 
@@ -502,49 +337,32 @@
                         <section id="get-to-know-me" class="binder-panel" aria-labelledby="personal-heading">
                             <h2 id="personal-heading">Get to Know Me</h2>
                             <p class="binder-interests-intro">
-                                Outside of school and work, I enjoy traveling, discovering
-                                new places, reading, learning about different cultures,
-                                and spending time with my dogs. Studying abroad in Japan
-                                was an important experience that allowed me to learn in
-                                a new environment and see the world from a different perspective.
+                                Outside of school and work, I enjoy traveling, discovering new places,
+                                reading, learning about different cultures, and spending time with my dogs.
+                                Studying abroad in Japan was an important experience that allowed me to
+                                learn in a new environment and see the world from a different perspective.
                             </p>
 
                             <div class="binder-photos">
                                 <article class="binder-photo">
                                     <img src="japan.jpeg" alt="Jumara studying abroad in Japan">
                                     <h3>Studying Abroad in Japan</h3>
-                                    <p>
-                                        An experience that expanded my perspective
-                                        and strengthened my love of travel and learning.
-                                    </p>
+                                    <p>An experience that expanded my perspective and strengthened my love of travel and learning.</p>
                                 </article>
-
                                 <article class="binder-photo">
                                     <img src="mexico..jpeg" alt="Jumara traveling in Mexico">
                                     <h3>Traveling and Culture</h3>
-                                    <p>
-                                        I enjoy visiting new places, trying new experiences,
-                                        and learning about different cultures.
-                                    </p>
+                                    <p>I enjoy visiting new places, trying new experiences, and learning about different cultures.</p>
                                 </article>
-
                                 <article class="binder-photo">
-                                    <img class="binder-books" src="books.png"
-                                        alt="Books representing Jumara's love of reading">
+                                    <img class="binder-books" src="books.png" alt="Books representing Jumara’s love of reading">
                                     <h3>Reading</h3>
-                                    <p>
-                                        Reading gives me time to relax, learn something
-                                        new, and explore different ideas.
-                                    </p>
+                                    <p>Reading gives me time to relax, learn something new, and explore different ideas.</p>
                                 </article>
-
                                 <article class="binder-photo">
                                     <img src="dogs..jpeg" alt="Jumara spending time with her dogs">
                                     <h3>Spending Time With My Dogs</h3>
-                                    <p>
-                                        Some of my favorite moments are the simple
-                                        ones spent at home with my dogs.
-                                    </p>
+                                    <p>Some of my favorite moments are the simple ones spent at home with my dogs.</p>
                                 </article>
                             </div>
 
@@ -559,32 +377,24 @@
         </section>
     </main>
 
-    <footer>
-        © 2026 Jumara Sandoval · Portfolio Journal
-    </footer>
+    <footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
 
     <script>
         const binder = document.querySelector("#about .binder");
         const tabList = binder.querySelector(".binder-tabs");
         const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-        const panels = tabs.map((tab) => {
-            return document.getElementById(tab.getAttribute("aria-controls"));
-        });
+        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
 
         function openTab(index, moveFocus = false) {
             tabs.forEach((tab, tabIndex) => {
-                const isSelected = tabIndex === index;
-                const panel = panels[tabIndex];
-
-                tab.setAttribute("aria-selected", String(isSelected));
-                tab.tabIndex = isSelected ? 0 : -1;
-                panel.hidden = !isSelected;
-                panel.classList.toggle("is-turning", isSelected);
+                const selected = tabIndex === index;
+                tab.setAttribute("aria-selected", String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                panels[tabIndex].hidden = !selected;
+                panels[tabIndex].classList.toggle("is-turning", selected);
             });
 
-            if (moveFocus) {
-                tabs[index].focus();
-            }
+            if (moveFocus) tabs[index].focus();
         }
 
         tabs.forEach((tab, index) => {
@@ -594,25 +404,15 @@
             panel.tabIndex = 0;
 
             tab.addEventListener("click", () => openTab(index));
-
             tab.addEventListener("keydown", (event) => {
                 let nextIndex;
 
                 switch (event.key) {
-                    case "ArrowRight":
-                        nextIndex = (index + 1) % tabs.length;
-                        break;
-                    case "ArrowLeft":
-                        nextIndex = (index - 1 + tabs.length) % tabs.length;
-                        break;
-                    case "Home":
-                        nextIndex = 0;
-                        break;
-                    case "End":
-                        nextIndex = tabs.length - 1;
-                        break;
-                    default:
-                        return;
+                    case "ArrowRight": nextIndex = (index + 1) % tabs.length; break;
+                    case "ArrowLeft": nextIndex = (index - 1 + tabs.length) % tabs.length; break;
+                    case "Home": nextIndex = 0; break;
+                    case "End": nextIndex = tabs.length - 1; break;
+                    default: return;
                 }
 
                 event.preventDefault();
@@ -622,13 +422,14 @@
 
         binder.querySelectorAll(".story-preview").forEach((link) => {
             link.addEventListener("click", (event) => {
+                const index = panels.findIndex((panel) => `#${panel.id}` === link.hash);
+                if (index < 0) return;
                 event.preventDefault();
-                const index = panels.findIndex((panel) => "#" + panel.id === link.hash);
                 openTab(index, true);
             });
         });
 
-        const linkedPanel = panels.findIndex((panel) => "#" + panel.id === window.location.hash);
+        const linkedPanel = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
         openTab(linkedPanel >= 0 ? linkedPanel : 0);
         tabList.hidden = false;
     </script>
