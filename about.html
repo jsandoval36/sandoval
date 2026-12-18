@@ -1,437 +1,329 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Get to know Jumara Sandoval, her experience, and the stories behind her portfolio.">
-    <title>About | Jumara Sandoval</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Jumara Sandoval</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Libre+Baskerville:wght@400;700&display=swap">
+<style>
+    #about { --ink: #0a3323; --paper: #fff4d8; color: var(--ink); }
+    #about [hidden] { display: none !important; }
 
-    <style>
-        #about .binder { position: relative; width: min(1120px, 100%); margin: 0 auto; }
+    .corkboard {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: 1200px;
+        margin: 0 auto 28px;
+        padding: clamp(22px, 4vw, 62px);
+        background: #bb874f;
+        border-radius: 3px;
+        box-shadow: 0 12px 28px #38241240;
+    }
 
-        #about .binder-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-            margin: 0 24px -4px 62px;
-        }
+    .corkboard::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -4% -6.2%;
+        background: url("board.png") center / 100% 100% no-repeat;
+    }
 
-        #about .binder-tabs[hidden], #about .binder-panel[hidden] { display: none; }
+    .corkboard h2 {
+        margin: 0 0 .45em;
+        font: 400 clamp(3rem, 6.2vw, 6rem)/.88 Italianno, cursive;
+    }
 
-        #about .binder-tab {
-            position: relative;
-            z-index: 1;
-            min-height: 56px;
-            padding: 12px 8px;
-            color: var(--dark-wine);
-            background: var(--blue);
-            border: 1px solid var(--deep-blue);
-            border-radius: 20px 20px 0 0;
-            font-size: clamp(0.8rem, 2vw, 1.25rem);
-            font-weight: 700;
-            cursor: pointer;
-        }
+    .corkboard p { line-height: 1.65; }
 
-        #about .binder-tab:hover { background: #d0e8f4; }
+    .board-start, .board-links, .board-photos, .board-experience {
+        display: grid;
+        gap: clamp(14px, 2.5vw, 34px);
+    }
 
-        #about .binder-tab[aria-selected="true"] {
-            color: var(--cream);
-            background: var(--wine);
-            border-color: var(--dark-wine);
-        }
+    .board-start {
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        align-items: center;
+    }
 
-        #about .binder-tab:focus-visible, #about .binder-panel:focus-visible {
-            z-index: 2;
-            outline: 3px solid var(--deep-blue);
-            outline-offset: 4px;
-        }
+    .board-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-        #about .binder-cover {
-            position: relative;
-            padding: 12px 12px 14px 24px;
-            background: var(--wine);
-            border: 2px solid var(--dark-wine);
-            border-radius: 22px;
-            box-shadow: var(--shadow);
-        }
+    .board-experience {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+    }
 
-        #about .binder-paper {
-            padding: clamp(28px, 5vw, 62px);
-            color: var(--ink);
-            background: linear-gradient(100deg, #eee0c3, #fff9e8 11%, #fffbed 80%, #f7ecd6);
-            border: 1px solid #cdb697;
-            border-radius: 12px 16px 16px 12px;
-            box-shadow: 2px 3px 0 #e5d4b3, 4px 6px 0 #d4bd96;
-        }
+    .board-paper, .board-title, .board-photo, .board-note {
+        box-shadow: 2px 5px 10px #38241235;
+    }
 
-        #about .binder-rings {
-            position: absolute;
-            z-index: 3;
-            inset: 56px auto 56px -12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            pointer-events: none;
-        }
+    .board-paper, .board-title, .board-photo {
+        background: var(--paper);
+        padding: clamp(15px, 2.5vw, 32px);
+    }
 
-        #about .binder-rings span {
-            display: block;
-            width: 58px;
-            height: 17px;
-            border: 4px solid #92713d;
-            border-top-color: #e3c68a;
-            border-bottom-color: #604722;
-            border-radius: 50%;
-            box-shadow: 0 3px 4px rgba(52, 29, 18, 0.3);
-        }
+    .board-title {
+        width: fit-content;
+        max-width: 100%;
+        margin: 16px auto 28px !important;
+    }
 
-        #about .binder-panel + .binder-panel { margin-top: 40px; }
-        #about .binder-panel[hidden] + .binder-panel { margin-top: 0; }
+    .board-pin { position: relative; }
 
-        #about .binder-panel h2 {
-            margin: 0 0 20px;
-            color: var(--wine);
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            line-height: 1.1;
-        }
+    .board-pin::after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 34% 30%, #fff7dc, #aa9671 65%, #65563d);
+        box-shadow: 1px 3px 4px #38241265;
+    }
 
-        #about .binder-panel h3 { color: var(--wine); }
-        #about .binder-panel p { line-height: 1.75; }
+    .board-button, .board-back {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 5px;
+        text-decoration: none;
+        line-height: 1.5;
+    }
 
-        #about .story-layout, #about .binder-experience {
-            display: grid;
-            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-            gap: clamp(24px, 5vw, 56px);
-            align-items: start;
-        }
+    .board-button { background: var(--ink); color: var(--paper); }
+    .board-back { background: var(--paper); color: var(--ink); }
 
-        #about .story-copy p { margin: 0 0 16px; }
-        #about .story-copy .wine-button { margin-top: 8px; }
+    .board-note {
+        display: grid;
+        position: relative;
+        isolation: isolate;
+        place-items: center;
+        min-height: 126px;
+        padding: 20px 12px;
+        border-radius: 3px;
+        background: #dde4bc;
+        color: var(--ink);
+        text-align: center;
+        text-decoration: none;
+        font: 400 clamp(2rem, 3.5vw, 3.5rem)/.95 Italianno, cursive;
+        transform: rotate(-2deg);
+    }
 
-        #about .story-previews {
-            display: grid;
-            gap: 16px;
-            padding-left: 24px;
-            border-left: 1px solid #bd9d81;
-        }
+    .board-note:last-child {
+        background: #efc3ba;
+        transform: rotate(2deg);
+    }
 
-        #about .story-preview {
-            display: grid;
-            grid-template-columns: 70px minmax(0, 1fr);
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            color: var(--dark-wine);
-            background: var(--paper);
-            border: 1px solid #cdb697;
-            box-shadow: 3px 4px 0 rgba(84, 16, 28, 0.12);
-            text-decoration: none;
-        }
+    .board-note.has-art {
+        aspect-ratio: 1.65;
+        background: transparent;
+        box-shadow: none;
+        padding: 16% 14% 7%;
+    }
 
-        #about .story-preview:hover { background: #fff4d8; }
-        #about .story-preview img { width: 70px; height: 68px; object-fit: cover; }
-        #about .story-preview strong, #about .story-preview small { display: block; }
-        #about .story-preview small { margin-top: 5px; color: var(--ink); line-height: 1.5; }
+    .board-note canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
 
-        #about .binder-timeline {
-            list-style: none;
-            margin: 0;
-            padding: 0 0 0 22px;
-            border-left: 2px solid var(--wine);
-        }
+    .board-note:hover { text-decoration: underline; }
 
-        #about .binder-timeline li { position: relative; padding-bottom: 18px; }
-        #about .binder-timeline li:last-child { padding-bottom: 0; }
+    #about a:focus-visible {
+        outline: 3px solid #105666;
+        outline-offset: 4px;
+    }
 
-        #about .binder-timeline li::before {
-            content: "";
-            position: absolute;
-            top: 7px;
-            left: -29px;
-            width: 12px;
-            height: 12px;
-            background: var(--wine);
-            border: 2px solid var(--paper);
-            border-radius: 50%;
-        }
+    .board-photo {
+        padding: 9px 9px 14px;
+        margin: 0;
+        text-align: center;
+    }
 
-        #about .binder-timeline h3 { margin: 0 0 6px; font-size: 1.05rem; }
-        #about .binder-timeline p { margin: 0; font-size: 0.95rem; }
-        #about .binder-skills { padding: 20px; background: #e0eef5; border: 1px solid var(--deep-blue); }
-        #about .binder-skills h3 { margin: 0 0 14px; }
+    .board-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.05;
+        object-fit: contain;
+        background: #e8ddc1;
+    }
 
-        #about .binder-skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
+    .board-photo figcaption { margin: 8px 0 0; font-weight: bold; }
+    .board-intro { max-width: 66ch; margin: 0 auto 26px; }
+    .board-paper h3 { margin: 0 0 8px; }
+    .board-paper ul { padding-left: 1.2em; line-height: 1.6; }
+    .board-skills { background: #dde4bc; }
 
-        #about .binder-skill-list li {
-            padding: 6px 10px;
-            background: var(--paper);
-            border: 1px solid var(--deep-blue);
-            border-radius: 999px;
-            font-size: 0.82rem;
-            line-height: 1.4;
-        }
-
-        #about .binder-interests-intro { max-width: 68ch; margin: 0 0 24px; }
-
-        #about .binder-photos {
-            display: grid;
+    @media (max-width: 850px) {
+        .board-photos, .board-experience {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
         }
 
-        #about .binder-photo {
-            padding: 12px 12px 16px;
-            background: #fffdf2;
-            border: 1px solid #cdb697;
-            box-shadow: 3px 4px 0 rgba(84, 16, 28, 0.12);
-        }
+        .board-start { grid-template-columns: 1fr; }
+        .board-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
-        #about .binder-photo img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border: 1px solid #cdb697;
-        }
-
-        #about .binder-photo .binder-books { object-fit: contain; background: var(--blue); }
-        #about .binder-photo h3 { margin: 12px 0 6px; }
-        #about .binder-photo p { margin: 0; font-size: 0.9rem; }
-
-        @media (max-width: 800px) {
-            #about .story-layout, #about .binder-experience { grid-template-columns: 1fr; }
-            #about .story-previews {
-                padding: 18px 0 0;
-                border-left: 0;
-                border-top: 1px solid #bd9d81;
-            }
-
-            #about .binder-tabs { gap: 4px; margin-inline: 20px 11px; }
-            #about .binder-tab { border-radius: 12px 12px 0 0; }
-            #about .binder-cover { padding: 8px 8px 11px 15px; }
-            #about .binder-paper { padding: 24px 18px; }
-            #about .binder-rings { inset: 48px auto 48px -7px; }
-            #about .binder-rings span { width: 30px; height: 12px; border-width: 3px; }
-        }
-
-        @media (max-width: 500px) {
-            #about .binder-photos { grid-template-columns: 1fr; }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            #about .binder-panel.is-turning { animation: aboutPageTurn 0.28s ease-out both; }
-        }
-
-        @keyframes aboutPageTurn {
-            from { opacity: 0.6; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    @media (max-width: 500px) {
+        .board-experience { grid-template-columns: 1fr; }
+        .board-note { min-height: 101px; font-size: 1.9rem; }
+    }
+</style>
 </head>
-
 <body>
-    <header class="site-header">
-        <nav class="nav-left" aria-label="Primary navigation">
-            <a class="nav-button" href="index.html">Home</a>
-            <a class="nav-button active" href="about.html" aria-current="page">About</a>
-            <a class="nav-button" href="gallery.html">Selected Work</a>
+<header class="site-header">
+    <nav class="nav-left" aria-label="Primary navigation">
+        <a class="nav-button" href="index.html">Home</a>
+        <a class="nav-button active" href="about.html" aria-current="page">About</a>
+        <a class="nav-button" href="gallery.html">Selected Work</a>
+    </nav>
+
+    <h1 class="site-name">Jumara Sandoval</h1>
+
+    <nav class="nav-right" aria-label="Secondary navigation">
+        <a class="nav-button" href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main id="about" class="page active">
+    <section id="my-story" class="corkboard board-start" aria-labelledby="story-heading">
+        <div class="board-paper board-pin">
+            <h2 id="story-heading" tabindex="-1">About Me</h2>
+            <p>I’m a first-generation Mexican American studying Information Technology with a concentration in Systems and Security at Georgia Gwinnett College. My minors are Political Science and Religious Studies.</p>
+            <p>I’m especially interested in cybersecurity, governance, risk, compliance, and cloud technology. My security internship at NGHS gave me hands-on experience reviewing vendor risks and security questionnaires.</p>
+            <p>This digital journal brings together my projects, experiences, and interests outside of technology.</p>
+            <a class="board-button" href="Jumara%20Sandoval%20Resume%202026.pdf" download>Download Résumé</a>
+        </div>
+
+        <nav class="board-links" aria-label="Explore the About boards">
+            <a class="board-note" href="#get-to-know-me">
+                <canvas aria-hidden="true" data-crop="90 7 437 339"></canvas>
+                <span>Get to Know Me →</span>
+            </a>
+            <a class="board-note" href="#my-experience">
+                <canvas aria-hidden="true" data-crop="44 345 490 344"></canvas>
+                <span>Experience →</span>
+            </a>
         </nav>
-        <h1 class="site-name">Jumara Sandoval</h1>
-        <nav class="nav-right" aria-label="Secondary navigation">
-            <a class="nav-button" href="contact.html">Contact</a>
-        </nav>
-    </header>
+    </section>
 
-    <main>
-        <section id="about" class="page active" aria-label="About Jumara Sandoval">
-            <div class="binder">
-                <div class="binder-tabs" role="tablist" aria-label="About page sections" hidden>
-                    <button class="binder-tab" type="button" id="tab-story" role="tab"
-                        aria-controls="my-story" aria-selected="true">My Story</button>
-                    <button class="binder-tab" type="button" id="tab-experience" role="tab"
-                        aria-controls="my-experience" aria-selected="false" tabindex="-1">Experience</button>
-                    <button class="binder-tab" type="button" id="tab-personal" role="tab"
-                        aria-controls="get-to-know-me" aria-selected="false" tabindex="-1">Get to Know Me</button>
-                </div>
+    <section id="get-to-know-me" class="corkboard" aria-labelledby="personal-heading">
+        <a class="board-back" href="#my-story">← Back to About Me</a>
+        <h2 id="personal-heading" class="board-title" tabindex="-1">Get to Know Me</h2>
+        <p class="board-paper board-intro">Outside of school and work, I enjoy traveling, reading, learning about different cultures, and spending time with my dogs. Studying abroad in Japan gave me the chance to learn in a new environment and see the world from a different perspective.</p>
 
-                <div class="binder-cover">
-                    <div class="binder-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="board-photos">
+            <figure class="board-photo board-pin">
+                <img src="japan.jpeg" alt="Jumara studying abroad in Japan">
+                <figcaption>Japan</figcaption>
+            </figure>
+            <figure class="board-photo board-pin">
+                <img src="mexico..jpeg" alt="Jumara visiting Mexico">
+                <figcaption>Mexico</figcaption>
+            </figure>
+            <figure class="board-photo board-pin">
+                <img src="books.png" alt="Shelves filled with books">
+                <figcaption>Reading</figcaption>
+            </figure>
+            <figure class="board-photo board-pin">
+                <img src="dogs..jpeg" alt="Jumara’s dogs in matching outfits">
+                <figcaption>My Dogs</figcaption>
+            </figure>
+        </div>
+    </section>
 
-                    <div class="binder-paper">
-                        <section id="my-story" class="binder-panel" aria-labelledby="story-heading">
-                            <div class="story-layout">
-                                <div class="story-copy">
-                                    <h2 id="story-heading">About Me</h2>
-                                    <p>I am a first-generation college student studying Information Technology with a concentration in Systems and Security at Georgia Gwinnett College. I am also pursuing minors in Political Science and Religious Studies.</p>
-                                    <p>My studies allow me to explore both technology and the people, institutions, and communities that technology affects. I am especially interested in cybersecurity, governance, risk, compliance, cloud technology, and information security.</p>
-                                    <p>Through my Security Internship at NGHS, I have gained practical experience reviewing vendor risks, security questionnaires, findings, and compliance information.</p>
-                                    <p>This digital journal is a collection of my projects, experiences, interests, and ideas as I continue shaping my career. It also shares more about who I am outside of technology.</p>
-                                    <a class="wine-button" href="Jumara%20Sandoval%20Resume%202026.pdf" target="_blank" rel="noopener">View My Résumé</a>
-                                </div>
+    <section id="my-experience" class="corkboard" aria-labelledby="experience-heading">
+        <a class="board-back" href="#my-story">← Back to About Me</a>
+        <h2 id="experience-heading" class="board-title" tabindex="-1">Experience</h2>
 
-                                <nav class="story-previews" aria-label="Explore the binder">
-                                    <a class="story-preview" href="#my-experience">
-                                        <img src="moody..jpeg" alt="">
-                                        <span><strong>Experience</strong><small>Security internship, MoodyPi, and technical interests</small></span>
-                                    </a>
-                                    <a class="story-preview" href="#get-to-know-me">
-                                        <img src="dogs..jpeg" alt="">
-                                        <span><strong>Get to Know Me</strong><small>Japan, Mexico, reading, and my dogs</small></span>
-                                    </a>
-                                </nav>
-                            </div>
-                        </section>
+        <div class="board-experience">
+            <article class="board-paper board-pin">
+                <h3>Security Intern at NGHS</h3>
+                <p>Reviewed vendor security questionnaires, documented findings, and worked with compliance information.</p>
 
-                        <section id="my-experience" class="binder-panel" aria-labelledby="experience-heading">
-                            <h2 id="experience-heading">Experience and Highlights</h2>
-                            <div class="binder-experience">
-                                <ul class="binder-timeline">
-                                    <li>
-                                        <h3>Security Intern at NGHS</h3>
-                                        <p>Reviewing vendor security questionnaires, documenting findings, and working with compliance information.</p>
-                                    </li>
-                                    <li>
-                                        <h3>Information Technology Student</h3>
-                                        <p>Studying systems, security, cloud technology, political science, and religious studies.</p>
-                                    </li>
-                                    <li>
-                                        <h3>MoodyPi Team Project</h3>
-                                        <p>Helped develop an emotion-recognition experience using Raspberry Pi, OpenCV, and TensorFlow Lite.</p>
-                                    </li>
-                                    <li>
-                                        <h3>Cloud and Security Learning</h3>
-                                        <p>Building experience with Azure, AWS, compliance, cybersecurity, and system administration.</p>
-                                    </li>
-                                </ul>
+                <h3>Information Technology Student</h3>
+                <p>Study systems, security, and cloud technology alongside minors in Political Science and Religious Studies.</p>
+            </article>
 
-                                <aside class="binder-skills">
-                                    <h3>Technical Interests</h3>
-                                    <ul class="binder-skill-list">
-                                        <li>Governance, risk, and compliance</li>
-                                        <li>Cybersecurity</li>
-                                        <li>Microsoft Azure</li>
-                                        <li>AWS cloud services</li>
-                                        <li>Windows Server</li>
-                                        <li>Active Directory</li>
-                                        <li>Linux administration</li>
-                                        <li>Vendor risk reviews</li>
-                                        <li>Security questionnaires</li>
-                                        <li>Raspberry Pi</li>
-                                        <li>HTML and CSS</li>
-                                    </ul>
-                                </aside>
-                            </div>
-                        </section>
+            <article class="board-paper board-pin">
+                <h3>MoodyPi Team Project</h3>
+                <p>Helped build an emotion-recognition experience using Raspberry Pi, OpenCV, and TensorFlow Lite.</p>
 
-                        <section id="get-to-know-me" class="binder-panel" aria-labelledby="personal-heading">
-                            <h2 id="personal-heading">Get to Know Me</h2>
-                            <p class="binder-interests-intro">
-                                Outside of school and work, I enjoy traveling, discovering new places,
-                                reading, learning about different cultures, and spending time with my dogs.
-                                Studying abroad in Japan was an important experience that allowed me to
-                                learn in a new environment and see the world from a different perspective.
-                            </p>
+                <h3>Cloud and Security Learning</h3>
+                <p>Building experience with Azure, AWS, compliance, cybersecurity, and system administration.</p>
+            </article>
 
-                            <div class="binder-photos">
-                                <article class="binder-photo">
-                                    <img src="japan.jpeg" alt="Jumara studying abroad in Japan">
-                                    <h3>Studying Abroad in Japan</h3>
-                                    <p>An experience that expanded my perspective and strengthened my love of travel and learning.</p>
-                                </article>
-                                <article class="binder-photo">
-                                    <img src="mexico..jpeg" alt="Jumara traveling in Mexico">
-                                    <h3>Traveling and Culture</h3>
-                                    <p>I enjoy visiting new places, trying new experiences, and learning about different cultures.</p>
-                                </article>
-                                <article class="binder-photo">
-                                    <img class="binder-books" src="books.png" alt="Books representing Jumara’s love of reading">
-                                    <h3>Reading</h3>
-                                    <p>Reading gives me time to relax, learn something new, and explore different ideas.</p>
-                                </article>
-                                <article class="binder-photo">
-                                    <img src="dogs..jpeg" alt="Jumara spending time with her dogs">
-                                    <h3>Spending Time With My Dogs</h3>
-                                    <p>Some of my favorite moments are the simple ones spent at home with my dogs.</p>
-                                </article>
-                            </div>
+            <aside class="board-paper board-pin board-skills">
+                <h3>Technical Interests</h3>
+                <ul>
+                    <li>Governance, risk, and compliance</li>
+                    <li>Cybersecurity and information security</li>
+                    <li>Microsoft Azure and AWS</li>
+                    <li>Windows Server, Active Directory, and Linux</li>
+                    <li>Vendor risk reviews and security questionnaires</li>
+                    <li>Raspberry Pi, HTML, and CSS</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
 
-                            <div class="about-note">
-                                This journal is still growing alongside me.
-                                New projects, experiences, and memories will continue to be added.
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+<footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
 
-    <footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
+<script>
+    const boards = [...document.querySelectorAll("#about .corkboard")];
 
-    <script>
-        const binder = document.querySelector("#about .binder");
-        const tabList = binder.querySelector(".binder-tabs");
-        const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    function showBoard(focusHeading = false) {
+        const current = boards.find(board => "#" + board.id === location.hash) ?? boards[0];
+        for (const board of boards) board.hidden = board !== current;
+        if (focusHeading) current.querySelector("h2").focus();
+    }
 
-        function openTab(index, moveFocus = false) {
-            tabs.forEach((tab, tabIndex) => {
-                const selected = tabIndex === index;
-                tab.setAttribute("aria-selected", String(selected));
-                tab.tabIndex = selected ? 0 : -1;
-                panels[tabIndex].hidden = !selected;
-                panels[tabIndex].classList.toggle("is-turning", selected);
-            });
+    showBoard(Boolean(location.hash));
+    window.addEventListener("hashchange", () => showBoard(true));
 
-            if (moveFocus) tabs[index].focus();
-        }
+    const notes = new Image();
 
-        tabs.forEach((tab, index) => {
-            const panel = panels[index];
-            panel.setAttribute("role", "tabpanel");
-            panel.setAttribute("aria-labelledby", tab.id);
-            panel.tabIndex = 0;
+    notes.addEventListener("load", () => {
+        const scaleX = notes.naturalWidth / 634;
+        const scaleY = notes.naturalHeight / 979;
 
-            tab.addEventListener("click", () => openTab(index));
-            tab.addEventListener("keydown", (event) => {
-                let nextIndex;
+        for (const canvas of document.querySelectorAll("#about canvas[data-crop]")) {
+            const [x, y, width, height] = canvas.dataset.crop.split(" ").map(Number);
+            canvas.width = width;
+            canvas.height = height;
 
-                switch (event.key) {
-                    case "ArrowRight": nextIndex = (index + 1) % tabs.length; break;
-                    case "ArrowLeft": nextIndex = (index - 1 + tabs.length) % tabs.length; break;
-                    case "Home": nextIndex = 0; break;
-                    case "End": nextIndex = tabs.length - 1; break;
-                    default: return;
+            const context = canvas.getContext("2d");
+            context.drawImage(
+                notes,
+                x * scaleX, y * scaleY, width * scaleX, height * scaleY,
+                0, 0, width, height
+            );
+
+            const pixels = context.getImageData(0, 0, width, height);
+
+            for (let i = 0; i < pixels.data.length; i += 4) {
+                const column = x + (i / 4) % width;
+                const row = y + Math.floor(i / 4 / width);
+
+                if (y > 300 && row > 652 && column >= 271 && column <= 334) {
+                    pixels.data[i + 3] = 0;
+                    continue;
                 }
 
-                event.preventDefault();
-                openTab(nextIndex, true);
-            });
-        });
+                const light = Math.max(pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]);
+                pixels.data[i + 3] *= Math.max(0, Math.min(1, (light - 48) / 48));
+            }
 
-        binder.querySelectorAll(".story-preview").forEach((link) => {
-            link.addEventListener("click", (event) => {
-                const index = panels.findIndex((panel) => `#${panel.id}` === link.hash);
-                if (index < 0) return;
-                event.preventDefault();
-                openTab(index, true);
-            });
-        });
+            context.putImageData(pixels, 0, 0);
+            canvas.parentElement.classList.add("has-art");
+        }
+    });
 
-        const linkedPanel = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
-        openTab(linkedPanel >= 0 ? linkedPanel : 0);
-        tabList.hidden = false;
-    </script>
+    notes.src = "notes.png";
+</script>
 </body>
 </html>
