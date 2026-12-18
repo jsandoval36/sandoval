@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jumara Sandoval's portfolio journal.">
-    <title>Journal Gallery | Jumara Sandoval</title>
+    <meta name="description" content="Selected projects by Jumara Sandoval in systems, security, networking, and applied technology.">
+    <title>Selected Work | Jumara Sandoval</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,21 +17,20 @@
         <nav class="nav-left" aria-label="Primary navigation">
             <a class="nav-button" href="index.html">Home</a>
             <a class="nav-button" href="about.html">About</a>
-            <a class="nav-button" href="projects.html">Selected Work</a>
+            <a class="nav-button active" href="gallery.html" aria-current="page">Selected Work</a>
         </nav>
 
         <h1 class="site-name">Jumara Sandoval</h1>
 
         <nav class="nav-right" aria-label="Secondary navigation">
-            <a class="nav-button active" href="gallery.html" aria-current="page">Journal Gallery</a>
             <a class="nav-button" href="contact.html">Contact</a>
         </nav>
     </header>
 
     <main>
-        <section id="gallery" class="page active">
+        <section id="gallery" class="page active" aria-labelledby="work-heading">
             <div class="section-wrapper">
-                <h2 class="section-heading">Journal Gallery</h2>
+                <h2 id="work-heading" class="section-heading">Selected Work</h2>
 
                 <div class="gallery-introduction">
                     A visual archive of projects I completed throughout my coursework
@@ -48,6 +47,7 @@
                                 class="gallery-pdf"
                                 src="FinalAssemblyBOM.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
                                 title="LEGO car final assembly"
+                                loading="lazy"
                             ></iframe>
                             <a class="pdf-cover-link" href="FinalAssemblyBOM.pdf" target="_blank" rel="noopener">
                                 Open Drawing
@@ -57,9 +57,9 @@
                         <h3>LEGO Car Design</h3>
                         <div class="gallery-course">Engineering and Graphic Design</div>
                         <p>
-                            Designed a LEGO race car assembly and created a detailed
-                            bill of materials showing the parts, quantities, part
-                            numbers, and completed model.
+                            Designed a LEGO race car assembly and created a detailed bill
+                            of materials showing the parts, quantities, part numbers,
+                            and completed model.
                         </p>
 
                         <div class="gallery-tags">
@@ -84,9 +84,9 @@
                         <h3>Enterprise Network Design</h3>
                         <div class="gallery-course">Networking Fundamentals</div>
                         <p>
-                            Designed a multi-site network in Cisco Packet Tracer with
-                            routers, switches, firewalls, servers, wireless devices,
-                            a DMZ, and an IPsec tunnel.
+                            Designed a multi-site network in Cisco Packet Tracer with routers,
+                            switches, firewalls, servers, wireless devices, a DMZ,
+                            and an IPsec tunnel.
                         </p>
 
                         <div class="gallery-tags">
@@ -117,10 +117,9 @@
                         <h3>SeguraNet</h3>
                         <div class="gallery-course">Information Technology Capstone</div>
                         <p>
-                            Worked with a team to develop a secure cloud-based
-                            information management system with authentication,
-                            file organization, Azure Blob Storage, malware detection,
-                            and reCAPTCHA.
+                            Worked with a team to develop a secure cloud-based information
+                            management system with authentication, file organization,
+                            Azure Blob Storage, malware detection, and reCAPTCHA.
                         </p>
 
                         <div class="gallery-tags">
@@ -145,9 +144,9 @@
                         <h3>MoodyPi</h3>
                         <div class="gallery-course">Technology Ambassadors Program</div>
                         <p>
-                            Helped create an interactive Raspberry Pi system that
-                            detects facial emotions with a camera and machine-learning
-                            model, then prints a positive message.
+                            Helped create an interactive Raspberry Pi system that detects
+                            facial emotions with a camera and machine-learning model,
+                            then prints a positive message.
                         </p>
 
                         <div class="gallery-tags">
@@ -199,7 +198,7 @@
 
                     <article class="gallery-entry">
                         <div class="gallery-media">
-                            <img class="gallery-image" src="dvwa.png" alt="DVWA command injection practice lab">
+                            <img class="gallery-image" src="dvwa.png" alt="DVWA web security practice lab">
                         </div>
 
                         <h3>DVWA Security Lab</h3>
