@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Open Jumara Sandoval's portfolio journal.">
+    <meta name="description" content="Open Jumara Sandoval’s portfolio journal.">
     <title>Home | Jumara Sandoval</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,75 +12,59 @@
     <link rel="stylesheet" href="styles.css">
 
     <style>
-        #home .journal-disclosure {
-            --folder-pink: #cf5687;
-            --folder-light: #e98eaf;
-            --folder-deep: #a63c66;
+        #home {
+            --folder-pink: #d98ba0;
+            --folder-crease: #a85d74;
+            --journal-ink: #0a3323;
+            --paper-cream: #f7f4d5;
+        }
 
-            width: min(1180px, 100%);
+        #home [hidden] {
+            display: none;
+        }
+
+        #home .journal-stage {
+            max-width: 1180px;
             margin: 0 auto;
-        }
-
-        #home .journal-toggle {
-            display: block;
-            width: fit-content;
-            max-width: 100%;
-            margin: 0 auto;
-            list-style: none;
-            cursor: pointer;
-        }
-
-        #home .journal-toggle::marker { content: ""; }
-        #home .journal-toggle::-webkit-details-marker { display: none; }
-
-        #home .journal-toggle:focus-visible,
-        #home .journal-side-tab:focus-visible {
-            outline: 3px solid var(--midnight, #105666);
-            outline-offset: 5px;
-        }
-
-        #home .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
         }
 
         /* Closed lily folder */
-
-        #home .closed-folder {
+        #home .journal-cover {
             position: relative;
             display: block;
-            isolation: isolate;
             width: min(520px, 82vw);
             margin: 52px auto 8px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            isolation: isolate;
         }
 
-        #home .folder-image {
-            position: relative;
-            z-index: 2;
+        #home .journal-cover:focus-visible,
+        #home .close-folder:focus-visible,
+        #home .journal-bookmark:focus-visible {
+            outline: 3px solid #105666;
+            outline-offset: 6px;
+        }
+
+        #home .cover-folder-image {
             display: block;
             width: 100%;
             height: auto;
             filter: drop-shadow(0 12px 12px rgba(10, 51, 35, 0.25));
         }
 
-        #home .cover-bunny,
-        #home .cover-gem,
-        #home .inside-gem,
-        #home .profile-clip {
+        #home .cover-sonny,
+        #home .cover-flower {
             position: absolute;
             display: block;
             height: auto;
             pointer-events: none;
         }
 
-        #home .cover-bunny {
-            z-index: 3;
+        #home .cover-sonny {
+            z-index: 2;
             top: 13%;
             right: 16%;
             width: clamp(64px, 14vw, 118px);
@@ -88,227 +72,348 @@
             filter: drop-shadow(0 3px 3px rgba(69, 26, 44, 0.2));
         }
 
-        #home .cover-gem {
-            z-index: 4;
+        #home .cover-flower {
+            z-index: 3;
             top: 12%;
             right: 5%;
             width: clamp(36px, 9vw, 72px);
             transform: rotate(9deg);
-            filter: drop-shadow(0 3px 3px rgba(69, 26, 44, 0.22));
         }
 
-        #home .close-journal {
-            display: none;
+        #home .close-folder {
+            display: block;
+            margin: 0 auto 24px;
             padding: 8px 12px;
-            color: var(--forest, #0a3323);
+            color: var(--journal-ink);
+            background: var(--paper-cream);
+            border: 1px solid var(--journal-ink);
+            border-radius: 5px;
             font-size: 0.85rem;
-            text-decoration: underline;
-            text-underline-offset: 4px;
+            cursor: pointer;
         }
 
-        #home .journal-disclosure[open] .closed-folder { display: none; }
-        #home .journal-disclosure[open] .close-journal { display: inline-block; }
-        #home .journal-disclosure[open] .journal-toggle { margin-bottom: 44px; }
-
-        /* Open pink folder */
-
-        #home .journal-open-layout {
+        /* Open folder and PDF artwork */
+        #home .open-folder {
             position: relative;
-            margin-right: 74px;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+            align-items: center;
+            gap: clamp(20px, 3.5vw, 54px);
+            min-height: 560px;
+            margin-right: 78px;
+            padding: clamp(36px, 5vw, 76px) clamp(22px, 4.5vw, 62px);
         }
 
-        #home .journal-open-layout .journal-folder {
-            min-height: 0;
-            margin-top: 0;
-            padding: 48px clamp(18px, 4vw, 55px);
-            background: linear-gradient(
-                145deg,
-                var(--folder-light) 0%,
-                var(--folder-pink) 47%,
-                var(--folder-deep) 100%
+        #home .open-folder-art {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 18px;
+            background: var(--folder-pink);
+            clip-path: polygon(
+                2% 0, 96% 0, 98% 2%, 98% 29%, 100% 33%,
+                100% 67%, 98% 71%, 98% 98%, 96% 100%, 2% 100%,
+                0 98%, 0 64%, 2% 60%, 2% 39%, 0 35%, 0 2%
             );
-            border-color: var(--folder-deep);
-            box-shadow: 0 18px 35px rgba(100, 34, 62, 0.24);
         }
 
-        #home .journal-open-layout .journal-folder::before {
-            background: var(--folder-light);
-            border-color: var(--folder-deep);
+        #home .open-folder-art canvas {
+            position: absolute;
+            top: -5.5%;
+            left: -6.7%;
+            width: 112%;
+            height: 113%;
         }
 
-        #home .journal-open-layout .folder-line {
-            background: rgba(115, 32, 65, 0.24);
+        #home canvas[data-pdf] {
+            display: block;
+            visibility: hidden;
+            pointer-events: none;
         }
 
-        #home .home-collage {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-            gap: clamp(20px, 4vw, 42px);
+        #home canvas[data-pdf].pdf-ready {
+            visibility: visible;
         }
 
         #home .portrait-page {
             display: grid;
-            grid-template-columns: clamp(44px, 7vw, 86px) minmax(0, 1fr);
-            gap: 12px;
+            grid-template-columns: clamp(42px, 6vw, 80px) minmax(0, 1fr);
             align-items: center;
+            gap: clamp(8px, 1.5vw, 20px);
+            min-width: 0;
         }
 
-        #home .portrait-decorations {
-            align-self: stretch;
+        #home .portrait-stickers {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            gap: 24px;
+            align-self: stretch;
+            gap: 18px;
+            padding-block: 22px;
         }
 
-        #home .journal-stamp,
-        #home .journal-smiski {
+        #home .portrait-stickers img {
             display: block;
             width: 100%;
             height: auto;
-            pointer-events: none;
         }
 
-        #home .journal-stamp { transform: rotate(-8deg); }
-        #home .journal-smiski { transform: rotate(-3deg); }
-        #home .portrait-polaroid { width: 100%; }
+        #home .portrait-stickers .folder-star {
+            width: clamp(22px, 3vw, 40px);
+        }
 
-        #home .main-portrait {
-            height: auto;
-            aspect-ratio: 4 / 5;
+        #home .stamp-on-folder { transform: rotate(-8deg); }
+        #home .smiski-on-folder { transform: rotate(-3deg); }
+
+        #home .lace-portrait {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            max-width: 365px;
+            aspect-ratio: 610 / 1000;
+            margin: 0 auto;
+        }
+
+        #home .lace-portrait::before {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            inset: 17% 8% 7%;
+            border: 1px solid #d4b890;
+            background: var(--paper-cream);
+        }
+
+        #home .lace-art {
+            position: absolute;
+            z-index: -1;
+            top: -17%;
+            left: -10.8%;
+            width: 121%;
+            height: 131%;
+        }
+
+        #home .lace-photo {
+            position: absolute;
+            top: 21%;
+            left: 12%;
+            width: 76%;
+            height: 60%;
             object-fit: cover;
             object-position: center top;
         }
 
-        #home .profile-paper {
-            padding: 46px clamp(16px, 2.7vw, 38px) 36px;
+        #home .lace-caption {
+            position: absolute;
+            top: 82%;
+            left: 12%;
+            width: 76%;
+            color: var(--journal-ink);
+            font-family: "Patrick Hand", cursive;
+            font-size: clamp(0.85rem, 2vw, 1.25rem);
+            text-align: center;
         }
 
-        #home .profile-row {
-            grid-template-columns: minmax(84px, 0.9fr) minmax(0, 1.7fr);
-            gap: 12px;
+        #home .lined-profile {
+            position: relative;
+            isolation: isolate;
+            min-width: 0;
+            padding: 52px 9% 60px 24%;
+            color: var(--journal-ink);
         }
 
-        #home .profile-answer { overflow-wrap: anywhere; }
-
-        #home .profile-clip {
-            z-index: 6;
-            top: -25px;
-            left: 50%;
-            width: 78px;
-            max-height: 64px;
-            object-fit: contain;
-            transform: translateX(-50%) rotate(-3deg);
+        #home .lined-profile::before {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            inset: 7% 6% 10% 15%;
+            border-radius: 8px;
+            background: var(--paper-cream);
         }
 
-        #home .inside-gem {
-            right: 20px;
-            bottom: 10px;
-            z-index: 8;
-            width: 40px;
-            transform: rotate(-8deg);
+        #home .lined-art {
+            position: absolute;
+            z-index: -1;
+            top: -68%;
+            left: 0;
+            width: 100%;
+            height: 250%;
         }
 
-        #home .journal-folder .silver-star {
-            width: 30px;
-            height: 30px;
+        #home .lined-profile h2 {
+            margin: 0 0 14px;
+            font-family: "Italianno", cursive;
+            font-size: clamp(2.6rem, 5vw, 4.3rem);
+            font-weight: 400;
+            line-height: 0.95;
+        }
+
+        #home .profile-facts { margin: 0; }
+
+        #home .profile-fact {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+            gap: 8px;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(10, 51, 35, 0.24);
+        }
+
+        #home .profile-fact:last-child { border-bottom: 0; }
+
+        #home .profile-fact dt {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        #home .profile-fact dd {
+            margin: 0;
+            font-family: "Patrick Hand", cursive;
+            font-size: clamp(1rem, 1.6vw, 1.25rem);
+            line-height: 1.2;
+        }
+
+        #home .inside-sonny,
+        #home .inside-flower {
+            position: absolute;
+            z-index: 2;
+            height: auto;
             pointer-events: none;
         }
 
-        #home .journal-folder .star-one { top: 10px; left: 15px; }
-        #home .journal-folder .star-two { top: 12px; right: 17px; }
-        #home .journal-folder .star-three { right: auto; bottom: 10px; left: 24px; }
-        #home .journal-folder .star-four { bottom: 10px; left: 47%; }
-        #home .journal-folder .star-five { top: 10px; left: 43%; }
+        #home .inside-sonny {
+            top: -34px;
+            right: 21%;
+            width: clamp(40px, 6vw, 78px);
+        }
 
-        #home .journal-side-tabs {
+        #home .inside-flower {
+            right: 18px;
+            bottom: 12px;
+            width: clamp(28px, 4vw, 48px);
+        }
+
+        #home .journal-bookmarks {
             position: absolute;
-            z-index: 1;
             top: 27%;
             left: 100%;
             display: grid;
             gap: 8px;
-            width: 74px;
+            width: 78px;
         }
 
-        #home .journal-side-tab {
+        #home .journal-bookmark {
             display: grid;
-            min-height: 58px;
-            padding: 8px 5px;
+            min-height: 56px;
+            padding: 8px;
             place-items: center;
-            color: var(--forest, #0a3323);
-            background: var(--beige, #f7f4d5);
-            border: 1px solid var(--folder-deep);
+            color: var(--journal-ink);
+            background: var(--paper-cream);
+            border: 1px solid var(--folder-crease);
             border-left: 0;
             border-radius: 0 12px 12px 0;
             box-shadow: 3px 4px 0 rgba(100, 34, 62, 0.17);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            line-height: 1.35;
             text-align: center;
             text-decoration: none;
         }
 
-        #home .journal-side-tab:last-child { background: #f3bacc; }
-        #home .journal-side-tab:hover { text-decoration: underline; }
+        #home .journal-bookmark:last-child { background: #f3bacc; }
+        #home .journal-bookmark:hover { text-decoration: underline; }
+
+        /* Temporary cover that swings around the left hinge */
+        .journal-flip-overlay {
+            position: fixed;
+            z-index: 900;
+            perspective: 1500px;
+            perspective-origin: left center;
+            pointer-events: none;
+        }
+
+        .journal-flip-leaf {
+            position: absolute;
+            inset: 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+        }
+
+        .journal-flip-front,
+        .journal-flip-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            backface-visibility: hidden;
+        }
+
+        .journal-flip-front {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: fill;
+            filter: drop-shadow(0 10px 14px rgba(69, 26, 44, 0.26));
+        }
+
+        .journal-flip-back {
+            background: linear-gradient(95deg, #b56b84, #dfa0b1 15%, #d98ba0);
+            border: 1px solid #a85d74;
+            transform: rotateY(180deg);
+        }
 
         @media (prefers-reduced-motion: no-preference) {
-            #home .closed-folder {
-                transition: transform 0.25s ease;
-            }
+            #home .journal-cover { transition: transform 0.2s ease; }
 
-            #home .journal-toggle:hover .closed-folder {
-                transform: translateY(-5px) rotate(-1deg);
-            }
-
-            #home .journal-disclosure[open] .journal-open-layout {
-                transform-origin: top center;
-                animation: journalOpen 0.45s ease-out both;
+            #home .journal-cover:hover {
+                transform: translateY(-4px) rotate(-1deg);
             }
         }
 
-        @keyframes journalOpen {
-            from {
-                opacity: 0;
-                transform: perspective(1200px) rotateX(-12deg) translateY(-8px);
+        @media (max-width: 800px) {
+            #home .open-folder {
+                grid-template-columns: 1fr;
+                gap: 56px;
             }
 
-            to {
-                opacity: 1;
-                transform: perspective(1200px) rotateX(0) translateY(0);
+            #home .portrait-page,
+            #home .lined-profile {
+                width: min(460px, 100%);
+                margin: 0 auto;
             }
-        }
-
-        @media (max-width: 900px) {
-            #home .home-collage { grid-template-columns: 1fr; gap: 42px; }
-            #home .portrait-page { width: min(490px, 100%); margin: 0 auto; }
         }
 
         @media (max-width: 600px) {
-            #home .journal-open-layout { margin-right: 0; }
-
-            #home .journal-open-layout .journal-folder {
-                padding: 44px 16px 64px;
+            #home .open-folder {
+                margin-right: 0;
+                padding: 38px 14px 68px;
             }
 
-            #home .journal-side-tabs {
-                position: static;
+            #home .journal-bookmarks {
+                top: auto;
+                bottom: 10px;
+                left: 50%;
                 display: flex;
-                justify-content: center;
-                width: auto;
-                margin-top: -1px;
+                width: max-content;
+                transform: translateX(-50%);
             }
 
-            #home .journal-side-tab {
-                min-height: 44px;
-                padding: 10px 16px;
-                border-left: 1px solid var(--folder-deep);
-                border-radius: 0 0 12px 12px;
+            #home .journal-bookmark {
+                min-height: 40px;
+                padding: 8px 12px;
+                border: 1px solid var(--folder-crease);
+                border-radius: 6px;
             }
 
-            #home .portrait-polaroid { padding: 10px 10px 44px; }
-            #home .profile-row { grid-template-columns: 1fr; gap: 4px; }
-            #home .journal-folder .silver-star { width: 24px; height: 24px; }
+            #home .profile-fact {
+                grid-template-columns: 1fr;
+                gap: 3px;
+                padding: 6px 0;
+            }
+
+            #home .inside-sonny { top: -14px; }
+            #home .inside-flower { right: 12px; bottom: 20px; }
         }
     </style>
 </head>
@@ -330,136 +435,298 @@
     </header>
 
     <main>
-        <section id="home" class="page active" aria-label="Jumara's portfolio journal">
-            <details class="journal-disclosure">
-                <summary class="journal-toggle">
-                    <span class="closed-folder">
-                        <span class="visually-hidden">Open Jumara’s portfolio journal</span>
+        <section id="home" class="page active" aria-label="Jumara’s portfolio journal">
+            <div class="journal-stage">
+                <button
+                    id="journal-cover"
+                    class="journal-cover"
+                    type="button"
+                    aria-label="Open Jumara’s portfolio journal"
+                    aria-expanded="false"
+                    aria-controls="journal-spread"
+                >
+                    <img
+                        class="cover-folder-image"
+                        src="Pink%20folder%20with%20white%20lily-2.png"
+                        alt=""
+                    >
+                    <img
+                        class="cover-sonny"
+                        src="Isolated%20pink%20bunny%20with%20clip-4.png"
+                        alt=""
+                    >
+                    <img
+                        class="cover-flower"
+                        src="Faceted%20pink%20gemstone%20flower%20clip-3.png"
+                        alt=""
+                    >
+                </button>
 
-                        <img
-                            class="cover-bunny"
-                            src="Isolated%20pink%20bunny%20with%20clip-4.png"
-                            alt=""
-                        >
-                        <img
-                            class="folder-image"
-                            src="Pink%20folder%20with%20white%20lily-2.png"
-                            alt=""
-                        >
-                        <img
-                            class="cover-gem"
-                            src="Faceted%20pink%20gemstone%20flower%20clip-3.png"
-                            alt=""
-                        >
-                    </span>
+                <div id="journal-spread" hidden inert>
+                    <button class="close-folder" type="button">Close folder</button>
 
-                    <span class="close-journal">Close journal</span>
-                </summary>
-
-                <div class="journal-open-layout">
-                    <div class="journal-folder">
-                        <div class="folder-line" aria-hidden="true"></div>
-
-                        <img class="silver-star star-one" src="silver-star.PNG" alt="">
-                        <img class="silver-star star-two" src="silver-star.PNG" alt="">
-                        <img class="silver-star star-three" src="silver-star.PNG" alt="">
-                        <img class="silver-star star-four" src="silver-star.PNG" alt="">
-                        <img class="silver-star star-five" src="silver-star.PNG" alt="">
-
-                        <div class="home-collage">
-                            <div class="portrait-page">
-                                <div class="portrait-decorations" aria-hidden="true">
-                                    <img class="journal-stamp" src="aztec-stamp.PNG" alt="">
-                                    <img class="journal-smiski" src="green-teacher.PNG" alt="">
-                                </div>
-
-                                <div class="portrait-polaroid">
-                                    <img
-                                        class="main-portrait"
-                                        src="Jumara..png"
-                                        alt="Portrait of Jumara Sandoval"
-                                    >
-                                    <div class="portrait-caption">Jumara Sandoval</div>
-                                </div>
-                            </div>
-
-                            <article class="profile-paper">
-                                <img
-                                    class="profile-clip"
-                                    src="Isolated%20silver%20bulldog%20clip-1.png"
-                                    alt=""
-                                >
-
-                                <h2>About Me</h2>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Name</span>
-                                    <span class="profile-answer">Jumara Sandoval</span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Area of Study</span>
-                                    <span class="profile-answer">
-                                        Information Technology — Systems &amp; Security
-                                    </span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Minors</span>
-                                    <span class="profile-answer">
-                                        Political Science and Religious Studies
-                                    </span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Interests</span>
-                                    <span class="profile-answer">
-                                        Traveling, reading, studying abroad, and spending
-                                        time with my dogs
-                                    </span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Based In</span>
-                                    <span class="profile-answer">Georgia</span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">Current Chapter</span>
-                                    <span class="profile-answer">
-                                        Student at Georgia Gwinnett College and Security
-                                        Intern at NGHS
-                                    </span>
-                                </div>
-
-                                <div class="profile-row">
-                                    <span class="profile-label">My Story</span>
-                                    <span class="profile-answer">
-                                        A first-generation Mexican American building a
-                                        career in technology
-                                    </span>
-                                </div>
-                            </article>
+                    <div class="open-folder">
+                        <div class="open-folder-art" aria-hidden="true">
+                            <canvas data-pdf="open-pink-folder.pdf"></canvas>
                         </div>
 
+                        <div class="portrait-page">
+                            <div class="portrait-stickers" aria-hidden="true">
+                                <img class="folder-star" src="silver-star.PNG" alt="">
+                                <img class="stamp-on-folder" src="aztec-stamp.PNG" alt="">
+                                <img class="folder-star" src="silver-star.PNG" alt="">
+                                <img class="smiski-on-folder" src="green-teacher.PNG" alt="">
+                            </div>
+
+                            <figure class="lace-portrait">
+                                <canvas
+                                    class="lace-art"
+                                    data-pdf="lace-portrait-frame.pdf"
+                                    aria-hidden="true"
+                                ></canvas>
+                                <img
+                                    class="lace-photo"
+                                    src="Jumara..png"
+                                    alt="Portrait of Jumara Sandoval"
+                                >
+                                <figcaption class="lace-caption">Jumara Sandoval</figcaption>
+                            </figure>
+                        </div>
+
+                        <article class="lined-profile" aria-labelledby="journal-heading">
+                            <canvas
+                                class="lined-art"
+                                data-pdf="lined-profile-paper.pdf"
+                                aria-hidden="true"
+                            ></canvas>
+                            <img
+                                class="inside-sonny"
+                                src="Isolated%20pink%20bunny%20with%20clip-4.png"
+                                alt=""
+                            >
+
+                            <h2 id="journal-heading" tabindex="-1">About Me</h2>
+
+                            <dl class="profile-facts">
+                                <div class="profile-fact">
+                                    <dt>Name</dt>
+                                    <dd>Jumara Sandoval</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>Area of Study</dt>
+                                    <dd>Information Technology — Systems &amp; Security</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>Minors</dt>
+                                    <dd>Political Science and Religious Studies</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>Interests</dt>
+                                    <dd>Traveling, reading, studying abroad, and spending time with my dogs</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>Based In</dt>
+                                    <dd>Georgia</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>Current Chapter</dt>
+                                    <dd>Student at Georgia Gwinnett College and Security Intern at NGHS</dd>
+                                </div>
+                                <div class="profile-fact">
+                                    <dt>My Story</dt>
+                                    <dd>A first-generation Mexican American building a career in technology</dd>
+                                </div>
+                            </dl>
+                        </article>
+
                         <img
-                            class="inside-gem"
+                            class="inside-flower"
                             src="Faceted%20pink%20gemstone%20flower%20clip-3.png"
                             alt=""
                         >
-                    </div>
 
-                    <nav class="journal-side-tabs" aria-label="Journal bookmarks">
-                        <a class="journal-side-tab" href="about.html">About Me</a>
-                        <a class="journal-side-tab" href="projects.html">My Work</a>
-                    </nav>
+                        <nav class="journal-bookmarks" aria-label="Journal bookmarks">
+                            <a class="journal-bookmark" href="about.html">About Me</a>
+                            <a class="journal-bookmark" href="projects.html">My Work</a>
+                        </nav>
+                    </div>
                 </div>
-            </details>
+
+                <noscript>
+                    <p><a href="about.html">Read about Jumara</a></p>
+                </noscript>
+            </div>
         </section>
     </main>
 
     <footer>
         © 2026 Jumara Sandoval · Portfolio Journal
     </footer>
+
+    <script>
+        const cover = document.getElementById("journal-cover");
+        const coverImage = cover.querySelector(".cover-folder-image");
+        const spread = document.getElementById("journal-spread");
+        const openFolder = spread.querySelector(".open-folder");
+        const closeFolder = spread.querySelector(".close-folder");
+        const journalHeading = document.getElementById("journal-heading");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const stackedLayout = window.matchMedia("(max-width: 800px)");
+
+        function boxStyles(box) {
+            return {
+                left: `${box.left}px`,
+                top: `${box.top}px`,
+                width: `${box.width}px`,
+                height: `${box.height}px`
+            };
+        }
+
+        async function flipCover(start, target) {
+            const overlay = document.createElement("div");
+            overlay.className = "journal-flip-overlay";
+            overlay.setAttribute("aria-hidden", "true");
+            Object.assign(overlay.style, boxStyles(start));
+
+            const leaf = document.createElement("div");
+            leaf.className = "journal-flip-leaf";
+
+            const front = coverImage.cloneNode();
+            front.className = "journal-flip-front";
+
+            const back = document.createElement("div");
+            back.className = "journal-flip-back";
+
+            leaf.append(front, back);
+            overlay.append(leaf);
+            document.body.append(overlay);
+
+            let reveal;
+
+            try {
+                await overlay.animate(
+                    [boxStyles(start), boxStyles(target)],
+                    { duration: 190, easing: "ease-out", fill: "forwards" }
+                ).finished;
+
+                reveal = spread.animate(
+                    [{ opacity: 0 }, { opacity: 1 }],
+                    { duration: 460, easing: "ease-out", fill: "forwards" }
+                );
+
+                const turn = leaf.animate(
+                    [
+                        { transform: "rotateY(0deg)", opacity: 1 },
+                        { transform: "rotateY(-100deg)", opacity: 1, offset: 0.58 },
+                        { transform: "rotateY(-160deg)", opacity: 0 }
+                    ],
+                    { duration: 580, easing: "ease-in-out", fill: "forwards" }
+                );
+
+                await Promise.all([reveal.finished, turn.finished]);
+            } finally {
+                reveal?.cancel();
+                overlay.remove();
+            }
+        }
+
+        cover.addEventListener("click", async () => {
+            if (!spread.hidden) return;
+
+            const start = coverImage.getBoundingClientRect();
+            const canAnimate =
+                !reducedMotion.matches &&
+                typeof cover.animate === "function" &&
+                start.width > 0;
+
+            cover.setAttribute("aria-expanded", "true");
+            cover.hidden = true;
+            spread.hidden = false;
+
+            try {
+                if (canAnimate) {
+                    const box = openFolder.getBoundingClientRect();
+                    const mobile = stackedLayout.matches;
+                    const width = mobile
+                        ? Math.min(box.width * 0.76, start.width)
+                        : box.width / 2;
+
+                    const target = {
+                        left: mobile ? box.left + (box.width - width) / 2 : box.left + width,
+                        top: box.top,
+                        width,
+                        height: mobile
+                            ? start.height * (width / start.width)
+                            : Math.min(box.height, width * 1.08)
+                    };
+
+                    spread.style.opacity = "0";
+                    await flipCover(start, target);
+                }
+            } catch (error) {
+                console.warn("The folder opened without its animation.", error);
+            } finally {
+                spread.style.removeProperty("opacity");
+                spread.inert = false;
+                journalHeading.focus({ preventScroll: true });
+            }
+        });
+
+        closeFolder.addEventListener("click", () => {
+            spread.inert = true;
+            spread.hidden = true;
+            cover.hidden = false;
+            cover.setAttribute("aria-expanded", "false");
+            cover.focus();
+        });
+    </script>
+
+    <script type="module">
+        const pdfBase = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+
+        async function renderArtwork(pdfjs, canvas) {
+            const url = new URL(canvas.dataset.pdf, window.location.href);
+            const task = pdfjs.getDocument({ url: url.href, isEvalSupported: false });
+
+            try {
+                const pdf = await task.promise;
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 1 });
+
+                canvas.width = Math.ceil(viewport.width);
+                canvas.height = Math.ceil(viewport.height);
+
+                await page.render({
+                    canvasContext: canvas.getContext("2d", { alpha: true }),
+                    viewport,
+                    background: "rgba(0, 0, 0, 0)"
+                }).promise;
+
+                canvas.classList.add("pdf-ready");
+            } finally {
+                await task.destroy();
+            }
+        }
+
+        async function loadJournalArtwork() {
+            const pdfjs = await import(`${pdfBase}pdf.mjs`);
+            pdfjs.GlobalWorkerOptions.workerSrc = `${pdfBase}pdf.worker.mjs`;
+
+            const canvases = document.querySelectorAll("#home canvas[data-pdf]");
+            await Promise.all(
+                Array.from(canvases, async (canvas) => {
+                    try {
+                        await renderArtwork(pdfjs, canvas);
+                    } catch (error) {
+                        console.warn(`Could not load ${canvas.dataset.pdf}.`, error);
+                    }
+                })
+            );
+        }
+
+        loadJournalArtwork().catch((error) => {
+            console.warn("The journal will use its plain pink and cream layers.", error);
+        });
+    </script>
 </body>
 </html>
