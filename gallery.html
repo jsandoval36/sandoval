@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jumara Sandoval's portfolio journal.">
+    <title>Journal Gallery | Jumara Sandoval</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav-left" aria-label="Primary navigation">
+            <a class="nav-button" href="index.html">Home</a>
+            <a class="nav-button" href="about.html">About</a>
+            <a class="nav-button" href="projects.html">Selected Work</a>
+        </nav>
+
+        <h1 class="site-name">Jumara Sandoval</h1>
+
+        <nav class="nav-right" aria-label="Secondary navigation">
+            <a class="nav-button active" href="gallery.html" aria-current="page">Journal Gallery</a>
+            <a class="nav-button" href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="gallery" class="page active">
+            <div class="section-wrapper">
+                <h2 class="section-heading">Journal Gallery</h2>
+
+                <div class="gallery-introduction">
+                    A visual archive of projects I completed throughout my coursework
+                    in engineering, networking, cloud development, databases,
+                    cybersecurity, and applied artificial intelligence.
+                </div>
+
+                <div class="gallery-grid">
+                    <article class="gallery-entry">
+                        <img class="gallery-star gallery-star-one" src="silver-star.PNG" alt="">
+
+                        <div class="gallery-media">
+                            <iframe
+                                class="gallery-pdf"
+                                src="FinalAssemblyBOM.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
+                                title="LEGO car final assembly"
+                            ></iframe>
+                            <a class="pdf-cover-link" href="FinalAssemblyBOM.pdf" target="_blank" rel="noopener">
+                                Open Drawing
+                            </a>
+                        </div>
+
+                        <h3>LEGO Car Design</h3>
+                        <div class="gallery-course">Engineering and Graphic Design</div>
+                        <p>
+                            Designed a LEGO race car assembly and created a detailed
+                            bill of materials showing the parts, quantities, part
+                            numbers, and completed model.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">AutoCAD</span>
+                            <span class="gallery-tag">3D Design</span>
+                            <span class="gallery-tag">BOM</span>
+                            <span class="gallery-tag">Engineering</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a class="project-link" href="FinalAssemblyBOM.pdf" target="_blank" rel="noopener">
+                                View PDF
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="gallery-entry">
+                        <div class="gallery-media">
+                            <img class="gallery-image" src="networking.png" alt="Cisco Packet Tracer network system">
+                        </div>
+
+                        <h3>Enterprise Network Design</h3>
+                        <div class="gallery-course">Networking Fundamentals</div>
+                        <p>
+                            Designed a multi-site network in Cisco Packet Tracer with
+                            routers, switches, firewalls, servers, wireless devices,
+                            a DMZ, and an IPsec tunnel.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Cisco</span>
+                            <span class="gallery-tag">Packet Tracer</span>
+                            <span class="gallery-tag">Firewalls</span>
+                            <span class="gallery-tag">IPsec</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a class="project-link" href="networking.png" target="_blank" rel="noopener">
+                                View Diagram
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="gallery-entry">
+                        <img class="gallery-star gallery-star-two" src="silver-star.PNG" alt="">
+
+                        <div class="gallery-media">
+                            <img
+                                class="gallery-image"
+                                src="segura..jpeg"
+                                alt="SeguraNet secure information management system"
+                            >
+                        </div>
+
+                        <h3>SeguraNet</h3>
+                        <div class="gallery-course">Information Technology Capstone</div>
+                        <p>
+                            Worked with a team to develop a secure cloud-based
+                            information management system with authentication,
+                            file organization, Azure Blob Storage, malware detection,
+                            and reCAPTCHA.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Azure</span>
+                            <span class="gallery-tag">PHP</span>
+                            <span class="gallery-tag">SQL</span>
+                            <span class="gallery-tag">Cloud Security</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a class="project-link" href="seguranet.pdf" target="_blank" rel="noopener">
+                                View Project Poster
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="gallery-entry">
+                        <div class="gallery-media">
+                            <img class="gallery-image" src="moody..jpeg" alt="Jumara demonstrating MoodyPi">
+                        </div>
+
+                        <h3>MoodyPi</h3>
+                        <div class="gallery-course">Technology Ambassadors Program</div>
+                        <p>
+                            Helped create an interactive Raspberry Pi system that
+                            detects facial emotions with a camera and machine-learning
+                            model, then prints a positive message.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">Raspberry Pi</span>
+                            <span class="gallery-tag">Python</span>
+                            <span class="gallery-tag">OpenCV</span>
+                            <span class="gallery-tag">TensorFlow Lite</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a
+                                class="project-link"
+                                href="https://tapggc.org/projects/2026/spring/moodypi/"
+                                target="_blank"
+                                rel="noopener"
+                            >Visit Project Page</a>
+                            <a class="project-link" href="TAPPoster_MoodyPi_Ver1.pdf" target="_blank" rel="noopener">
+                                View Poster
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="gallery-entry">
+                        <div class="gallery-media">
+                            <img class="gallery-image" src="coffeeshop.png" alt="Coffee shop database diagram">
+                        </div>
+
+                        <h3>Coffee Shop Database</h3>
+                        <div class="gallery-course">Introduction to Databases</div>
+                        <p>
+                            Designed a relational database diagram for a coffee shop
+                            containing customers, orders, payments, products, staff,
+                            and shop locations.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">SQL</span>
+                            <span class="gallery-tag">ER Diagram</span>
+                            <span class="gallery-tag">MySQL</span>
+                            <span class="gallery-tag">Database Design</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a class="project-link" href="coffeeshop.png" target="_blank" rel="noopener">
+                                View Diagram
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="gallery-entry">
+                        <div class="gallery-media">
+                            <img class="gallery-image" src="dvwa.png" alt="DVWA command injection practice lab">
+                        </div>
+
+                        <h3>DVWA Security Lab</h3>
+                        <div class="gallery-course">Ethical Hacking</div>
+                        <p>
+                            Used Damn Vulnerable Web Application inside an authorized,
+                            controlled lab to study common web vulnerabilities and
+                            understand how weaknesses such as command injection can
+                            be prevented.
+                        </p>
+
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">DVWA</span>
+                            <span class="gallery-tag">Kali Linux</span>
+                            <span class="gallery-tag">Web Security</span>
+                            <span class="gallery-tag">Controlled Lab</span>
+                        </div>
+
+                        <div class="gallery-links">
+                            <a class="project-link" href="dvwa.png" target="_blank" rel="noopener">
+                                View Lab
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Jumara Sandoval · Portfolio Journal
+    </footer>
+</body>
+</html>
