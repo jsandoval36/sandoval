@@ -9,19 +9,20 @@
     --shadow: 0 18px 35px rgba(66, 32, 32, 0.22);
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     min-height: 100vh;
     margin: 0;
     color: var(--ink);
     background: repeating-linear-gradient(
-        90deg,
-        var(--blue) 0,
-        var(--blue) 82px,
-        var(--cream) 82px,
-        var(--cream) 164px
+        90deg, var(--blue) 0 82px, var(--cream) 82px 164px
     );
     font-family: "Libre Baskerville", Georgia, serif;
 }
@@ -29,7 +30,7 @@ body {
 button, a { font-family: inherit; }
 img { max-width: 100%; }
 
-/* Header and shared page styles */
+/* Header and shared layout */
 
 .site-header {
     position: sticky;
@@ -362,6 +363,7 @@ img { max-width: 100%; }
         opacity: 0.75;
         filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.2)) brightness(0.95);
     }
+
     50% {
         opacity: 1;
         filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8)) brightness(1.25);
@@ -774,7 +776,7 @@ img { max-width: 100%; }
 .gallery-star-one { top: -19px; right: -17px; }
 .gallery-star-two { right: -16px; bottom: 95px; animation-delay: -1.2s; }
 
-/* Contact envelope and letter */
+/* Contact */
 
 #contact {
     overflow: hidden;
@@ -785,19 +787,19 @@ img { max-width: 100%; }
 
 .contact-envelope {
     position: relative;
+    isolation: isolate;
     width: min(1160px, 100%);
-    min-height: 700px;
     margin: 0 auto 15px;
-    perspective: 1200px;
+    padding-top: 62px;
 }
 
 .contact-envelope-back {
     position: absolute;
     z-index: 1;
+    top: 100px;
     right: 1.5%;
     bottom: 0;
     left: 1.5%;
-    height: 635px;
     overflow: hidden;
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), transparent 38%), #a9cfe2;
     border: 3px solid var(--deep-blue);
@@ -818,22 +820,15 @@ img { max-width: 100%; }
 }
 
 .contact-paper {
-    position: absolute;
+    position: relative;
     z-index: 3;
-    top: 62px;
-    right: 5%;
-    left: 5%;
-    min-height: 500px;
-    padding: 58px 90px 72px;
+    margin: 0 5%;
+    padding: 58px 90px 175px;
     color: var(--ink);
     background:
         linear-gradient(rgba(255, 251, 237, 0.94), rgba(255, 251, 237, 0.94)),
         repeating-linear-gradient(
-            0deg,
-            transparent 0,
-            transparent 25px,
-            rgba(120, 83, 55, 0.05) 25px,
-            rgba(120, 83, 55, 0.05) 26px
+            0deg, transparent 0 25px, rgba(120, 83, 55, 0.05) 25px 26px
         );
     border: 2px solid #bda687;
     box-shadow: 0 13px 24px rgba(56, 36, 31, 0.25);
@@ -850,10 +845,12 @@ img { max-width: 100%; }
         opacity: 0.15;
         transform: translateY(230px) rotate(-1.25deg);
     }
+
     72% {
         opacity: 1;
         transform: translateY(-11px) rotate(-0.1deg);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0) rotate(-1deg);
@@ -919,10 +916,9 @@ img { max-width: 100%; }
 }
 
 .contact-links {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 23px 70px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px clamp(24px, 5vw, 70px);
     max-width: 720px;
     margin: 38px auto 0;
 }
@@ -939,7 +935,6 @@ img { max-width: 100%; }
     background: linear-gradient(175deg, #94192e, #70101f);
     border: 2px solid var(--dark-wine);
     box-shadow: 5px 7px 0 rgba(73, 31, 29, 0.18);
-    font-family: "Libre Baskerville", Georgia, serif;
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
@@ -975,6 +970,7 @@ img { max-width: 100%; }
 }
 
 .contact-icon {
+    flex: 0 0 27px;
     width: 27px;
     height: 27px;
     fill: none;
@@ -1042,67 +1038,50 @@ img { max-width: 100%; }
     width: 95px;
     height: 30px;
     background: repeating-linear-gradient(
-        0deg, transparent 0, transparent 5px, var(--wine) 5px, var(--wine) 7px
+        0deg, transparent 0 5px, var(--wine) 5px 7px
     );
 }
 
-.contact-envelope-front {
+/* The folds overlap only the blank bottom margin of the letter. */
+.contact-envelope-front, .contact-envelope-bottom {
     position: absolute;
-    z-index: 4;
     right: 1.5%;
     bottom: 0;
     left: 1.5%;
-    height: 395px;
-    overflow: hidden;
-    border: 3px solid var(--deep-blue);
-    border-top: 0;
     border-radius: 0 0 22px 22px;
     pointer-events: none;
 }
 
-.contact-envelope-front::before, .contact-envelope-front::after {
-    content: "";
-    position: absolute;
-    bottom: -185px;
-    width: 610px;
-    height: 610px;
-    background: #a7cddd;
-    border: 2px solid rgba(91, 145, 171, 0.55);
-    transform: rotate(45deg);
+.contact-envelope-front {
+    z-index: 4;
+    height: 145px;
+    background: linear-gradient(110deg, #a7cddd, #beddea 50%, #a7cddd);
+    clip-path: polygon(0 0, 28% 49%, 50% 72%, 72% 49%, 100% 0, 100% 100%, 0 100%);
 }
 
-.contact-envelope-front::before { left: -275px; }
-.contact-envelope-front::after { right: -275px; }
-
 .contact-envelope-bottom {
-    position: absolute;
     z-index: 5;
-    right: 28%;
-    bottom: -250px;
-    left: 28%;
-    height: 570px;
-    background: #b5d9e8;
-    border: 2px solid rgba(91, 145, 171, 0.55);
-    transform: rotate(45deg);
-    pointer-events: none;
+    height: 78px;
+    background: linear-gradient(#c3e1ee, #9ec5d9);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 
 .contact-seal {
     position: absolute;
     z-index: 7;
-    bottom: 31px;
+    bottom: 14px;
     left: 50%;
     display: grid;
     place-items: center;
-    width: 122px;
-    height: 122px;
+    width: 96px;
+    height: 96px;
     color: #c77b82;
     background: radial-gradient(circle at 35% 28%, #a52d40, #751020 63%, #520b15);
     border: 8px double #5c0b18;
     border-radius: 45% 55% 48% 52%;
     box-shadow: 0 8px 12px rgba(53, 25, 23, 0.38), inset 4px 5px 9px rgba(255, 255, 255, 0.14);
     font-family: "Italianno", cursive;
-    font-size: 4rem;
+    font-size: 3rem;
     transform: translateX(-50%) rotate(-4deg);
     pointer-events: none;
 }
@@ -1126,7 +1105,7 @@ img { max-width: 100%; }
 }
 
 .contact-star-one { top: 160px; left: 18%; }
-.contact-star-two { right: 5%; bottom: 62px; width: 76px; animation-delay: -1.1s; }
+.contact-star-two { right: 5%; bottom: 34px; width: 76px; animation-delay: -1.1s; }
 .contact-star-three { top: 165px; right: 26%; width: 37px; animation-delay: -0.5s; }
 
 @keyframes contactStarFloat {
@@ -1134,6 +1113,7 @@ img { max-width: 100%; }
         filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.25)) brightness(0.92);
         transform: translateY(0) rotate(-7deg) scale(0.96);
     }
+
     50% {
         filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) brightness(1.15);
         transform: translateY(-15px) rotate(8deg) scale(1.09);
@@ -1193,6 +1173,24 @@ footer {
         display: inline-block;
         margin: 20px 10px 0;
     }
+
+    .contact-stamp {
+        top: 15px;
+        right: 14px;
+        width: 66px;
+        height: 80px;
+        border-width: 5px;
+    }
+
+    .contact-stamp svg { width: 49px; height: 63px; }
+
+    .contact-postmark {
+        top: 76px;
+        right: 4px;
+        width: 100px;
+        transform: rotate(5deg) scale(0.8);
+        transform-origin: right top;
+    }
 }
 
 /* Phone */
@@ -1200,11 +1198,7 @@ footer {
 @media (max-width: 800px) {
     body {
         background: repeating-linear-gradient(
-            90deg,
-            var(--blue) 0,
-            var(--blue) 42px,
-            var(--cream) 42px,
-            var(--cream) 84px
+            90deg, var(--blue) 0 42px, var(--cream) 42px 84px
         );
     }
 
@@ -1229,88 +1223,45 @@ footer {
     .paperclip { right: 8px; }
     .silver-star { width: 36px; height: 36px; }
 
-    .contact-envelope { min-height: 650px; }
+    .contact-envelope { padding-top: 24px; }
 
     .contact-paper {
-        right: 8%;
-        left: 8%;
-        padding: 48px 45px 105px;
+        margin: 0 3%;
+        padding: 105px 16px 135px;
     }
 
-    .contact-links { gap: 20px 25px; }
-}
-
-@media (max-width: 720px) {
-    .contact-envelope {
-        min-height: 735px;
-        margin-top: 0;
-    }
-
-    .contact-envelope-back, .contact-envelope-front {
-        right: 0;
-        left: 0;
-    }
-
-    .contact-paper {
-        top: 6px;
-        right: 3%;
-        left: 3%;
-        min-height: 610px;
-        padding: 48px 16px 125px;
-    }
-
-    .contact-paper h2 { font-size: clamp(3.8rem, 18vw, 5rem); }
-
-    .contact-paper > p {
-        padding: 0 42px;
-        font-size: 0.88rem;
-    }
+    .contact-paper h2 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+    .contact-paper > p { padding: 0 10px; font-size: 0.88rem; }
 
     .contact-links {
         grid-template-columns: 1fr;
         gap: 17px;
         margin-top: 30px;
-        padding: 0 18px;
+        padding: 0 10px;
     }
 
     .contact-link { min-height: 50px; font-size: 0.85rem; }
 
-    .contact-stamp {
-        top: 13px;
-        right: 10px;
-        width: 66px;
-        height: 80px;
-        border-width: 5px;
-    }
-
-    .contact-stamp svg { width: 49px; height: 63px; }
-
-    .contact-postmark {
-        top: 78px;
-        right: 1px;
-        width: 100px;
-        transform: rotate(5deg) scale(0.8);
-        transform-origin: right top;
-    }
-
-    .contact-envelope-front { height: 230px; }
-
+    .contact-envelope-back,
+    .contact-envelope-front,
     .contact-envelope-bottom {
-        right: 27%;
-        bottom: -235px;
-        left: 27%;
+        right: 0;
+        left: 0;
     }
+
+    .contact-envelope-front { height: 105px; }
+    .contact-envelope-bottom { height: 60px; }
 
     .contact-seal {
-        bottom: 51px;
-        width: 86px;
-        height: 86px;
-        font-size: 2.8rem;
+        bottom: 10px;
+        width: 74px;
+        height: 74px;
+        font-size: 2.4rem;
     }
 
-    .contact-star-one { display: none; }
-    .contact-star-two { right: 0; width: 54px; }
-    .contact-paperclip { left: 1%; width: 54px; }
+    .contact-paperclip { top: 28px; left: 3%; width: 54px; }
+    .contact-star-one, .contact-star-three { display: none; }
+    .contact-star-two { right: 5%; width: 54px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
