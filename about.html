@@ -1,329 +1,422 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Jumara Sandoval</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Libre+Baskerville:wght@400;700&display=swap">
-<style>
-    #about { --ink: #0a3323; --paper: #fff4d8; color: var(--ink); }
-    #about [hidden] { display: none !important; }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | Jumara Sandoval</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap">
 
-    .corkboard {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        max-width: 1200px;
-        margin: 0 auto 28px;
-        padding: clamp(22px, 4vw, 62px);
-        background: #bb874f;
-        border-radius: 3px;
-        box-shadow: 0 12px 28px #38241240;
-    }
-
-    .corkboard::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: -4% -6.2%;
-        background: url("board.png") center / 100% 100% no-repeat;
-    }
-
-    .corkboard h2 {
-        margin: 0 0 .45em;
-        font: 400 clamp(3rem, 6.2vw, 6rem)/.88 Italianno, cursive;
-    }
-
-    .corkboard p { line-height: 1.65; }
-
-    .board-start, .board-links, .board-photos, .board-experience {
-        display: grid;
-        gap: clamp(14px, 2.5vw, 34px);
-    }
-
-    .board-start {
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-        align-items: center;
-    }
-
-    .board-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-    .board-experience {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: start;
-    }
-
-    .board-paper, .board-title, .board-photo, .board-note {
-        box-shadow: 2px 5px 10px #38241235;
-    }
-
-    .board-paper, .board-title, .board-photo {
-        background: var(--paper);
-        padding: clamp(15px, 2.5vw, 32px);
-    }
-
-    .board-title {
-        width: fit-content;
-        max-width: 100%;
-        margin: 16px auto 28px !important;
-    }
-
-    .board-pin { position: relative; }
-
-    .board-pin::after {
-        content: "";
-        position: absolute;
-        top: -7px;
-        left: 50%;
-        width: 15px;
-        height: 15px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 34% 30%, #fff7dc, #aa9671 65%, #65563d);
-        box-shadow: 1px 3px 4px #38241265;
-    }
-
-    .board-button, .board-back {
-        display: inline-block;
-        padding: 10px 14px;
-        border-radius: 5px;
-        text-decoration: none;
-        line-height: 1.5;
-    }
-
-    .board-button { background: var(--ink); color: var(--paper); }
-    .board-back { background: var(--paper); color: var(--ink); }
-
-    .board-note {
-        display: grid;
-        position: relative;
-        isolation: isolate;
-        place-items: center;
-        min-height: 126px;
-        padding: 20px 12px;
-        border-radius: 3px;
-        background: #dde4bc;
-        color: var(--ink);
-        text-align: center;
-        text-decoration: none;
-        font: 400 clamp(2rem, 3.5vw, 3.5rem)/.95 Italianno, cursive;
-        transform: rotate(-2deg);
-    }
-
-    .board-note:last-child {
-        background: #efc3ba;
-        transform: rotate(2deg);
-    }
-
-    .board-note.has-art {
-        aspect-ratio: 1.65;
-        background: transparent;
-        box-shadow: none;
-        padding: 16% 14% 7%;
-    }
-
-    .board-note canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        pointer-events: none;
-    }
-
-    .board-note:hover { text-decoration: underline; }
-
-    #about a:focus-visible {
-        outline: 3px solid #105666;
-        outline-offset: 4px;
-    }
-
-    .board-photo {
-        padding: 9px 9px 14px;
-        margin: 0;
-        text-align: center;
-    }
-
-    .board-photo img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1.05;
-        object-fit: contain;
-        background: #e8ddc1;
-    }
-
-    .board-photo figcaption { margin: 8px 0 0; font-weight: bold; }
-    .board-intro { max-width: 66ch; margin: 0 auto 26px; }
-    .board-paper h3 { margin: 0 0 8px; }
-    .board-paper ul { padding-left: 1.2em; line-height: 1.6; }
-    .board-skills { background: #dde4bc; }
-
-    @media (max-width: 850px) {
-        .board-photos, .board-experience {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+    <style>
+        #about {
+            --ink: #0a3323;
+            --paper: #fff4d8;
+            color: var(--ink);
         }
 
-        .board-start { grid-template-columns: 1fr; }
-        .board-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+        #about [hidden] { display: none !important; }
 
-    @media (max-width: 500px) {
-        .board-experience { grid-template-columns: 1fr; }
-        .board-note { min-height: 101px; font-size: 1.9rem; }
-    }
-</style>
-</head>
-<body>
-<header class="site-header">
-    <nav class="nav-left" aria-label="Primary navigation">
-        <a class="nav-button" href="index.html">Home</a>
-        <a class="nav-button active" href="about.html" aria-current="page">About</a>
-        <a class="nav-button" href="gallery.html">Selected Work</a>
-    </nav>
+        .corkboard {
+            box-sizing: border-box;
+            max-width: 1200px;
+            margin: 0 auto 28px;
+            padding: clamp(20px, 4vw, 52px);
+            border: clamp(13px, 2.25vw, 29px) solid transparent;
+            background: #bb874f padding-box;
+            border-image: url("board.png?v=wide-board") 7.2% 4.8% fill / 1 stretch;
+            box-shadow: 0 12px 28px #38241240;
+        }
 
-    <h1 class="site-name">Jumara Sandoval</h1>
+        .corkboard h2 {
+            margin: 0 0 .45em;
+            font: 400 clamp(3rem, 6.2vw, 6rem)/.88 Italianno, cursive;
+        }
 
-    <nav class="nav-right" aria-label="Secondary navigation">
-        <a class="nav-button" href="contact.html">Contact</a>
-    </nav>
-</header>
+        .corkboard p { line-height: 1.65; }
 
-<main id="about" class="page active">
-    <section id="my-story" class="corkboard board-start" aria-labelledby="story-heading">
-        <div class="board-paper board-pin">
-            <h2 id="story-heading" tabindex="-1">About Me</h2>
-            <p>I’m a first-generation Mexican American studying Information Technology with a concentration in Systems and Security at Georgia Gwinnett College. My minors are Political Science and Religious Studies.</p>
-            <p>I’m especially interested in cybersecurity, governance, risk, compliance, and cloud technology. My security internship at NGHS gave me hands-on experience reviewing vendor risks and security questionnaires.</p>
-            <p>This digital journal brings together my projects, experiences, and interests outside of technology.</p>
-            <a class="board-button" href="Jumara%20Sandoval%20Resume%202026.pdf" download>Download Résumé</a>
-        </div>
+        .board-start, .board-links, .board-photos, .board-experience {
+            display: grid;
+            gap: clamp(14px, 2.5vw, 34px);
+        }
 
-        <nav class="board-links" aria-label="Explore the About boards">
-            <a class="board-note" href="#get-to-know-me">
-                <canvas aria-hidden="true" data-crop="90 7 437 339"></canvas>
-                <span>Get to Know Me →</span>
-            </a>
-            <a class="board-note" href="#my-experience">
-                <canvas aria-hidden="true" data-crop="44 345 490 344"></canvas>
-                <span>Experience →</span>
-            </a>
-        </nav>
-    </section>
+        .board-start {
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            align-items: center;
+        }
 
-    <section id="get-to-know-me" class="corkboard" aria-labelledby="personal-heading">
-        <a class="board-back" href="#my-story">← Back to About Me</a>
-        <h2 id="personal-heading" class="board-title" tabindex="-1">Get to Know Me</h2>
-        <p class="board-paper board-intro">Outside of school and work, I enjoy traveling, reading, learning about different cultures, and spending time with my dogs. Studying abroad in Japan gave me the chance to learn in a new environment and see the world from a different perspective.</p>
+        .board-start .board-paper {
+            isolation: isolate;
+            padding: clamp(24px, 4.2vw, 52px);
+            background: transparent;
+            box-shadow: none;
+            filter: drop-shadow(4px 6px 5px #38241245);
+        }
 
-        <div class="board-photos">
-            <figure class="board-photo board-pin">
-                <img src="japan.jpeg" alt="Jumara studying abroad in Japan">
-                <figcaption>Japan</figcaption>
-            </figure>
-            <figure class="board-photo board-pin">
-                <img src="mexico..jpeg" alt="Jumara visiting Mexico">
-                <figcaption>Mexico</figcaption>
-            </figure>
-            <figure class="board-photo board-pin">
-                <img src="books.png" alt="Shelves filled with books">
-                <figcaption>Reading</figcaption>
-            </figure>
-            <figure class="board-photo board-pin">
-                <img src="dogs..jpeg" alt="Jumara’s dogs in matching outfits">
-                <figcaption>My Dogs</figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <section id="my-experience" class="corkboard" aria-labelledby="experience-heading">
-        <a class="board-back" href="#my-story">← Back to About Me</a>
-        <h2 id="experience-heading" class="board-title" tabindex="-1">Experience</h2>
-
-        <div class="board-experience">
-            <article class="board-paper board-pin">
-                <h3>Security Intern at NGHS</h3>
-                <p>Reviewed vendor security questionnaires, documented findings, and worked with compliance information.</p>
-
-                <h3>Information Technology Student</h3>
-                <p>Study systems, security, and cloud technology alongside minors in Political Science and Religious Studies.</p>
-            </article>
-
-            <article class="board-paper board-pin">
-                <h3>MoodyPi Team Project</h3>
-                <p>Helped build an emotion-recognition experience using Raspberry Pi, OpenCV, and TensorFlow Lite.</p>
-
-                <h3>Cloud and Security Learning</h3>
-                <p>Building experience with Azure, AWS, compliance, cybersecurity, and system administration.</p>
-            </article>
-
-            <aside class="board-paper board-pin board-skills">
-                <h3>Technical Interests</h3>
-                <ul>
-                    <li>Governance, risk, and compliance</li>
-                    <li>Cybersecurity and information security</li>
-                    <li>Microsoft Azure and AWS</li>
-                    <li>Windows Server, Active Directory, and Linux</li>
-                    <li>Vendor risk reviews and security questionnaires</li>
-                    <li>Raspberry Pi, HTML, and CSS</li>
-                </ul>
-            </aside>
-        </div>
-    </section>
-</main>
-
-<footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
-
-<script>
-    const boards = [...document.querySelectorAll("#about .corkboard")];
-
-    function showBoard(focusHeading = false) {
-        const current = boards.find(board => "#" + board.id === location.hash) ?? boards[0];
-        for (const board of boards) board.hidden = board !== current;
-        if (focusHeading) current.querySelector("h2").focus();
-    }
-
-    showBoard(Boolean(location.hash));
-    window.addEventListener("hashchange", () => showBoard(true));
-
-    const notes = new Image();
-
-    notes.addEventListener("load", () => {
-        const scaleX = notes.naturalWidth / 634;
-        const scaleY = notes.naturalHeight / 979;
-
-        for (const canvas of document.querySelectorAll("#about canvas[data-crop]")) {
-            const [x, y, width, height] = canvas.dataset.crop.split(" ").map(Number);
-            canvas.width = width;
-            canvas.height = height;
-
-            const context = canvas.getContext("2d");
-            context.drawImage(
-                notes,
-                x * scaleX, y * scaleY, width * scaleX, height * scaleY,
-                0, 0, width, height
+        .board-start .board-paper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(145deg, #fff8df, #f7e8c6);
+            clip-path: polygon(
+                0 1%, 9% 0, 18% 1%, 31% 0, 53% .7%, 69% 0, 86% .8%, 100% 0,
+                99.5% 17%, 100% 36%, 99.5% 58%, 100% 78%, 99.4% 99%,
+                88% 99.5%, 79% 98.8%, 62% 100%, 46% 99%, 32% 100%,
+                18% 99%, 8% 100%, 0 98.7%, .5% 82%, 0 61%, .6% 44%, 0 24%
             );
+        }
 
-            const pixels = context.getImageData(0, 0, width, height);
+        .board-start h2 {
+            margin-bottom: .24em;
+            font-size: clamp(3.35rem, 6.5vw, 5.5rem);
+        }
 
-            for (let i = 0; i < pixels.data.length; i += 4) {
-                const column = x + (i / 4) % width;
-                const row = y + Math.floor(i / 4 / width);
+        .board-start h2::after {
+            content: "";
+            display: block;
+            width: min(145px, 45%);
+            height: 3px;
+            margin: 8px 0 0 3px;
+            border-radius: 50%;
+            background: #839958;
+        }
 
-                if (y > 300 && row > 652 && column >= 271 && column <= 334) {
-                    pixels.data[i + 3] = 0;
-                    continue;
-                }
+        .board-start .board-paper p {
+            max-width: 57ch;
+            margin: 0 0 1em;
+        }
 
-                const light = Math.max(pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]);
-                pixels.data[i + 3] *= Math.max(0, Math.min(1, (light - 48) / 48));
+        .board-links {
+            width: min(100%, 355px);
+            margin-inline: auto;
+            gap: clamp(12px, 2vw, 24px);
+        }
+
+        .board-photos {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .board-experience {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+        }
+
+        .board-paper, .board-title, .board-photo, .board-note {
+            box-shadow: 2px 5px 10px #38241235;
+        }
+
+        .board-paper, .board-title, .board-photo {
+            background: var(--paper);
+            padding: clamp(15px, 2.5vw, 32px);
+        }
+
+        .board-title {
+            width: fit-content;
+            max-width: 100%;
+            margin: 16px auto 28px !important;
+        }
+
+        .board-pin { position: relative; }
+
+        .board-pin::after {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 30%, #fff7dc, #aa9671 65%, #65563d);
+            box-shadow: 1px 3px 4px #38241265;
+        }
+
+        .board-button, .board-back {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .board-button { background: var(--ink); color: var(--paper); }
+        .board-back { background: var(--paper); color: var(--ink); }
+
+        .board-note {
+            display: grid;
+            position: relative;
+            isolation: isolate;
+            place-items: center;
+            min-height: 126px;
+            padding: 20px 12px;
+            border-radius: 3px;
+            background: #dde4bc;
+            color: var(--ink);
+            text-align: center;
+            text-decoration: none;
+            font: italic 700 clamp(1.1rem, 2.05vw, 1.8rem)/1.2 Georgia, serif;
+            transform: rotate(-2deg);
+        }
+
+        .board-note:last-child {
+            background: #efc3ba;
+            transform: rotate(2deg);
+        }
+
+        .board-note.has-art {
+            aspect-ratio: 1.48;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .board-note canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .board-note-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4em;
+        }
+
+        .board-note.has-art .board-note-label {
+            position: absolute;
+            inset-inline: 11% 17%;
+            top: 57%;
+            transform: translateY(-50%);
+        }
+
+        .board-note.has-art:last-child .board-note-label {
+            top: 52%;
+        }
+
+        .board-note-label [aria-hidden="true"] {
+            flex: none;
+            font-style: normal;
+        }
+
+        .board-note:hover .board-note-label {
+            text-decoration: underline;
+        }
+
+        #about a:focus-visible {
+            outline: 3px solid #105666;
+            outline-offset: 4px;
+        }
+
+        .board-photo {
+            padding: 9px 9px 14px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .board-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.05;
+            object-fit: contain;
+            background: #e8ddc1;
+        }
+
+        .board-photo figcaption { margin: 8px 0 0; font-weight: bold; }
+        .board-intro { max-width: 66ch; margin: 0 auto 26px; }
+        .board-paper h3 { margin: 0 0 8px; }
+        .board-paper ul { padding-left: 1.2em; line-height: 1.6; }
+        .board-skills { background: #dde4bc; }
+
+        @media (max-width: 850px) {
+            .board-photos, .board-experience {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            context.putImageData(pixels, 0, 0);
-            canvas.parentElement.classList.add("has-art");
-        }
-    });
+            .board-start { grid-template-columns: 1fr; }
 
-    notes.src = "notes.png";
-</script>
+            .board-links {
+                width: min(100%, 600px);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            .board-experience { grid-template-columns: 1fr; }
+
+            .board-links {
+                width: min(100%, 270px);
+                grid-template-columns: 1fr;
+            }
+
+            .board-note { min-height: 101px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-left" aria-label="Primary navigation">
+            <a class="nav-button" href="index.html">Home</a>
+            <a class="nav-button active" href="about.html" aria-current="page">About</a>
+            <a class="nav-button" href="gallery.html">Selected Work</a>
+        </nav>
+
+        <h1 class="site-name">Jumara Sandoval</h1>
+
+        <nav class="nav-right" aria-label="Secondary navigation">
+            <a class="nav-button" href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main id="about" class="page active">
+        <section id="my-story" class="corkboard board-start" aria-labelledby="story-heading">
+            <div class="board-paper board-pin">
+                <h2 id="story-heading" tabindex="-1">About Me</h2>
+
+                <p>I’m a first-generation Mexican American studying Information Technology with a concentration in Systems and Security at Georgia Gwinnett College. My minors are Political Science and Religious Studies.</p>
+
+                <p>I’m especially interested in cybersecurity, governance, risk, compliance, and cloud technology. My security internship at NGHS gave me hands-on experience reviewing vendor risks and security questionnaires.</p>
+
+                <p>This digital journal brings together my projects, experiences, and interests outside of technology.</p>
+
+                <a class="board-button" href="Jumara%20Sandoval%20Resume%202026.pdf" download>Download Résumé</a>
+            </div>
+
+            <nav class="board-links" aria-label="Explore the About boards">
+                <a class="board-note" href="#get-to-know-me">
+                    <canvas aria-hidden="true" data-crop="90 7 437 339"></canvas>
+                    <span class="board-note-label">Get to Know Me <span aria-hidden="true">→</span></span>
+                </a>
+
+                <a class="board-note" href="#my-experience">
+                    <canvas aria-hidden="true" data-crop="44 345 490 344"></canvas>
+                    <span class="board-note-label">Experience <span aria-hidden="true">→</span></span>
+                </a>
+            </nav>
+        </section>
+
+        <section id="get-to-know-me" class="corkboard" aria-labelledby="personal-heading">
+            <a class="board-back" href="#my-story">← Back to About Me</a>
+
+            <h2 id="personal-heading" class="board-title" tabindex="-1">Get to Know Me</h2>
+
+            <p class="board-paper board-intro">Outside of school and work, I enjoy traveling, reading, learning about different cultures, and spending time with my dogs. Studying abroad in Japan gave me the chance to learn in a new environment and see the world from a different perspective.</p>
+
+            <div class="board-photos">
+                <figure class="board-photo board-pin">
+                    <img src="japan.jpeg" alt="Jumara studying abroad in Japan">
+                    <figcaption>Japan</figcaption>
+                </figure>
+
+                <figure class="board-photo board-pin">
+                    <img src="mexico..jpeg" alt="Jumara visiting Mexico">
+                    <figcaption>Mexico</figcaption>
+                </figure>
+
+                <figure class="board-photo board-pin">
+                    <img src="books.png" alt="Shelves filled with books">
+                    <figcaption>Reading</figcaption>
+                </figure>
+
+                <figure class="board-photo board-pin">
+                    <img src="dogs..jpeg" alt="Jumara’s dogs in matching outfits">
+                    <figcaption>My Dogs</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="my-experience" class="corkboard" aria-labelledby="experience-heading">
+            <a class="board-back" href="#my-story">← Back to About Me</a>
+
+            <h2 id="experience-heading" class="board-title" tabindex="-1">Experience</h2>
+
+            <div class="board-experience">
+                <article class="board-paper board-pin">
+                    <h3>Security Intern at NGHS</h3>
+                    <p>Reviewed vendor security questionnaires, documented findings, and worked with compliance information.</p>
+
+                    <h3>Information Technology Student</h3>
+                    <p>Study systems, security, and cloud technology alongside minors in Political Science and Religious Studies.</p>
+                </article>
+
+                <article class="board-paper board-pin">
+                    <h3>MoodyPi Team Project</h3>
+                    <p>Helped build an emotion-recognition experience using Raspberry Pi, OpenCV, and TensorFlow Lite.</p>
+
+                    <h3>Cloud and Security Learning</h3>
+                    <p>Building experience with Azure, AWS, compliance, cybersecurity, and system administration.</p>
+                </article>
+
+                <aside class="board-paper board-pin board-skills">
+                    <h3>Technical Interests</h3>
+                    <ul>
+                        <li>Governance, risk, and compliance</li>
+                        <li>Cybersecurity and information security</li>
+                        <li>Microsoft Azure and AWS</li>
+                        <li>Windows Server, Active Directory, and Linux</li>
+                        <li>Vendor risk reviews and security questionnaires</li>
+                        <li>Raspberry Pi, HTML, and CSS</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
+
+    <script>
+        const boards = [...document.querySelectorAll("#about .corkboard")];
+
+        function showBoard(focusHeading = false) {
+            const current = boards.find(board => "#" + board.id === location.hash) ?? boards[0];
+            for (const board of boards) board.hidden = board !== current;
+            if (focusHeading) current.querySelector("h2").focus();
+        }
+
+        showBoard(Boolean(location.hash));
+        window.addEventListener("hashchange", () => showBoard(true));
+
+        const notes = new Image();
+
+        notes.addEventListener("load", () => {
+            const scaleX = notes.naturalWidth / 634;
+            const scaleY = notes.naturalHeight / 979;
+
+            for (const canvas of document.querySelectorAll("#about canvas[data-crop]")) {
+                const [x, y, width, height] = canvas.dataset.crop.split(" ").map(Number);
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+                context.drawImage(
+                    notes,
+                    x * scaleX, y * scaleY, width * scaleX, height * scaleY,
+                    0, 0, width, height
+                );
+
+                const pixels = context.getImageData(0, 0, width, height);
+
+                for (let i = 0; i < pixels.data.length; i += 4) {
+                    const column = x + (i / 4) % width;
+                    const row = y + Math.floor(i / 4 / width);
+
+                    if (y > 300 && row > 652 && column >= 271 && column <= 334) {
+                        pixels.data[i + 3] = 0;
+                        continue;
+                    }
+
+                    const light = Math.max(pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]);
+                    pixels.data[i + 3] *= Math.max(0, Math.min(1, (light - 48) / 48));
+                }
+
+                context.putImageData(pixels, 0, 0);
+                canvas.parentElement.classList.add("has-art");
+            }
+        });
+
+        notes.src = "notes.png";
+    </script>
 </body>
 </html>
