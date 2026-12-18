@@ -32,13 +32,15 @@
         }
 
         .mail-scene {
-            --envelope-height: min(88cqw, 686px);
+            --scene-width: min(100cqw, 920px);
+            --envelope-height: calc(var(--scene-width) * .88);
             position: relative;
             isolation: isolate;
-            width: min(100%, 780px);
+            width: var(--scene-width);
             box-sizing: border-box;
             margin-inline: auto;
-            padding: clamp(48px, 8cqw, 92px) 7% calc(var(--envelope-height) * .31);
+            padding: clamp(48px, 8cqw, 92px) calc(var(--scene-width) * .12)
+                calc(var(--envelope-height) * .31);
             color: #0a3323;
         }
 
@@ -190,6 +192,12 @@
                 order: -1;
                 width: 100%;
                 text-align: center;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .mail-scene {
+                padding-inline: 7%;
             }
         }
 
