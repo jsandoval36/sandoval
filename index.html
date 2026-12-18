@@ -3,13 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jumara Sandoval's portfolio journal.">
+    <meta name="description" content="Open Jumara Sandoval's portfolio journal.">
     <title>Home | Jumara Sandoval</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Clickable homepage folder */
+
+        #home .journal-disclosure {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+        }
+
+        #home .journal-toggle {
+            display: block;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+            list-style: none;
+            cursor: pointer;
+        }
+
+        #home .journal-toggle::marker { content: ""; }
+        #home .journal-toggle::-webkit-details-marker { display: none; }
+
+        #home .journal-toggle:focus-visible,
+        #home .journal-side-tab:focus-visible {
+            outline: 3px solid var(--midnight, #105666);
+            outline-offset: 5px;
+        }
+
+        #home .home-visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        #home .closed-folder {
+            position: relative;
+            display: block;
+            width: min(520px, 82vw);
+            aspect-ratio: 680 / 534;
+            margin: 42px auto 8px;
+            isolation: isolate;
+            transition: transform 0.25s ease;
+        }
+
+        #home .journal-toggle:hover .closed-folder {
+            transform: translateY(-5px) rotate(-1deg);
+        }
+
+        #home .folder-image-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            filter: drop-shadow(0 12px 12px rgba(10, 51, 35, 0.25));
+            pointer-events: none;
+        }
+
+        #home .folder-image {
+            position: absolute;
+            top: -18.9%;
+            left: -4.2%;
+            width: 108.3%;
+            max-width: none;
+            height: auto;
+            clip-path: polygon(
+                4% 18%, 4.6% 16.4%, 5.8% 15%, 7.5% 14%, 9% 13.8%,
+                30.8% 13.8%, 32.6% 14.6%, 34.2% 16.4%, 35.8% 18.7%,
+                37.3% 20.2%, 39% 21%, 91.9% 21%, 93.5% 21.5%,
+                95.1% 22.6%, 96.2% 24.4%, 96.2% 84.1%, 95.7% 85.3%,
+                94.5% 86.1%, 5.5% 86.1%, 4.4% 85.5%, 4% 84.3%
+            );
+        }
+
+        /* Crops match the artwork in the supplied images. */
+        #home .folder-bunny,
+        #home .folder-gem,
+        #home .profile-clip {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        #home .folder-bunny {
+            width: clamp(65px, 15vw, 114px);
+            aspect-ratio: 263 / 466;
+        }
+
+        #home .folder-bunny img,
+        #home .folder-gem img,
+        #home .profile-clip img {
+            position: absolute;
+            display: block;
+            max-width: none;
+            height: auto;
+        }
+
+        #home .folder-bunny img {
+            width: 257%;
+            top: -86%;
+            left: -83%;
+            mix-blend-mode: multiply;
+        }
+
+        #home .folder-bunny {
+            overflow: hidden;
+            mix-blend-mode: multiply;
+        }
+
+        #home .cover-bunny {
+            z-index: 1;
+            top: -17%;
+            right: 15%;
+            height: 32%;
+            aspect-ratio: auto;
+        }
+
+        #home .folder-gem {
+            width: clamp(35px, 11vw, 68px);
+            aspect-ratio: 484 / 466;
+            overflow: hidden;
+            filter: drop-shadow(0 3px 3px rgba(10, 51, 35, 0.22));
+        }
+
+        #home .folder-gem img {
+            top: -24.5%;
+            left: -25.4%;
+            width: 152%;
+            clip-path: polygon(
+                50% 15.5%, 55% 16.5%, 59% 20%, 60.5% 25%, 60% 31%,
+                58% 36%, 62% 33%, 68% 32%, 73% 32%, 78% 34%, 81% 38%,
+                82% 44%, 80% 49%, 75% 53%, 69% 54.5%, 65% 54%,
+                70% 59%, 73% 65%, 73% 71%, 70% 76%, 65% 78%, 60% 77%,
+                55% 74%, 51% 67%, 49% 61%, 46% 68%, 43% 74%, 38% 78%,
+                33% 78%, 28% 75%, 26% 71%, 26% 65%, 29% 59%, 34% 55%,
+                29% 55%, 23% 52%, 19% 48%, 17% 43%, 17.5% 39%, 20% 35%,
+                25% 32.5%, 31% 32%, 37% 33%, 42% 36%, 39% 30%,
+                38% 25%, 40% 20%, 44% 17%
+            );
+        }
+
+        #home .cover-gem {
+            z-index: 3;
+            top: 11%;
+            right: 4%;
+            transform: rotate(9deg);
+        }
+
+        #home .close-journal {
+            display: none;
+            padding: 8px 12px;
+            color: var(--forest, #0a3323);
+            font-size: 0.85rem;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        #home .journal-disclosure[open] .closed-folder { display: none; }
+
+        #home .journal-disclosure[open] .close-journal {
+            display: inline-block;
+        }
+
+        #home .journal-disclosure[open] .journal-toggle {
+            margin-bottom: 44px;
+        }
+
+        /* Open journal */
+
+        #home .journal-open-layout {
+            position: relative;
+            margin-right: 74px;
+        }
+
+        #home .journal-open-layout .journal-folder {
+            min-height: 0;
+            margin-top: 0;
+            padding: 48px clamp(18px, 4vw, 55px);
+        }
+
+        #home .home-collage {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+            gap: clamp(20px, 4vw, 42px);
+        }
+
+        #home .portrait-page {
+            position: relative;
+            display: grid;
+            grid-template-columns: clamp(44px, 7vw, 86px) minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+
+        #home .portrait-decorations {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        #home .journal-stamp {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform: rotate(-8deg);
+            pointer-events: none;
+        }
+
+        #home .journal-smiski {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform: rotate(-3deg);
+            pointer-events: none;
+        }
+
+        #home .portrait-polaroid { width: 100%; }
+
+        #home .main-portrait {
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        #home .profile-paper { padding: 46px clamp(16px, 2.7vw, 38px) 36px; }
+
+        #home .profile-row {
+            grid-template-columns: minmax(84px, 0.9fr) minmax(0, 1.7fr);
+            gap: 12px;
+        }
+
+        #home .profile-answer { overflow-wrap: anywhere; }
+
+        #home .profile-clip {
+            z-index: 6;
+            top: -30px;
+            left: 50%;
+            width: 78px;
+            aspect-ratio: 629 / 525;
+            transform: translateX(-50%) rotate(-3deg);
+            overflow: hidden;
+        }
+
+        #home .profile-clip img {
+            top: -19%;
+            left: -9.5%;
+            width: 117%;
+            mix-blend-mode: multiply;
+        }
+
+        #home .profile-clip { mix-blend-mode: multiply; }
+
+        #home .inside-gem {
+            right: 20px;
+            bottom: 10px;
+            z-index: 8;
+            width: 40px;
+            transform: rotate(-8deg);
+        }
+
+        #home .journal-folder .silver-star {
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+        }
+
+        #home .journal-folder .star-one { top: 10px; left: 15px; }
+        #home .journal-folder .star-two { top: 12px; right: 17px; }
+        #home .journal-folder .star-three { right: auto; bottom: 10px; left: 24px; }
+        #home .journal-folder .star-four { bottom: 10px; left: 47%; }
+        #home .journal-folder .star-five { top: 10px; left: 43%; }
+
+        #home .journal-side-tabs {
+            position: absolute;
+            z-index: 1;
+            top: 27%;
+            left: 100%;
+            display: grid;
+            gap: 8px;
+            width: 74px;
+        }
+
+        #home .journal-side-tab {
+            display: grid;
+            min-height: 58px;
+            padding: 8px 5px;
+            place-items: center;
+            color: var(--forest, #0a3323);
+            background: var(--beige, #f7f4d5);
+            border: 1px solid var(--forest, #0a3323);
+            border-left: 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 3px 4px 0 rgba(10, 51, 35, 0.17);
+            font-size: 0.74rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        #home .journal-side-tab:last-child { background: var(--rose, #d3968c); }
+        #home .journal-side-tab:hover { text-decoration: underline; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #home .journal-disclosure[open] .journal-open-layout {
+                transform-origin: top center;
+                animation: journalOpen 0.45s ease-out both;
+            }
+        }
+
+        @keyframes journalOpen {
+            from {
+                opacity: 0;
+                transform: perspective(1200px) rotateX(-12deg) translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: perspective(1200px) rotateX(0) translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            #home .home-collage { grid-template-columns: 1fr; gap: 42px; }
+            #home .portrait-page { width: min(490px, 100%); margin: 0 auto; }
+        }
+
+        @media (max-width: 600px) {
+            #home .journal-open-layout { margin-right: 0; }
+
+            #home .journal-open-layout .journal-folder {
+                padding: 44px 16px 64px;
+            }
+
+            #home .journal-side-tabs {
+                position: static;
+                display: flex;
+                justify-content: center;
+                width: auto;
+                margin-top: -1px;
+            }
+
+            #home .journal-side-tab {
+                min-height: 44px;
+                padding: 10px 16px;
+                border-left: 1px solid var(--forest, #0a3323);
+                border-radius: 0 0 12px 12px;
+            }
+
+            #home .portrait-polaroid { padding: 10px 10px 44px; }
+            #home .profile-row { grid-template-columns: 1fr; gap: 4px; }
+            #home .journal-folder .silver-star { width: 24px; height: 24px; }
+            #home .cover-bunny { top: -15%; }
+        }
+    </style>
 </head>
 
 <body>
@@ -29,102 +388,124 @@
     </header>
 
     <main>
-        <section id="home" class="page active">
-            <div class="journal-folder">
-                <div class="folder-line"></div>
+        <section id="home" class="page active" aria-label="Jumara's portfolio journal">
+            <details class="journal-disclosure">
+                <summary class="journal-toggle">
+                    <span class="closed-folder">
+                        <span class="home-visually-hidden">Open Jumara’s portfolio journal</span>
 
-                <img class="silver-star star-one" src="silver-star.PNG" alt="">
-                <img class="silver-star star-two" src="silver-star.PNG" alt="">
-                <img class="silver-star star-three" src="silver-star.PNG" alt="">
-                <img class="silver-star star-four" src="silver-star.PNG" alt="">
-                <img class="silver-star star-five" src="silver-star.PNG" alt="">
+                        <span class="folder-bunny cover-bunny" aria-hidden="true">
+                            <img src="bunny.webp" alt="">
+                        </span>
 
-                <img
-                    class="sticker paperclip"
-                    src="paperclip.PNG"
-                    alt="Silver star paperclip"
-                >
-                <img
-                    class="sticker green-teacher"
-                    src="green-teacher.PNG"
-                    alt="Green teacher sticker"
-                >
-                <img
-                    class="sticker aztec-stamp"
-                    src="aztec-stamp.PNG"
-                    alt="Vintage Aztec stamp"
-                >
+                        <span class="folder-image-wrap" aria-hidden="true">
+                            <img class="folder-image" src="floral-folder.webp"
+                                alt="" width="736" height="736">
+                        </span>
 
-                <div class="home-collage">
-                    <div class="portrait-polaroid">
-                        <div class="washi-tape"></div>
-                        <img
-                            class="main-portrait"
-                            src="Jumara..png"
-                            alt="Portrait of Jumara Sandoval"
-                        >
-                        <div class="portrait-caption">Jumara Sandoval</div>
+                        <span class="folder-gem cover-gem" aria-hidden="true">
+                            <img src="pink-gem.webp" alt="">
+                        </span>
+                    </span>
+
+                    <span class="close-journal">Close journal</span>
+                </summary>
+
+                <div class="journal-open-layout">
+                    <div class="journal-folder">
+                        <div class="folder-line" aria-hidden="true"></div>
+
+                        <img class="silver-star star-one" src="silver-star.PNG" alt="">
+                        <img class="silver-star star-two" src="silver-star.PNG" alt="">
+                        <img class="silver-star star-three" src="silver-star.PNG" alt="">
+                        <img class="silver-star star-four" src="silver-star.PNG" alt="">
+                        <img class="silver-star star-five" src="silver-star.PNG" alt="">
+
+                        <div class="home-collage">
+                            <div class="portrait-page">
+                                <div class="portrait-decorations" aria-hidden="true">
+                                    <img class="journal-stamp" src="aztec-stamp.PNG" alt="">
+                                    <img class="journal-smiski" src="green-teacher.PNG" alt="">
+                                </div>
+
+                                <div class="portrait-polaroid">
+                                    <img
+                                        class="main-portrait"
+                                        src="Jumara..png"
+                                        alt="Portrait of Jumara Sandoval"
+                                    >
+                                    <div class="portrait-caption">Jumara Sandoval</div>
+                                </div>
+                            </div>
+
+                            <article class="profile-paper">
+                                <span class="profile-clip" aria-hidden="true">
+                                    <img src="silver-clip.webp" alt="">
+                                </span>
+
+                                <h2>About Me</h2>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Name</span>
+                                    <span class="profile-answer">Jumara Sandoval</span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Area of Study</span>
+                                    <span class="profile-answer">
+                                        Information Technology — Systems &amp; Security
+                                    </span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Minors</span>
+                                    <span class="profile-answer">
+                                        Political Science and Religious Studies
+                                    </span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Interests</span>
+                                    <span class="profile-answer">
+                                        Traveling, reading, studying abroad, and spending
+                                        time with my dogs
+                                    </span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Based In</span>
+                                    <span class="profile-answer">Georgia</span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">Current Chapter</span>
+                                    <span class="profile-answer">
+                                        Student at Georgia Gwinnett College and Security
+                                        Intern at NGHS
+                                    </span>
+                                </div>
+
+                                <div class="profile-row">
+                                    <span class="profile-label">My Story</span>
+                                    <span class="profile-answer">
+                                        A first-generation Mexican American building a
+                                        career in technology
+                                    </span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <span class="folder-gem inside-gem" aria-hidden="true">
+                            <img src="pink-gem.webp" alt="">
+                        </span>
                     </div>
 
-                    <div class="home-center">
-                        <article class="profile-paper">
-                            <h2>Welcome to the world of</h2>
-
-                            <div class="profile-row">
-                                <span class="profile-label">Name</span>
-                                <span class="profile-answer">Jumara Sandoval</span>
-                            </div>
-
-                            <div class="profile-row">
-                                <span class="profile-label">Area of Study</span>
-                                <span class="profile-answer">
-                                    Information Technology — Systems &amp; Security,
-                                    with minors in Political Science and Religious Studies
-                                </span>
-                            </div>
-
-                            <div class="profile-row">
-                                <span class="profile-label">Interests</span>
-                                <span class="profile-answer">
-                                    Traveling, reading, studying abroad, and spending
-                                    time with my dogs
-                                </span>
-                            </div>
-
-                            <div class="profile-row">
-                                <span class="profile-label">Based In</span>
-                                <span class="profile-answer">Georgia</span>
-                            </div>
-
-                            <div class="profile-row">
-                                <span class="profile-label">Current Chapter</span>
-                                <span class="profile-answer">
-                                    Student at Georgia Gwinnett College and Security
-                                    Intern at NGHS
-                                </span>
-                            </div>
-
-                            <div class="profile-row">
-                                <span class="profile-label">My Story</span>
-                                <span class="profile-answer">
-                                    A first-generation Mexican American building a
-                                    career in technology
-                                </span>
-                            </div>
-                        </article>
-
-                        <article class="portfolio-ticket">
-                            <h3>My portfolio journal</h3>
-                            <p>
-                                A collection of projects, experiences, interests,
-                                and lessons from my journey through information
-                                technology.
-                            </p>
-                            <a class="wine-button" href="projects.html">View My Work</a>
-                        </article>
-                    </div>
+                    <nav class="journal-side-tabs" aria-label="Journal bookmarks">
+                        <a class="journal-side-tab" href="about.html">About Me</a>
+                        <a class="journal-side-tab" href="projects.html">My Work</a>
+                    </nav>
                 </div>
-            </div>
+            </details>
         </section>
     </main>
 
