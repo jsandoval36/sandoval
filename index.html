@@ -35,8 +35,8 @@
             position: relative;
             display: block;
             isolation: isolate;
-            width: min(640px, 82vw);
-            margin: 44px auto 0;
+            width: min(960px, 96%, 94svh);
+            margin: clamp(22px, 3vw, 38px) auto 0;
             padding: 0;
             border: 0;
             background: transparent;
@@ -135,7 +135,7 @@
             height: 100%;
         }
 
-        /* Larger portrait and Smiski */
+        /* Portrait and Smiski */
         #home .portrait-page {
             display: grid;
             grid-template-columns: clamp(29px, 4vw, 55px) minmax(0, 1fr) clamp(43px, 6vw, 78px);
@@ -222,7 +222,7 @@
             text-align: center;
         }
 
-        /* Lined profile paper with a small rosy pushpin */
+        /* Lined profile paper and pushpin */
         #home .profile-sheet {
             position: relative;
             isolation: isolate;
@@ -369,7 +369,7 @@
         #home .journal-bookmark:last-child { background: #f1bacb; }
         #home .journal-bookmark:hover { text-decoration: underline; }
 
-        /* Hinged cover */
+        /* Hinged cover animation */
         .home-folder-flip {
             position: fixed;
             z-index: 900;
