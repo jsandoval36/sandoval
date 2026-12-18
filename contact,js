@@ -1,0 +1,12 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const contactPage = document.getElementById("contact");
+
+    if (!contactPage) return;
+
+    contactPage.classList.remove("contact-animate");
+    void contactPage.offsetWidth;
+
+    requestAnimationFrame(() => {
+        contactPage.classList.add("contact-animate");
+    });
+});
