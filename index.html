@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Open Jumara Sandoval’s portfolio journal.">
     <title>Home | Jumara Sandoval</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Italianno&amp;family=Libre+Baskerville:wght@400;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
@@ -15,21 +14,16 @@
         #home {
             --folder-pink: #d98ba0;
             --folder-edge: #a85d74;
-            --paper-cream: #f7f4d5;
+            --journal-cream: #f7f4d5;
             --journal-ink: #0a3323;
             --tab-width: 92px;
         }
 
-        /* Explicitly hide the closed cover whenever the spread is open. */
-        #home #journal-cover[hidden],
-        #home #journal-spread[hidden] {
+        #home #journal-cover[hidden], #home #journal-spread[hidden] {
             display: none !important;
         }
 
-        #home .journal-stage {
-            width: min(1180px, 100%);
-            margin: 0 auto;
-        }
+        #home .journal-stage { width: min(1180px, 100%); margin: 0 auto; }
 
         #home .journal-cover {
             position: relative;
@@ -50,8 +44,7 @@
             filter: drop-shadow(0 12px 12px rgba(10, 51, 35, 0.25));
         }
 
-        #home .cover-sonny,
-        #home .cover-flower {
+        #home .cover-sonny, #home .cover-flower, #home .inside-sonny, #home .inside-flower {
             position: absolute;
             height: auto;
             pointer-events: none;
@@ -63,7 +56,6 @@
             right: 16%;
             width: clamp(64px, 14vw, 118px);
             transform: translateY(-78%);
-            filter: drop-shadow(0 3px 3px rgba(69, 26, 44, 0.2));
         }
 
         #home .cover-flower {
@@ -79,7 +71,7 @@
             margin: 0 auto 26px;
             padding: 8px 14px;
             color: var(--journal-ink);
-            background: var(--paper-cream);
+            background: var(--journal-cream);
             border: 1px solid var(--folder-edge);
             border-radius: 6px;
             font-size: 0.85rem;
@@ -93,7 +85,6 @@
             outline-offset: 4px;
         }
 
-        /* Open spread */
         #home .open-folder {
             position: relative;
             isolation: isolate;
@@ -113,9 +104,9 @@
             overflow: hidden;
             background: var(--folder-pink);
             clip-path: polygon(
-                2% 0, 96% 0, 98% 2%, 98% 29%, 100% 33%,
-                100% 67%, 98% 71%, 98% 98%, 96% 100%, 2% 100%,
-                0 98%, 0 64%, 2% 60%, 2% 39%, 0 35%, 0 2%
+                2% 0, 96% 0, 98% 2%, 98% 29%, 100% 33%, 100% 67%,
+                98% 71%, 98% 98%, 96% 100%, 2% 100%, 0 98%, 0 64%,
+                2% 60%, 2% 39%, 0 35%, 0 2%
             );
         }
 
@@ -127,23 +118,12 @@
             height: 113%;
         }
 
-        #home canvas[data-pdf] {
-            display: block;
-            visibility: hidden;
-            pointer-events: none;
-        }
+        #home canvas[data-pdf] { display: block; visibility: hidden; pointer-events: none; }
+        #home canvas.pdf-ready { visibility: visible; }
 
-        #home canvas[data-pdf].pdf-ready {
-            visibility: visible;
-        }
-
-        /* Stamp and stars on the left, Smiski to the right of the portrait. */
         #home .portrait-page {
             display: grid;
-            grid-template-columns:
-                clamp(34px, 5.5vw, 70px)
-                minmax(0, 1fr)
-                clamp(32px, 5vw, 65px);
+            grid-template-columns: clamp(34px, 5.5vw, 70px) minmax(0, 1fr) clamp(32px, 5vw, 65px);
             align-items: center;
             gap: clamp(6px, 1vw, 12px);
             min-width: 0;
@@ -154,21 +134,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
             align-self: stretch;
+            gap: 18px;
             padding-block: 26px;
         }
 
-        #home .portrait-stickers img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        #home .portrait-stickers .folder-star {
-            width: clamp(22px, 3vw, 36px);
-        }
-
+        #home .portrait-stickers img { display: block; width: 100%; height: auto; }
+        #home .portrait-stickers .folder-star { width: clamp(22px, 3vw, 36px); }
         #home .stamp-on-folder { transform: rotate(-8deg); }
 
         #home .smiski-on-folder {
@@ -178,7 +150,6 @@
             align-self: end;
             margin-bottom: 20%;
             transform: rotate(4deg);
-            filter: drop-shadow(0 3px 3px rgba(69, 26, 44, 0.18));
         }
 
         #home .lace-portrait {
@@ -190,14 +161,16 @@
             margin: 0 auto;
         }
 
-        #home .lace-portrait::before {
+        #home .lace-portrait::before,
+        #home .lined-profile::before {
             content: "";
             position: absolute;
             z-index: -2;
-            inset: 17% 8% 7%;
-            border: 1px solid #d4b890;
-            background: var(--paper-cream);
+            background: var(--journal-cream);
         }
+
+        #home .lace-portrait::before { inset: 17% 8% 7%; }
+        #home .lined-profile::before { inset: 7% 6% 10% 15%; border-radius: 8px; }
 
         #home .lace-art {
             position: absolute;
@@ -214,7 +187,6 @@
             left: 12%;
             width: 76%;
             height: 60%;
-            max-width: none;
             object-fit: cover;
             object-position: center top;
         }
@@ -236,15 +208,6 @@
             min-width: 0;
             padding: 52px 9% 60px 24%;
             color: var(--journal-ink);
-        }
-
-        #home .lined-profile::before {
-            content: "";
-            position: absolute;
-            z-index: -2;
-            inset: 7% 6% 10% 15%;
-            border-radius: 8px;
-            background: var(--paper-cream);
         }
 
         #home .lined-art {
@@ -276,11 +239,7 @@
         }
 
         #home .profile-fact:last-child { border-bottom: 0; }
-
-        #home .profile-fact dt {
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
+        #home .profile-fact dt { font-size: 0.8rem; font-weight: 700; }
 
         #home .profile-fact dd {
             margin: 0;
@@ -290,27 +249,9 @@
             overflow-wrap: anywhere;
         }
 
-        #home .inside-sonny,
-        #home .inside-flower {
-            position: absolute;
-            z-index: 2;
-            height: auto;
-            pointer-events: none;
-        }
+        #home .inside-sonny { z-index: 2; top: -34px; right: 21%; width: clamp(40px, 6vw, 78px); }
+        #home .inside-flower { z-index: 2; right: 18px; bottom: 12px; width: clamp(28px, 4vw, 48px); }
 
-        #home .inside-sonny {
-            top: -34px;
-            right: 21%;
-            width: clamp(40px, 6vw, 78px);
-        }
-
-        #home .inside-flower {
-            right: 18px;
-            bottom: 12px;
-            width: clamp(28px, 4vw, 48px);
-        }
-
-        /* Pink file tabs with cream paper labels */
         #home .journal-bookmarks {
             position: absolute;
             z-index: 3;
@@ -323,9 +264,9 @@
 
         #home .journal-bookmark {
             display: grid;
+            align-items: center;
             min-height: 58px;
             padding: 7px 8px 7px 12px;
-            align-items: center;
             color: var(--journal-ink);
             background: linear-gradient(100deg, #bf738b, #e5a7b8);
             border: 1px solid var(--folder-edge);
@@ -337,19 +278,15 @@
         }
 
         #home .journal-bookmark span {
-            display: block;
             padding: 4px 5px;
-            background: var(--paper-cream);
+            background: var(--journal-cream);
             border: 1px solid #bd9279;
             border-radius: 3px;
-            font-family: "Patrick Hand", cursive;
-            font-size: 1.05rem;
-            line-height: 1.1;
+            font: 1.05rem/1.1 "Patrick Hand", cursive;
         }
 
         #home .journal-bookmark:hover span { text-decoration: underline; }
 
-        /* The flip uses one temporary copy of the cover. */
         .journal-flip-overlay {
             position: fixed;
             z-index: 900;
@@ -365,22 +302,14 @@
             transform-style: preserve-3d;
         }
 
-        .journal-flip-front,
-        .journal-flip-back {
+        .journal-flip-front, .journal-flip-back {
             position: absolute;
             inset: 0;
             border-radius: 18px;
             backface-visibility: hidden;
         }
 
-        .journal-flip-front {
-            display: block;
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            object-fit: fill;
-            filter: drop-shadow(0 10px 14px rgba(69, 26, 44, 0.26));
-        }
+        .journal-flip-front { width: 100%; height: 100%; max-width: none; object-fit: fill; }
 
         .journal-flip-back {
             background: linear-gradient(95deg, #b56b84, #dfa0b1 15%, #d98ba0);
@@ -394,24 +323,15 @@
         }
 
         @media (max-width: 800px) {
-            #home .open-folder {
-                grid-template-columns: 1fr;
-                gap: 56px;
-            }
-
-            #home .portrait-page,
-            #home .lined-profile {
+            #home .open-folder { grid-template-columns: 1fr; gap: 56px; }
+            #home .portrait-page, #home .lined-profile {
                 width: min(460px, 100%);
                 margin: 0 auto;
             }
         }
 
         @media (max-width: 600px) {
-            #home .open-folder {
-                margin-right: 0;
-                padding: 38px 14px 76px;
-            }
-
+            #home .open-folder { margin-right: 0; padding: 38px 14px 76px; }
             #home .journal-bookmarks {
                 top: auto;
                 bottom: 10px;
@@ -428,12 +348,7 @@
                 border-radius: 8px;
             }
 
-            #home .profile-fact {
-                grid-template-columns: 1fr;
-                gap: 3px;
-                padding: 6px 0;
-            }
-
+            #home .profile-fact { grid-template-columns: 1fr; gap: 3px; padding: 6px 0; }
             #home .inside-sonny { top: -14px; }
             #home .inside-flower { right: 8px; bottom: 22px; }
         }
@@ -445,13 +360,10 @@
         <nav class="nav-left" aria-label="Primary navigation">
             <a class="nav-button active" href="index.html" aria-current="page">Home</a>
             <a class="nav-button" href="about.html">About</a>
-            <a class="nav-button" href="projects.html">Selected Work</a>
+            <a class="nav-button" href="gallery.html">Selected Work</a>
         </nav>
-
         <h1 class="site-name">Jumara Sandoval</h1>
-
         <nav class="nav-right" aria-label="Secondary navigation">
-            <a class="nav-button" href="gallery.html">Journal Gallery</a>
             <a class="nav-button" href="contact.html">Contact</a>
         </nav>
     </header>
@@ -488,11 +400,7 @@
                             </div>
 
                             <figure class="lace-portrait">
-                                <canvas
-                                    class="lace-art"
-                                    data-pdf="lace-portrait-frame.pdf"
-                                    aria-hidden="true"
-                                ></canvas>
+                                <canvas class="lace-art" data-pdf="lace-portrait-frame.pdf" aria-hidden="true"></canvas>
                                 <img class="lace-photo" src="Jumara..png" alt="Portrait of Jumara Sandoval">
                                 <figcaption class="lace-caption">Jumara Sandoval</figcaption>
                             </figure>
@@ -501,44 +409,19 @@
                         </div>
 
                         <article class="lined-profile" aria-labelledby="journal-heading">
-                            <canvas
-                                class="lined-art"
-                                data-pdf="lined-profile-paper.pdf"
-                                aria-hidden="true"
-                            ></canvas>
+                            <canvas class="lined-art" data-pdf="lined-profile-paper.pdf" aria-hidden="true"></canvas>
                             <img class="inside-sonny" src="Isolated%20pink%20bunny%20with%20clip-4.png" alt="">
 
                             <h2 id="journal-heading" tabindex="-1">About Me</h2>
 
                             <dl class="profile-facts">
-                                <div class="profile-fact">
-                                    <dt>Name</dt>
-                                    <dd>Jumara Sandoval</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>Area of Study</dt>
-                                    <dd>Information Technology — Systems &amp; Security</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>Minors</dt>
-                                    <dd>Political Science and Religious Studies</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>Interests</dt>
-                                    <dd>Traveling, reading, studying abroad, and spending time with my dogs</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>Based In</dt>
-                                    <dd>Georgia</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>Current Chapter</dt>
-                                    <dd>Student at Georgia Gwinnett College and Security Intern at NGHS</dd>
-                                </div>
-                                <div class="profile-fact">
-                                    <dt>My Story</dt>
-                                    <dd>A first-generation Mexican American building a career in technology</dd>
-                                </div>
+                                <div class="profile-fact"><dt>Name</dt><dd>Jumara Sandoval</dd></div>
+                                <div class="profile-fact"><dt>Area of Study</dt><dd>Information Technology — Systems &amp; Security</dd></div>
+                                <div class="profile-fact"><dt>Minors</dt><dd>Political Science and Religious Studies</dd></div>
+                                <div class="profile-fact"><dt>Interests</dt><dd>Traveling, reading, studying abroad, and spending time with my dogs</dd></div>
+                                <div class="profile-fact"><dt>Based In</dt><dd>Georgia</dd></div>
+                                <div class="profile-fact"><dt>Current Chapter</dt><dd>Student at Georgia Gwinnett College and Security Intern at NGHS</dd></div>
+                                <div class="profile-fact"><dt>My Story</dt><dd>A first-generation Mexican American building a career in technology</dd></div>
                             </dl>
                         </article>
 
@@ -546,21 +429,17 @@
 
                         <nav class="journal-bookmarks" aria-label="Journal bookmarks">
                             <a class="journal-bookmark" href="about.html"><span>About Me</span></a>
-                            <a class="journal-bookmark" href="projects.html"><span>My Work</span></a>
+                            <a class="journal-bookmark" href="gallery.html"><span>My Work</span></a>
                         </nav>
                     </div>
                 </div>
 
-                <noscript>
-                    <p><a href="about.html">Read about Jumara</a></p>
-                </noscript>
+                <noscript><p><a href="about.html">Read about Jumara</a></p></noscript>
             </div>
         </section>
     </main>
 
-    <footer>
-        © 2026 Jumara Sandoval · Portfolio Journal
-    </footer>
+    <footer>© 2026 Jumara Sandoval · Portfolio Journal</footer>
 
     <script>
         const cover = document.getElementById("journal-cover");
@@ -663,7 +542,7 @@
                     await flipCover(start, target);
                 }
             } catch (error) {
-                console.warn("The folder opened without its animation.", error);
+                console.warn("Folder animation could not finish.", error);
             } finally {
                 spread.style.removeProperty("opacity");
                 spread.inert = false;
@@ -715,20 +594,13 @@
             pdfjs.GlobalWorkerOptions.workerSrc = `${pdfBase}pdf.worker.mjs`;
 
             const canvases = document.querySelectorAll("#home canvas[data-pdf]");
-
-            await Promise.all(
-                Array.from(canvases, async (canvas) => {
-                    try {
-                        await renderArtwork(pdfjs, canvas);
-                    } catch (error) {
-                        console.warn(`Could not load ${canvas.dataset.pdf}.`, error);
-                    }
-                })
+            await Promise.allSettled(
+                Array.from(canvases, (canvas) => renderArtwork(pdfjs, canvas))
             );
         }
 
         loadJournalArtwork().catch((error) => {
-            console.warn("The journal will use its plain pink and cream layers.", error);
+            console.warn("Could not load the journal artwork.", error);
         });
     </script>
 </body>
